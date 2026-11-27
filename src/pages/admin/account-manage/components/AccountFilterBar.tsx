@@ -2,6 +2,7 @@ import { useRef, type Dispatch, type SetStateAction } from 'react';
 import { Search, X } from 'lucide-react';
 import Input from '@components/Input';
 import { AdminMultiSelectFilter } from '@components/admin/AdminMultiSelectFilter';
+import useDebouncedInput from '@hooks/useDebouncedInput';
 import { ACCOUNT_ROLE_OPTIONS, ACCOUNT_STATUS_OPTIONS, type AccountFilters } from '../accountManage';
 
 interface AccountFilterBarProps {
@@ -11,8 +12,9 @@ interface AccountFilterBarProps {
 
 export const AccountFilterBar = ({ filters, onChange }: AccountFilterBarProps) => {
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const search = filters.search;
-  const setSearch = (nextSearch: string) => onChange((current) => ({ ...current, search: nextSearch }));
+  const [search, setSearch] = useDebouncedInput(filters.search, (nextSearch) =>
+    onChange((current) => ({ ...current, search: nextSearch })),
+  );
 
   return (
     <div className="flex flex-wrap items-center gap-3">

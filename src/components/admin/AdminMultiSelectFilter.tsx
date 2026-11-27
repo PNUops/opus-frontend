@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover';
+import useDebouncedInput from '@hooks/useDebouncedInput';
 
 interface AdminMultiSelectFilterProps<T extends string> {
   label: string;
@@ -14,6 +15,10 @@ export const AdminMultiSelectFilter = <T extends string>({
   options,
   onChange,
 }: AdminMultiSelectFilterProps<T>) => {
+  const [selectedValues, setSelectedValues] = useDebouncedInput<readonly T[]>(values, (nextValues) =>
+    onChange([...nextValues]),
+  );
+
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -23,7 +28,7 @@ export const AdminMultiSelectFilter = <T extends string>({
         >
           <span>{label}</span>
           <span className="text-mainBlue group-data-[state=open]:bg-mainBlue min-w-6 rounded-2xl bg-blue-50 p-1 text-center text-xs font-medium tabular-nums transition-colors duration-300 ease-in-out group-data-[state=open]:text-white motion-reduce:transition-none">
-            {values.length === 0 ? '전체' : `${values.length}`}
+            {selectedValues.length === 0 ? '전체' : `${selectedValues.length}`}
           </span>
           <ChevronDown
             size={16}
@@ -43,8 +48,8 @@ export const AdminMultiSelectFilter = <T extends string>({
             <button
               type="button"
               aria-label={`${label} 전체 선택`}
-              disabled={options.every((option) => values.includes(option.value))}
-              onClick={() => onChange(options.map((option) => option.value))}
+              disabled={options.every((option) => selectedValues.includes(option.value))}
+              onClick={() => setSelectedValues(options.map((option) => option.value))}
               className="text-mainBlue focus-visible:ring-mainBlue min-h-11 rounded-sm px-1 transition-[color,box-shadow] duration-300 ease-in-out hover:underline focus-visible:ring-2 focus-visible:outline-none disabled:text-neutral-400 disabled:no-underline motion-reduce:transition-none"
             >
               전체
@@ -55,8 +60,8 @@ export const AdminMultiSelectFilter = <T extends string>({
             <button
               type="button"
               aria-label={`${label} 선택 초기화`}
-              disabled={values.length === 0}
-              onClick={() => onChange([])}
+              disabled={selectedValues.length === 0}
+              onClick={() => setSelectedValues([])}
               className="text-mainBlue focus-visible:ring-mainBlue min-h-11 rounded-sm px-1 transition-[color,box-shadow] duration-300 ease-in-out hover:underline focus-visible:ring-2 focus-visible:outline-none disabled:text-neutral-400 disabled:no-underline motion-reduce:transition-none"
             >
               초기화
@@ -70,12 +75,12 @@ export const AdminMultiSelectFilter = <T extends string>({
               >
                 <input
                   type="checkbox"
-                  checked={values.includes(option.value)}
+                  checked={selectedValues.includes(option.value)}
                   onChange={(event) =>
-                    onChange(
+                    setSelectedValues(
                       event.target.checked
-                        ? [...values, option.value]
-                        : values.filter((value) => value !== option.value),
+                        ? [...selectedValues, option.value]
+                        : selectedValues.filter((value) => value !== option.value),
                     )
                   }
                   className="accent-mainBlue focus-visible:outline-mainBlue size-5 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2"
