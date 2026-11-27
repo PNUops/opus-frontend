@@ -18,6 +18,7 @@ import AdminLayout from '@layout/admin/AdminLayout';
 import AdminContestLayout from '@layout/admin/contest/AdminContestLayout';
 import FullContainer from '@layout/FullContainer';
 import AdminDashBoardPage from '@pages/admin/AdminDashBoardPage';
+import AccountManagePage from '@pages/admin/account-manage/AccountManagePage';
 import ProjectManagePage from '@pages/admin/project-manage/ProjectManagePage';
 import SortManagePage from '@pages/admin/sort/SortManagePage';
 import RequiredFieldsPage from '@pages/admin/required-field/RequiredFieldsPage';
@@ -106,15 +107,23 @@ const AppRoutes = () =>
             {
               index: true,
               element: (
-                <FullContainer>
+                <FullContainer fillViewport={false} className="my-0 py-10">
                   <AdminDashBoardPage />
+                </FullContainer>
+              ),
+            },
+            {
+              path: 'accounts',
+              element: (
+                <FullContainer fillViewport={false} className="my-0 py-10">
+                  <AccountManagePage />
                 </FullContainer>
               ),
             },
             {
               path: 'contest/create',
               element: (
-                <FullContainer>
+                <FullContainer fillViewport={false} className="my-0 py-10">
                   <ContestCreatePage />
                 </FullContainer>
               ),

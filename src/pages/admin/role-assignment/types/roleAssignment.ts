@@ -1,5 +1,5 @@
 import type { ContestStaff, ContestStaffMemberType, ContestStaffTeam } from '@dto/contestStaffDto';
-import type { AdminMemberSearchResultDto } from '@dto/memberDto';
+import type { AdminMemberSearchResultDto } from '@dto/admin/memberDto';
 
 export type RoleType = ContestStaffMemberType;
 

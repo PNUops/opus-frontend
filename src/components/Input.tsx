@@ -1,7 +1,7 @@
-import { InputHTMLAttributes } from 'react';
+import { ComponentProps } from 'react';
 import { cn } from '@utils/classname';
 
-type Props = InputHTMLAttributes<HTMLInputElement> & { appearance?: 'default' | 'admin' };
+type Props = ComponentProps<'input'> & { appearance?: 'default' | 'admin' };
 
 const Input = ({ className = '', appearance = 'default', ...props }: Props) => {
   return (

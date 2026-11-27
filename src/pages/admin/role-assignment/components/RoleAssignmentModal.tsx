@@ -5,7 +5,7 @@ import { Check, ChevronDown, X } from 'lucide-react';
 
 import { getContestTeams } from '@apis/contest';
 import { createContestStaffBatch, updateContestStaff } from '@apis/contestStaff';
-import { searchAdminMembers } from '@apis/member';
+import { searchAdminMembers } from '@apis/admin/member';
 import { AdminActionButton } from '@components/admin';
 import { cn } from '@components/lib/utils';
 import { DialogClose, DialogContent, DialogTitle } from '@components/ui/dialog';
