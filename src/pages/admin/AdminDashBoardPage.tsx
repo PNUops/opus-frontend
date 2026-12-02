@@ -17,18 +17,10 @@ const DashBoardPage = () => {
   return (
     <div className="flex flex-col gap-10">
       <OngoingContestSetting />
-      <section id="contest-categories">
-        <ContestCategorySection />
-      </section>
-      <section id="contests">
-        <ContentListSection />
-      </section>
-      <section id="notices">
-        <AllNoticeListSection />
-      </section>
-      <section id="service-info">
-        <ServiceInfoSection />
-      </section>
+      <ContestCategorySection />
+      <ContentListSection />
+      <AllNoticeListSection />
+      <ServiceInfoSection />
     </div>
   );
 };

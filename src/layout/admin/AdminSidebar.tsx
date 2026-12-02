@@ -1,18 +1,8 @@
-import { useEffect, useState, type SVGProps } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useMatch, useNavigate } from 'react-router-dom';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import {
-  ChevronDown,
-  Info,
-  Home,
-  LayoutGrid,
-  List,
-  Megaphone,
-  MessageSquareShare,
-  Network,
-  UserCog,
-  X,
-} from 'lucide-react';
+import { ChevronDown, Home, LayoutGrid, MessageSquareShare, X } from 'lucide-react';
+import { Info, List, Megaphone, Network, UserCog, UserRoundClock } from 'lucide-react';
 import { useMediaQuery } from '@react-hookz/web';
 import { useSidebar } from '@layout/SidebarContext';
 import { Sheet, SheetClose, SheetContent, SheetTitle } from '@components/ui/sheet';
@@ -37,15 +27,6 @@ type AdminSidebarSection = {
   title: string;
   links: AdminSidebarLink[];
 };
-
-const TemporaryAccountIcon = (props: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" {...props}>
-    <path d="M10 15H6a4 4 0 0 0-4 4v2" />
-    <circle cx="9" cy="7" r="4" />
-    <circle cx="18" cy="17" r="4" />
-    <path d="M18 15v2h2" />
-  </svg>
-);
 
 const adminSidebarSections: AdminSidebarSection[] = [
   {
@@ -216,7 +197,7 @@ const AdminSidebarContent = () => {
             title: '사용자 및 권한',
             links: [
               { label: '계정 관리', hash: undefined, icon: UserCog },
-              { label: '임시 계정 설정', hash: undefined, icon: TemporaryAccountIcon },
+              { label: '임시 계정 설정', hash: undefined, icon: UserRoundClock },
             ],
           },
           {

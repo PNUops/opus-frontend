@@ -16,8 +16,12 @@ test('루트 메뉴에서 관리 영역으로 이동하고 현재 위치를 표�
   await expect(page).toHaveURL(/\/admin#contest-categories$/);
   await expect(sidebar.getByRole('link', { name: '대회 카테고리' })).toHaveAttribute('aria-current', 'location');
   await expect(page.getByRole('heading', { name: '대회 카테고리' })).toBeInViewport();
+  await sidebar.getByRole('link', { name: '대회 목록', exact: true }).click();
+  await expect(page.getByRole('heading', { name: '대회 목록', exact: true })).toBeInViewport();
   await sidebar.getByRole('link', { name: '전체 공지사항' }).click();
   await expect(page.getByRole('heading', { name: '전체 공지사항 목록' })).toBeInViewport();
+  await sidebar.getByRole('link', { name: '서비스 정보' }).click();
+  await expect(page.getByRole('heading', { name: '서비스 관련 정보' })).toBeInViewport();
   await sidebar.getByRole('link', { name: '대시보드', exact: true }).click();
   await expect(sidebar.getByRole('link', { name: '대시보드', exact: true })).toHaveAttribute('aria-current', 'page');
 });
