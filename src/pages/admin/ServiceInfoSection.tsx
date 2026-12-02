@@ -4,7 +4,7 @@ const DEVELOPMENT_PLAN_URL = 'https://fuchsia-tabletop-6fc.notion.site/2025-SW-2
 
 const ServiceInfoSection = () => {
   return (
-    <AdminCard>
+    <AdminCard id="service-info">
       <AdminCardTop>
         <h2 className="text-2xl font-bold">서비스 관련 정보</h2>
       </AdminCardTop>
