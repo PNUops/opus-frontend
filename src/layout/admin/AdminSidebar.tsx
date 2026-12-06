@@ -186,6 +186,7 @@ const AdminSidebarContent = () => {
         </Link>
 
         {[
+          // TODO: 각 관리 화면 구현 시 해당 해시 링크를 실제 경로로 교체하고 관련 id와 스크롤 처리를 정리한다.
           {
             title: '대회 관리',
             links: [
