@@ -74,7 +74,9 @@ test('제출 일시 변경 시 선택한 현지 시각을 전송한다', async (
   await page.getByRole('button', { name: /제6회PNU창의융합SW해커톤/ }).click();
   const dialog = page.getByRole('dialog', { name: '제출 항목 추가' });
   await dialog.getByLabel('제출 항목 이름').fill('보고서');
-  await dialog.getByRole('button', { name: '.pdf', exact: true }).click();
+  await dialog.getByRole('button', { name: '파일 형식 선택' }).click();
+  await page.getByRole('button', { name: 'PDF .pdf', exact: true }).click();
+  await dialog.getByRole('button', { name: '파일 형식 선택' }).click();
   await dialog.getByText('시작일시', { exact: true }).locator('..').getByRole('button').click();
   await page.getByLabel('시간', { exact: true }).fill('10:30');
   await dialog.getByRole('button', { name: '2026-10-15 10:30' }).click();
@@ -103,7 +105,7 @@ test('제출 항목 폼에 선택한 대회를 표시하고 취소할 수 있다
   await page.getByRole('button', { name: /항목 추가/ }).click();
   await page.getByRole('button', { name: /제6회PNU창의융합SW해커톤/ }).click();
   const dialog = page.getByRole('dialog', { name: '제출 항목 추가' });
-  await expect(dialog).toContainText('대상 대회: 제6회PNU창의융합SW해커톤');
+  await expect(dialog).toContainText('제6회PNU창의융합SW해커톤');
   await expect(dialog.getByLabel('제출 항목 이름')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
@@ -120,12 +122,18 @@ test('선택한 대회로 제출 항목을 저장하고 실패 시 입력을 유
     await page.getByRole('button', { name: new RegExp(contestName) }).click();
     const dialog = page.getByRole('dialog', { name: '제출 항목 추가' });
     await dialog.getByLabel('제출 항목 이름').fill('보고서');
-    await dialog.getByRole('button', { name: '.pdf', exact: true }).click();
+    await dialog.getByRole('button', { name: '파일 형식 선택' }).click();
+    await page.getByRole('button', { name: 'PDF .pdf', exact: true }).click();
+    await page.getByRole('button', { name: 'DOCX .docx', exact: true }).click();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeVisible();
     const request = page.waitForRequest(
       (req) => req.method() === 'POST' && req.url().endsWith(`/api/contests/${contestId}/submission-items`),
     );
     await dialog.getByRole('button', { name: '추가', exact: true }).click();
-    expect((await request).postDataJSON().name).toBe('보고서');
+    const payload = (await request).postDataJSON();
+    expect(payload.name).toBe('보고서');
+    expect(payload.allowedFileFormats).toEqual(['PDF', 'DOCX']);
     if (shouldSucceed) {
       await expect(dialog).toBeHidden();
       await expect(page).toHaveURL(/\/admin\/contest\/1\/submission-manage$/);

@@ -1,5 +1,6 @@
 import { PiMicrosoftExcelLogo } from 'react-icons/pi';
 import { FiUpload, FiX } from 'react-icons/fi';
+import { FileText } from 'lucide-react';
 import { useMutation } from '@tanstack/react-query';
 import { useState, useRef } from 'react';
 import { XLSX_MIME_TYPE } from '@constants/contest';
@@ -130,7 +131,7 @@ const ContestTeamSetting = ({
   };
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className={cn('flex flex-col', onComplete ? 'gap-4' : 'gap-7')}>
       {!onComplete && (
         <AdminHeader title="팀·참여자 설정" description="하단 엑셀 파일 양식에 참여 팀들을 기입 후 업로드 해주세요." />
       )}
@@ -153,9 +154,11 @@ const ContestTeamSetting = ({
         onChange={(e) => handleFileChange(e.target.files ? e.target.files[0] : null)}
         accept={`.xlsx,${XLSX_MIME_TYPE}`}
       />
+      {onComplete && <p className="text-sm font-semibold text-neutral-900">엑셀 파일 *</p>}
       <div
         className={cn(
           'border-lightGray flex min-h-[160px] flex-col items-center justify-center gap-[15px] rounded-lg border border-dashed p-4 transition-colors',
+          onComplete && 'min-h-[130px] border-solid border-blue-100 bg-gray-50',
           {
             'border-mainBlue bg-blue-50': isDragging,
           },
@@ -187,21 +190,37 @@ const ContestTeamSetting = ({
               onClick={handleAreaClick}
               className="focus-visible:outline-mainBlue flex flex-col items-center gap-3 rounded-md px-4 py-2 text-sm text-neutral-600 focus-visible:outline-2"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-100">
-                <FiUpload size={20} className="stroke-mainBlue" />
+              <span
+                className={cn(
+                  'flex shrink-0 items-center justify-center bg-blue-100',
+                  onComplete ? 'size-[34px] rounded-md' : 'size-10 rounded-full',
+                )}
+              >
+                {onComplete ? (
+                  <FileText size={21} className="text-neutral-600" />
+                ) : (
+                  <FiUpload size={20} className="stroke-mainBlue" />
+                )}
               </span>
               <span>
-                <span className="font-bold">팀 정보 파일</span>을 선택하거나 여기에 놓아주세요.
+                {onComplete ? (
+                  '엑셀 파일을 선택하거나 여기에 끌어다 놓으세요.'
+                ) : (
+                  <>
+                    <span className="font-bold">팀 정보 파일</span>을 선택하거나 여기에 놓아주세요.
+                  </>
+                )}
               </span>
               <span>지원되는 파일 형식: .xlsx{maxFileSizeMb && ` · 최대 ${maxFileSizeMb}MB`}</span>
             </button>
           </>
         )}
       </div>
+      {onComplete && <p className="text-xs text-neutral-600">등록 요청 시 파일 형식과 팀 정보를 검증합니다.</p>}
       <Dialog open={templateErrors.length > 0} onOpenChange={(open) => !open && setTemplateErrors([])}>
         <TemplateErrorModal errors={templateErrors} />
       </Dialog>
-      <div className="flex items-center justify-center gap-6">
+      <div className={cn('flex items-center', onComplete ? 'justify-end gap-2.5' : 'justify-center gap-6')}>
         {onCancel && (
           <AdminActionButton size="lg" variant="outline" disabled={bulkAddTeams.isPending} onClick={onCancel}>
             취소

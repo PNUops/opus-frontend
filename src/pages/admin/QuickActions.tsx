@@ -100,10 +100,10 @@ const QuickActions = () => {
         {actions.map(({ id, title, description, button, icon: Icon }) => (
           <div
             key={id}
-            className={`border-lightGray flex flex-wrap items-center gap-3 rounded-lg border p-4 ${id === 'teams' ? 'bg-[#e8f2f7]' : 'bg-white'}`}
+            className={`border-lightGray flex min-h-24 flex-wrap items-center gap-3 rounded-lg border px-5 py-4 ${id === 'teams' ? 'bg-[#e8f2f7]' : 'bg-white'}`}
           >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-blue-50 text-neutral-600">
-              <Icon size={20} aria-hidden />
+            <span className="flex size-[46px] shrink-0 items-center justify-center rounded-md bg-blue-50 text-neutral-600">
+              <Icon size={24} aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
               <h3 className="font-semibold text-neutral-900">{title}</h3>
@@ -111,6 +111,7 @@ const QuickActions = () => {
             </div>
             <AdminActionButton
               variant={id === 'teams' ? 'default' : 'outline'}
+              className={id === 'teams' ? 'min-w-[138px]' : 'border-mainBlue text-mainBlue min-w-[138px]'}
               onClick={(event) => {
                 triggerRef.current = event.currentTarget;
                 setContest(null);
@@ -147,20 +148,23 @@ const QuickActions = () => {
             ) : contests.data.length === 0 ? (
               <p>등록된 대회가 없습니다.</p>
             ) : (
-              <ul className="max-h-72 space-y-2 overflow-y-auto">
-                {contests.data.map((item) => (
-                  <li key={item.contestId}>
-                    <button
-                      type="button"
-                      onClick={() => chooseContest(item)}
-                      className="border-lightGray focus-visible:outline-mainBlue flex min-h-11 w-full items-center justify-between gap-3 rounded-md border px-4 py-3 text-left text-sm hover:bg-blue-50 focus-visible:outline-2"
-                    >
-                      <span>{item.contestName}</span>
-                      <span className="text-mainBlue shrink-0">선택 →</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <div className="space-y-3">
+                <p className="text-sm font-semibold">대상 대회</p>
+                <ul className="max-h-72 space-y-2 overflow-y-auto">
+                  {contests.data.map((item) => (
+                    <li key={item.contestId}>
+                      <button
+                        type="button"
+                        onClick={() => chooseContest(item)}
+                        className="border-lightGray focus-visible:outline-mainBlue flex min-h-11 w-full items-center justify-between gap-3 rounded-md border px-4 py-3 text-left text-sm hover:bg-blue-50 focus-visible:outline-2"
+                      >
+                        <span>{item.contestName}</span>
+                        <span className="text-mainBlue shrink-0">선택 →</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
             <div className="flex justify-end">
               <AdminActionButton variant="outline" onClick={close}>
@@ -170,7 +174,7 @@ const QuickActions = () => {
           </DialogContent>
         )}
         {action === 'teams' && (
-          <DialogContent appearance="admin" className="w-[600px]" closeDisabled={teamPending}>
+          <DialogContent appearance="admin" className="w-[520px]" closeDisabled={teamPending}>
             <div>
               <DialogTitle>팀 일괄 등록</DialogTitle>
               <p className="mt-2 text-sm text-neutral-600">대회를 선택한 뒤 참가팀 엑셀 파일을 업로드합니다.</p>
