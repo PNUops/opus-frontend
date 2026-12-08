@@ -19,6 +19,25 @@ test('최근 이력을 API 순서대로 표시하고 대회명 null을 생략한
   await expect(panel.locator('time').first()).toHaveAttribute('datetime', '2026-11-19T14:30:00');
 });
 
+test('빠른 작업과 최근 이력을 화면 크기에 맞게 함께 표시한다', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/admin');
+  const actions = page.getByRole('region', { name: '빠른 작업' });
+  const activities = page.getByRole('region', { name: '최근 관리 이력' });
+  await expect(actions).toBeVisible();
+  await expect(activities.getByRole('listitem')).toHaveCount(4);
+  const desktopActions = await actions.boundingBox();
+  const desktopActivities = await activities.boundingBox();
+  expect(desktopActions!.x + desktopActions!.width).toBeLessThanOrEqual(desktopActivities!.x);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileActions = await actions.boundingBox();
+  const mobileActivities = await activities.boundingBox();
+  expect(mobileActions!.y + mobileActions!.height).toBeLessThanOrEqual(mobileActivities!.y);
+  await actions.getByRole('button', { name: /등록 시작/ }).click();
+  await expect(page.getByRole('dialog', { name: '팀 일괄 등록' })).toBeVisible();
+});
+
 test.describe('빈 이력', () => {
   test.use({ mockModules: ['admin/recent-activities', 'admin/recent-activities-empty'] });
   test('빈 상태를 표시한다', async ({ page }) => {
