@@ -64,13 +64,6 @@
   }
 }
 
-/* 예약된 스크롤바 공간에 스크롤 잠금용 여백이 중복되지 않도록 합니다. */
-@supports (scrollbar-gutter: stable) {
-  html[data-scrollbar-gutter='stable'] body[data-scroll-locked] {
-    margin-right: 0 !important;
-  }
-}
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -184,6 +177,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    overflow-y: scroll;
   }
   button {
     @apply cursor-pointer;
