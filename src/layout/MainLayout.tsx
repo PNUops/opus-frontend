@@ -1,4 +1,5 @@
 import { Outlet, useLocation } from 'react-router-dom';
+import { useLayoutEffect } from 'react';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 
 import Header from './Header';
@@ -21,6 +22,19 @@ const MainLayout = () => {
   const isAuthRoute = ['/signin', '/signup'].includes(location.pathname.replace(/\/+$/, ''));
   const shouldFillViewport = isProjectDetailRoute || isAuthRoute;
   useScrollToTop();
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const previous = root.style.scrollbarGutter;
+    const previousGutterMode = root.dataset.scrollbarGutter;
+    root.style.scrollbarGutter = isAuthRoute ? 'auto' : 'stable';
+    root.dataset.scrollbarGutter = isAuthRoute ? 'auto' : 'stable';
+    return () => {
+      root.style.scrollbarGutter = previous;
+      if (previousGutterMode === undefined) delete root.dataset.scrollbarGutter;
+      else root.dataset.scrollbarGutter = previousGutterMode;
+    };
+  }, [isAuthRoute]);
 
   if (!isAuthInit) return <></>;
 
