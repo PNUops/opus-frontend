@@ -8,7 +8,7 @@ import QueryWrapper from '@providers/QueryWrapper';
 
 const ContentListSection = () => {
   return (
-    <AdminCard>
+    <AdminCard id="contests">
       <AdminCardTop>
         <h2 className="text-2xl font-bold">대회 목록</h2>
         <AdminCardCreateButton>
