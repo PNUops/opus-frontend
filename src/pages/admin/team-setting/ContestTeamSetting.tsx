@@ -41,6 +41,7 @@ const ContestTeamSetting = ({
   });
 
   const handleFileChange = (selectedFile: File | null) => {
+    if (bulkAddTeams.isPending) return;
     if (selectedFile) {
       if (maxFileSizeMb && selectedFile.size > maxFileSizeMb * 1024 * 1024) {
         toast(`파일 크기는 ${maxFileSizeMb}MB 이하여야 합니다.`, 'error');
@@ -66,6 +67,8 @@ const ContestTeamSetting = ({
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(false);
+
+    if (bulkAddTeams.isPending) return;
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
@@ -145,6 +148,7 @@ const ContestTeamSetting = ({
       <input
         ref={inputRef}
         type="file"
+        disabled={bulkAddTeams.isPending}
         className="hidden"
         onChange={(e) => handleFileChange(e.target.files ? e.target.files[0] : null)}
         accept={`.xlsx,${XLSX_MIME_TYPE}`}
@@ -168,6 +172,7 @@ const ContestTeamSetting = ({
             <button
               type="button"
               aria-label="선택한 파일 삭제"
+              disabled={bulkAddTeams.isPending}
               onClick={handleRemoveFile}
               className="rounded-full p-1 hover:bg-gray-200"
             >
@@ -178,6 +183,7 @@ const ContestTeamSetting = ({
           <>
             <button
               type="button"
+              disabled={bulkAddTeams.isPending}
               onClick={handleAreaClick}
               className="focus-visible:outline-mainBlue flex flex-col items-center gap-3 rounded-md px-4 py-2 text-sm text-neutral-600 focus-visible:outline-2"
             >
@@ -202,7 +208,7 @@ const ContestTeamSetting = ({
           </AdminActionButton>
         )}
         {handleSkip && (
-          <AdminActionButton size="lg" variant="outline" onClick={handleSkip}>
+          <AdminActionButton size="lg" variant="outline" disabled={bulkAddTeams.isPending} onClick={handleSkip}>
             나중에 설정하기
           </AdminActionButton>
         )}
