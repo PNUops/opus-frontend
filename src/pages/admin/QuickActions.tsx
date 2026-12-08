@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ClipboardList, FilePlus2, Megaphone } from 'lucide-react';
+import { FileText, Megaphone, SquareList } from 'lucide-react';
 import { AdminActionButton } from '@components/admin';
 import { Dialog, DialogContent, DialogTitle } from '@components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select';
@@ -23,7 +23,7 @@ const actions = [
     title: '팀 일괄 등록',
     description: '엑셀 파일로 참가팀 여러 개를 한 번에 등록합니다.',
     button: '등록 시작',
-    icon: ClipboardList,
+    icon: SquareList,
   },
   {
     id: 'notice',
@@ -37,7 +37,7 @@ const actions = [
     title: '제출 항목 추가',
     description: '필요한 제출 자료와 마감 일시를 설정합니다.',
     button: '항목 추가',
-    icon: FilePlus2,
+    icon: FileText,
   },
 ] as const;
 

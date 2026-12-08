@@ -46,7 +46,7 @@
     "eslint-plugin-unused-imports": "^4.4.1",
     "jose": "^6.0.11",
     "js-cookie": "^3.0.5",
-    "lucide-react": "1.77.0",
+    "lucide-react": "1.89.0",
     "nanoid": "^5.1.5",
     "prettier-plugin-tailwindcss": "^0.6.11",
     "react": "^19.1.0",
