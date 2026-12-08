@@ -1,5 +1,5 @@
 import type { ContestStaff, ContestStaffMemberType, ContestStaffTeam } from '@dto/contestStaffDto';
-import type { AdminMemberSearchResultDto } from '@dto/admin/memberDto';
+import type { MemberDto } from '@dto/admin/memberDto';
 
 export type RoleType = ContestStaffMemberType;
 
@@ -9,7 +9,7 @@ export type RoleAssignment = ContestStaff;
 
 export type AssignableTeam = AssignedTeam;
 
-export type AssignableMember = AdminMemberSearchResultDto;
+export type AssignableMember = Pick<MemberDto, 'memberId' | 'name' | 'email'>;
 
 export interface RoleAssignmentFormValues {
   memberEmailQuery: string;

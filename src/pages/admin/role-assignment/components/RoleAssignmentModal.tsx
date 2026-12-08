@@ -43,7 +43,6 @@ const createSelectedMember = (assignment: RoleAssignment): AssignableMember => (
   memberId: assignment.memberId,
   name: assignment.name,
   email: assignment.email,
-  roleType: assignment.roleType,
 });
 
 export const RoleAssignmentModal = ({ contestId, defaultRole, assignment, onClose }: RoleAssignmentModalProps) => {
