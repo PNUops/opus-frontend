@@ -28,7 +28,7 @@ test('대회를 선택해 팀을 등록하고 성공 시 닫힌다', async ({ pa
   await expect(page.getByRole('dialog', { name: '팀 일괄 등록' })).toBeHidden();
 });
 
-test('팀 등록 파일은 10MB를 초과하면 선택할 수 없다', async ({ page }) => {
+test('팀 등록 파일은 5MB를 초과하면 선택할 수 없다', async ({ page }) => {
   await page.goto('/admin');
   await page.getByRole('button', { name: /등록 시작/ }).click();
   await page.getByRole('combobox', { name: '대상 대회 *' }).click();
@@ -36,9 +36,9 @@ test('팀 등록 파일은 10MB를 초과하면 선택할 수 없다', async ({ 
   await page.locator('input[type=file]').setInputFiles({
     name: 'large.xlsx',
     mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    buffer: Buffer.alloc(10 * 1024 * 1024 + 1),
+    buffer: Buffer.alloc(5 * 1024 * 1024 + 1),
   });
-  await expect(page.getByText('파일 크기는 10MB 이하여야 합니다.')).toBeVisible();
+  await expect(page.getByText('파일 크기는 5MB 이하여야 합니다.')).toBeVisible();
   await expect(page.getByRole('button', { name: '등록하기' })).toBeDisabled();
 });
 
