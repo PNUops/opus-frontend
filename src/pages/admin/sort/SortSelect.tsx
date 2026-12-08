@@ -34,7 +34,7 @@ const SortSelect = () => {
 
   return (
     <Select onValueChange={handleChange} value={currentSortOption || sortOptions[0].value} disabled={isPending}>
-      <SelectTrigger appearance="admin" className="w-fit min-w-[200px] gap-3">
+      <SelectTrigger className="w-fit min-w-[200px] gap-3">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
