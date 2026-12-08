@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/test';
 import { mockSignInResponsesByEmail } from '../../../src/mocks/data/sign-in';
 
-test.use({ mockModules: ['admin/quick-actions'], timezoneId: 'Asia/Seoul' });
+test.use({ mockModules: ['admin/quick-actions', 'admin/recent-activities'], timezoneId: 'Asia/Seoul' });
 test.beforeEach(async ({ context, baseURL }) => {
   await context.addCookies([
     { name: 'access_token', value: mockSignInResponsesByEmail['admin@pusan.ac.kr'].token, url: baseURL! },
