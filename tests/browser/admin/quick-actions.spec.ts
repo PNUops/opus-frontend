@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/test';
 import { mockSignInResponsesByEmail } from '../../../src/mocks/data/sign-in';
 
-test.use({ mockModules: ['admin/quick-actions'] });
+test.use({ mockModules: ['admin/quick-actions'], timezoneId: 'Asia/Seoul' });
 test.beforeEach(async ({ context, baseURL }) => {
   await context.addCookies([
     { name: 'access_token', value: mockSignInResponsesByEmail['admin@pusan.ac.kr'].token, url: baseURL! },
@@ -40,6 +40,47 @@ test('팀 등록 파일은 5MB를 초과하면 선택할 수 없다', async ({ p
   });
   await expect(page.getByText('파일 크기는 5MB 이하여야 합니다.')).toBeVisible();
   await expect(page.getByRole('button', { name: '등록하기' })).toBeDisabled();
+});
+
+test('팀 등록 요청 중에는 파일을 삭제하거나 교체할 수 없다', async ({ page }) => {
+  await page.goto('/admin');
+  await page.getByRole('button', { name: /등록 시작/ }).click();
+  await page.getByRole('combobox', { name: '대상 대회 *' }).click();
+  await page.getByRole('option', { name: '제6회PNU창의융합SW해커톤' }).click();
+  const dialog = page.getByRole('dialog', { name: '팀 일괄 등록' });
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'original.xlsx',
+    mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    buffer: Buffer.from('test'),
+  });
+  await dialog.getByRole('button', { name: '등록하기' }).click();
+  await expect(dialog.getByRole('button', { name: '선택한 파일 삭제' })).toBeDisabled();
+  await expect(page.locator('input[type=file]')).toBeDisabled();
+  const dataTransfer = await page.evaluateHandle(() => {
+    const transfer = new DataTransfer();
+    transfer.items.add(new File(['replacement'], 'replacement.xlsx'));
+    return transfer;
+  });
+  await dialog.getByText('original.xlsx').locator('..').locator('..').dispatchEvent('drop', { dataTransfer });
+  await expect(dialog.getByText('original.xlsx')).toBeVisible();
+  await expect(dialog.getByText('replacement.xlsx')).toHaveCount(0);
+  await expect(dialog).toBeHidden();
+});
+
+test('제출 일시 변경 시 선택한 현지 시각을 전송한다', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-10-15T03:00:00Z'));
+  await page.goto('/admin');
+  await page.getByRole('button', { name: /항목 추가/ }).click();
+  await page.getByRole('button', { name: /제6회PNU창의융합SW해커톤/ }).click();
+  const dialog = page.getByRole('dialog', { name: '제출 항목 추가' });
+  await dialog.getByLabel('제출 항목 이름').fill('보고서');
+  await dialog.getByRole('button', { name: '.pdf', exact: true }).click();
+  await dialog.getByText('시작일시', { exact: true }).locator('..').getByRole('button').click();
+  await page.getByLabel('시간', { exact: true }).fill('10:30');
+  await dialog.getByRole('button', { name: '2026-10-15 10:30' }).click();
+  const request = page.waitForRequest((req) => req.method() === 'POST' && req.url().endsWith('/submission-items'));
+  await dialog.getByRole('button', { name: '추가', exact: true }).click();
+  expect((await request).postDataJSON().startAt).toBe('2026-10-15T10:30:00');
 });
 
 test('팀 등록 실패 시 행별 오류를 표시한다', async ({ page }) => {

@@ -19,14 +19,14 @@ export const SubmissionDateTimeField = ({ value, onChange }: SubmissionDateTimeF
   const handleDateSelect = (date: Date | undefined) => {
     if (!date) return;
     const next = dayjs(date).hour(current.hour()).minute(current.minute());
-    onChange(next.toISOString());
+    onChange(next.format('YYYY-MM-DDTHH:mm:ss'));
     setOpen(false);
   };
 
   const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const [hours, minutes] = e.target.value.split(':').map(Number);
     if (isNaN(hours) || isNaN(minutes)) return;
-    onChange(current.hour(hours).minute(minutes).toISOString());
+    onChange(current.hour(hours).minute(minutes).format('YYYY-MM-DDTHH:mm:ss'));
   };
 
   return (
