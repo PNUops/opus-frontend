@@ -218,6 +218,7 @@ const QuickActions = () => {
               )}
             </div>
             <ContestTeamSetting
+              key={contest?.contestId ?? 0}
               contestId={contest?.contestId ?? 0}
               maxFileSizeMb={5}
               onPendingChange={setTeamPending}

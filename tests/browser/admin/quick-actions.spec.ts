@@ -42,6 +42,35 @@ test('팀 등록 파일은 5MB를 초과하면 선택할 수 없다', async ({ p
   await expect(page.getByRole('button', { name: '등록하기' })).toBeDisabled();
 });
 
+test('긴 파일 이름을 모바일에서 표시하고 대회를 바꾸면 선택을 초기화한다', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/admin');
+  await page.getByRole('button', { name: /등록 시작/ }).click();
+  const dialog = page.getByRole('dialog', { name: '팀 일괄 등록' });
+  const contest = dialog.getByRole('combobox', { name: '대상 대회 *' });
+  await contest.click();
+  await page.getByRole('option', { name: '제6회PNU창의융합SW해커톤' }).click();
+  const filename = `${'긴파일이름'.repeat(20)}.xlsx`;
+  const file = {
+    name: filename,
+    mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    buffer: Buffer.from('test'),
+  };
+  await dialog.locator('input[type=file]').setInputFiles(file);
+  const name = dialog.getByText(filename, { exact: true });
+  await expect(name).toBeVisible();
+  await expect(dialog.getByRole('button', { name: '등록하기' })).toBeEnabled();
+  const nameBox = await name.boundingBox();
+  const dialogBox = await dialog.boundingBox();
+  expect(nameBox!.x + nameBox!.width).toBeLessThanOrEqual(dialogBox!.x + dialogBox!.width);
+  await contest.click();
+  await page.getByRole('option', { name: '제5회PNU창의융합SW해커톤' }).click();
+  await expect(dialog.getByText(filename, { exact: true })).toHaveCount(0);
+  await expect(dialog.getByRole('button', { name: '등록하기' })).toBeDisabled();
+  await dialog.locator('input[type=file]').setInputFiles(file);
+  await expect(dialog.getByRole('button', { name: '등록하기' })).toBeEnabled();
+});
+
 test('팀 등록 요청 중에는 파일을 삭제하거나 교체할 수 없다', async ({ page }) => {
   await page.goto('/admin');
   await page.getByRole('button', { name: /등록 시작/ }).click();

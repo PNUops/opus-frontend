@@ -68,8 +68,6 @@ const ContestTeamSetting = ({
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(false);
-
-    if (bulkAddTeams.isPending) return;
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
@@ -169,15 +167,17 @@ const ContestTeamSetting = ({
         onDrop={handleDrop}
       >
         {file ? (
-          <div className="flex items-center gap-2 text-gray-700">
-            <PiMicrosoftExcelLogo size={24} className="fill-mainGreen" />
-            <span className="font-semibold">{file.name}</span>
+          <div className="flex w-full min-w-0 items-center justify-center gap-2 text-gray-700">
+            <PiMicrosoftExcelLogo size={24} className="fill-mainGreen shrink-0" />
+            <span className="min-w-0 text-sm font-medium break-all" title={file.name}>
+              {file.name}
+            </span>
             <button
               type="button"
               aria-label="선택한 파일 삭제"
               disabled={bulkAddTeams.isPending}
               onClick={handleRemoveFile}
-              className="rounded-full p-1 hover:bg-gray-200"
+              className="shrink-0 rounded-full p-1 hover:bg-gray-200"
             >
               <FiX size={18} />
             </button>
