@@ -1,23 +1,35 @@
 import { EllipsisVertical, Pencil, Trash2 } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover';
 
-export const AdminPopoverMenu = ({ children, ...props }: React.ComponentProps<'div'>) => {
+export const AdminPopoverMenu = ({
+  children,
+  label = '항목 작업',
+  open,
+  onOpenChange,
+  ...props
+}: React.ComponentProps<'div'> & {
+  label?: string;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}) => {
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={onOpenChange}>
       <PopoverTrigger asChild>
         <button
           type="button"
-          aria-label="항목 작업"
+          aria-label={label}
           className="hover:bg-whiteGray focus-visible:outline-mainBlue flex size-11 shrink-0 items-center justify-center rounded-md text-neutral-600 focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <EllipsisVertical size={18} aria-hidden />
         </button>
       </PopoverTrigger>
-      <PopoverContent align="end" collisionPadding={16} className="w-32 p-1.5">
-        <div className="flex flex-col gap-1" {...props}>
-          {children}
-        </div>
-      </PopoverContent>
+      {open !== false && (
+        <PopoverContent align="end" collisionPadding={16} className="w-max max-w-[calc(100vw-32px)] min-w-32 p-1.5">
+          <div className="flex flex-col gap-1" {...props}>
+            {children}
+          </div>
+        </PopoverContent>
+      )}
     </Popover>
   );
 };
