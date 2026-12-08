@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { ChevronDown, Home, LayoutGrid, MessageSquareShare, X } from 'lucide-react';
+import { ChevronDown, Home, LayoutGrid, MessageSquareShare, Users, X } from 'lucide-react';
 import { useMediaQuery } from '@react-hookz/web';
 import { useSidebar } from '@layout/SidebarContext';
 import { Sheet, SheetClose, SheetContent, SheetTitle } from '@components/ui/sheet';
@@ -179,6 +179,10 @@ const AdminSidebarContent = () => {
           <span>대시보드</span>
         </NavLink>
 
+        <NavLink to="/admin/accounts" className={dashboardLinkClass}>
+          <Users className="h-5 w-5 text-gray-500" strokeWidth={1.8} />
+          <span>계정 관리</span>
+        </NavLink>
         <QueryWrapper loadingStyle="mx-5 mt-6 h-[520px]" errorStyle="mx-5 mt-6 min-h-40 text-sm">
           <AdminContestSidebarContent />
         </QueryWrapper>
