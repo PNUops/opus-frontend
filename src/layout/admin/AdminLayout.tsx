@@ -17,9 +17,9 @@ const AdminLayout = () => {
 
   return (
     <AdminUiProvider>
-      <div className="min-h-[calc(100vh_-_var(--h-header))] bg-white">
+      <div className="flex flex-1 flex-col bg-white">
         <AdminSidebar />
-        <main className="min-h-[calc(100vh_-_var(--h-header))] min-w-0 bg-white lg:ml-[272px]">
+        <main className="min-w-0 flex-1 bg-white lg:ml-[272px]">
           <Outlet />
         </main>
       </div>

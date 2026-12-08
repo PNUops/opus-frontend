@@ -42,6 +42,7 @@ import SubmissionManagePage from '@pages/admin/submission-manage/SubmissionManag
 import TeamDashboardPage from '@pages/me/team/TeamDashboardPage';
 import RoleAssignmentPage from '@pages/admin/role-assignment/RoleAssignmentPage';
 import AdvisorActivityPage from '@pages/me/advisor-activity/AdvisorActivityPage';
+import type { AppRouteObject } from './layout';
 
 const AppRoutes = () =>
   createBrowserRouter([
@@ -49,13 +50,14 @@ const AppRoutes = () =>
       path: '/',
       element: <MainLayout />,
       children: [
-        { index: true, element: <MainPage /> },
+        { index: true, element: <MainPage />, handle: { layout: { background: 'dark' } } },
         {
           element: <FullContainerLayout />,
           children: [{ path: 'contest/:contestId', element: <ContestPage /> }],
         },
         {
           element: <AuthLayout />,
+          handle: { layout: { showFooter: false } },
           children: [
             { path: 'signin', element: <SignInPage /> },
             { path: 'signup', element: <SignUpPage /> },
@@ -75,7 +77,7 @@ const AppRoutes = () =>
         {
           path: 'contest/:contestId/teams/view/:teamId',
           element: (
-            <FullContainer fillViewport={false}>
+            <FullContainer>
               <ProjectDetailPage />
             </FullContainer>
           ),
@@ -103,11 +105,12 @@ const AppRoutes = () =>
         {
           path: 'admin',
           element: <AdminLayout />,
+          handle: { layout: { showFooter: false } },
           children: [
             {
               index: true,
               element: (
-                <FullContainer fillViewport={false} className="my-0 py-10">
+                <FullContainer className="my-0 py-10">
                   <AdminDashBoardPage />
                 </FullContainer>
               ),
@@ -115,7 +118,7 @@ const AppRoutes = () =>
             {
               path: 'accounts',
               element: (
-                <FullContainer fillViewport={false} className="my-0 py-10">
+                <FullContainer className="my-0 py-10">
                   <AccountManagePage />
                 </FullContainer>
               ),
@@ -123,7 +126,7 @@ const AppRoutes = () =>
             {
               path: 'contest/create',
               element: (
-                <FullContainer fillViewport={false} className="my-0 py-10">
+                <FullContainer className="my-0 py-10">
                   <ContestCreatePage />
                 </FullContainer>
               ),
@@ -159,6 +162,6 @@ const AppRoutes = () =>
         { path: '*', element: <NotFoundPage /> },
       ],
     },
-  ]);
+  ] satisfies AppRouteObject[]);
 
 export default AppRoutes;
