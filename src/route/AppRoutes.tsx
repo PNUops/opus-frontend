@@ -134,6 +134,7 @@ const AppRoutes = () =>
             {
               path: 'contest/:contestId',
               element: <AdminContestLayout />,
+              handle: { adminSidebar: 'contest' },
               children: [
                 { index: true, element: <Navigate to="projects" replace /> },
                 // 프로젝트

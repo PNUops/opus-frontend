@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom';
 
 import useAuth from '@hooks/useAuth';
-import AdminSidebar from './AdminSidebar';
+import AdminSidebar from './sidebar/AdminSidebar';
 import { AdminUiProvider } from '@components/admin/AdminUiContext';
 
 const AdminLayout = () => {

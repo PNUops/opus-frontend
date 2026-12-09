@@ -7,6 +7,7 @@ export interface MainLayoutOptions {
 
 export interface AppRouteHandle {
   layout?: Partial<MainLayoutOptions>;
+  adminSidebar?: 'contest';
 }
 
 type AppIndexRouteObject = Omit<IndexRouteObject, 'handle'> & {
