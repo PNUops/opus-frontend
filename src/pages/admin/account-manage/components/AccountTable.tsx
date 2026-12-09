@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { UseQueryResult } from '@tanstack/react-query';
+import type { UseSuspenseQueryResult } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { AdminResponsiveList, type AdminListColumn } from '@components/admin/AdminResponsiveList';
 import { AdminPopoverMenu } from '@components/admin/AdminPopover';
@@ -44,16 +44,15 @@ export const AccountTable = ({
   currentUserId,
   refreshMember,
 }: {
-  query: UseQueryResult<MemberListResponseDto>;
+  query: UseSuspenseQueryResult<MemberListResponseDto>;
   currentUserId: number | undefined;
   refreshMember: (memberId: number) => Promise<MemberDto | undefined>;
 }) => {
   const [selection, setSelection] = useState<{ action: AccountAction; member: MemberDto } | null>(null);
-  const rows: AccountRow[] =
-    query.data?.content.map((member, index) => ({
-      ...member,
-      rowNumber: query.data.number * query.data.size + index + 1,
-    })) ?? [];
+  const rows: AccountRow[] = query.data.content.map((member, index) => ({
+    ...member,
+    rowNumber: query.data.number * query.data.size + index + 1,
+  }));
   const closeDialog = () => setSelection(null);
   const refreshSelectedMember = async () => {
     if (!selection) return;
@@ -63,7 +62,7 @@ export const AccountTable = ({
     <>
       <AdminQueryState query={query} errorMessage={query.error ? getMemberErrorMessage(query.error) : undefined}>
         <p role="status" className="sr-only">
-          검색 결과 {(query.data?.totalElements ?? 0).toLocaleString('ko-KR')}명
+          검색 결과 {query.data.totalElements.toLocaleString('ko-KR')}명
         </p>
         <AdminResponsiveList
           label="계정 목록"

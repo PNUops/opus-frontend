@@ -1,45 +1,45 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { Info } from 'lucide-react';
-import { AdminHeader } from '@components/admin';
-import Pagination from '@components/Pagination';
-import { useUserStore } from '@stores/useUserStore';
-import { membersOption, invalidateMemberQueries } from '@queries/admin/member';
-import { AccountFilterBar, AccountSummary, AccountTable } from '@pages/admin/account-manage/components';
+import AccountList from './components/AccountList';
+import type { FallbackProps } from 'react-error-boundary';
+import { AdminActionButton, AdminHeader } from '@components/admin';
+import { AccountFilterBar, AccountSummary } from '@pages/admin/account-manage/components';
 import { useAccountList } from './hooks/useAccountList';
+import QueryWrapper from '@providers/QueryWrapper';
+import { getMemberErrorMessage } from './memberError';
 
 const AccountManagePage = () => {
   const list = useAccountList();
-  const client = useQueryClient();
-  const userId = useUserStore((state) => state.user?.id);
-
-  const refreshMember = async (memberId: number) => {
-    await invalidateMemberQueries(client);
-    const data = await client.fetchQuery({ ...membersOption(list.params), staleTime: 0 });
-    const refreshedMember = data.content.find((member) => member.memberId === memberId);
-
-    return refreshedMember;
-  };
 
   return (
     <div id="account-page-focus" tabIndex={-1} className="flex w-full min-w-0 flex-col gap-5 outline-none">
       <AdminHeader title="계정 관리" description="일반 회원의 계정 상태와 서비스 전체 역할을 관리합니다." />
-      <AccountSummary />
+      <section aria-label="전체 회원 요약">
+        <QueryWrapper loadingStyle="my-0 h-20 rounded-md" errorFallback={AccountQueryError}>
+          <AccountSummary />
+        </QueryWrapper>
+      </section>
       <div className="flex min-w-0 flex-col gap-6">
         <AccountFilterBar filters={list.filters} onChange={list.updateFilters} />
-        <AccountTable query={list.query} currentUserId={userId} refreshMember={refreshMember} />
-        {list.query.isSuccess && (
-          <div className="flex flex-col gap-6">
-            <p className="flex items-start gap-2 text-xs leading-6 text-neutral-500">
-              <Info aria-hidden className="text-mainBlue mt-1 size-4 shrink-0" />
-              회원의 계정 상태와 서비스 역할을 관리합니다.
-            </p>
-            {list.totalPages > 0 && (
-              <Pagination currentPage={list.currentPage} totalPages={list.totalPages} onPageChange={list.setPage} />
-            )}
-          </div>
-        )}
+        <QueryWrapper
+          loadingStyle="my-0 h-96 rounded-md"
+          errorFallback={AccountQueryError}
+          resetKeys={[list.params.keyword, list.params.roleType, list.params.status, list.params.page]}
+        >
+          <AccountList params={list.params} currentPage={list.currentPage} setPage={list.setPage} />
+        </QueryWrapper>
       </div>
     </div>
   );
 };
+
+const AccountQueryError = ({ error, resetErrorBoundary }: FallbackProps) => (
+  <div className="flex flex-col items-center gap-4 py-10">
+    <p role="alert" className="text-destructive text-sm leading-6">
+      {getMemberErrorMessage(error)}
+    </p>
+    <AdminActionButton variant="outline" onClick={resetErrorBoundary}>
+      다시 시도
+    </AdminActionButton>
+  </div>
+);
+
 export default AccountManagePage;

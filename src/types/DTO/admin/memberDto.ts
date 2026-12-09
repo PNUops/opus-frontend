@@ -9,6 +9,7 @@ export interface SearchAdminMembersParams {
   roleType?: MemberRoleType;
 }
 export interface MemberListParams {
+  /** 이름, 학번, 이메일 부분 일치 검색어 */
   keyword?: string;
   roleType?: MemberRole;
   status?: MemberStatus;
