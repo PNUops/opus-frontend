@@ -9,7 +9,6 @@ import useScrollToTop from '@hooks/useScrollToTop';
 
 import { Toaster } from '@components/Toaster';
 import AxiosInterceptorProvider from '@providers/AxiosInterceptorProvider';
-import { SidebarProvider } from './SidebarContext';
 import { cn } from '@utils/classname';
 import { resolveMainLayout } from '../route/layout';
 
@@ -22,15 +21,13 @@ const MainLayout = () => {
 
   return (
     <AxiosInterceptorProvider>
-      <SidebarProvider>
-        <div className={cn('flex min-h-dvh min-w-[350px] flex-col', background === 'dark' && 'bg-[#06172f]')}>
-          {showHeader && <Header />}
-          <div className="flex flex-1 flex-col">
-            <Outlet />
-          </div>
-          {showFooter && <Footer />}
+      <div className={cn('flex min-h-dvh min-w-[350px] flex-col', background === 'dark' && 'bg-[#06172f]')}>
+        {showHeader && <Header />}
+        <div className="flex flex-1 flex-col">
+          <Outlet />
         </div>
-      </SidebarProvider>
+        {showFooter && <Footer />}
+      </div>
       <Toaster />
       <ReactQueryDevtools />
     </AxiosInterceptorProvider>

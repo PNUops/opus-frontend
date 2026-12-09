@@ -1,17 +1,15 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { matchPath, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { matchPath, NavLink, useLocation } from 'react-router-dom';
 
 import { adminContestSidebarSections, type AdminContestSidebarSection } from '@constants/adminSidebarData';
 import { cn } from '@utils/classname';
 import { contestsOption } from '@queries/contest';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select';
+import AdminContestSelect from './AdminContestSelect';
 
 interface AdminContestSidebarProps {
   contestId: number;
-  isDesktop: boolean;
-  onNavigate: () => void;
 }
 
 const getContestLinkPath = (contestId: number, to: string) => `/admin/contest/${contestId}/${to}`;
@@ -32,10 +30,9 @@ const contestLinkClass = ({ isActive }: { isActive: boolean }) =>
       : 'border-l-transparent text-gray-700 hover:bg-mainBlue/5',
   );
 
-const AdminContestSidebar = ({ contestId, isDesktop, onNavigate }: AdminContestSidebarProps) => {
+const AdminContestSidebar = ({ contestId }: AdminContestSidebarProps) => {
   const { data: contests } = useSuspenseQuery(contestsOption());
   const location = useLocation();
-  const navigate = useNavigate();
   const activeSectionTitle = getActiveSectionTitle(location.pathname, contestId);
   const [openSectionTitle, setOpenSectionTitle] = useState<string | null>(activeSectionTitle);
   const hasSelectedContest = contests.some((contest) => contest.contestId === contestId);
@@ -44,33 +41,14 @@ const AdminContestSidebar = ({ contestId, isDesktop, onNavigate }: AdminContestS
     setOpenSectionTitle(activeSectionTitle);
   }, [activeSectionTitle]);
 
-  const handleContestChange = (nextContestId: string) => {
-    navigate(`/admin/contest/${nextContestId}`, { replace: true });
-    onNavigate();
-  };
-
   const handleSectionClose = () => setOpenSectionTitle(activeSectionTitle);
+
+  if (!hasSelectedContest) return null;
 
   return (
     <>
       <div className="mx-5 mt-6">
-        <Select value={hasSelectedContest ? String(contestId) : ''} onValueChange={handleContestChange}>
-          <SelectTrigger
-            aria-label="관리할 대회"
-            className="border-lightGray min-h-11 w-full rounded-none border-0 border-b bg-transparent px-0 py-0 text-[15px] font-normal text-gray-900 shadow-none focus:ring-0 focus:ring-offset-0 focus:outline-none lg:min-h-10"
-            iconClassName="stroke-mainBlue h-4 w-4 opacity-100"
-            disabled={contests.length === 0}
-          >
-            <SelectValue placeholder="대회를 선택해주세요" />
-          </SelectTrigger>
-          <SelectContent className="border-lightGray bg-white">
-            {contests.map((contest) => (
-              <SelectItem key={contest.contestId} value={String(contest.contestId)}>
-                {contest.contestName}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <AdminContestSelect contestId={contestId} />
       </div>
 
       <div className="mt-6 flex flex-col">
@@ -79,10 +57,8 @@ const AdminContestSidebar = ({ contestId, isDesktop, onNavigate }: AdminContestS
             key={section.title}
             contestId={contestId}
             isActive={activeSectionTitle === section.title}
-            isDesktop={isDesktop}
             isOpen={openSectionTitle === section.title}
             onClose={handleSectionClose}
-            onNavigate={onNavigate}
             onOpen={() => setOpenSectionTitle(section.title)}
             onToggle={() => setOpenSectionTitle((current) => (current === section.title ? null : section.title))}
             section={section}
@@ -96,10 +72,8 @@ const AdminContestSidebar = ({ contestId, isDesktop, onNavigate }: AdminContestS
 interface AdminContestSidebarSectionProps {
   contestId: number;
   isActive: boolean;
-  isDesktop: boolean;
   isOpen: boolean;
   onClose: () => void;
-  onNavigate: () => void;
   onOpen: () => void;
   onToggle: () => void;
   section: AdminContestSidebarSection;
@@ -108,15 +82,13 @@ interface AdminContestSidebarSectionProps {
 const AdminContestSidebarSection = ({
   contestId,
   isActive,
-  isDesktop,
   isOpen,
   onClose,
-  onNavigate,
   onOpen,
   onToggle,
   section,
 }: AdminContestSidebarSectionProps) => (
-  <section onMouseEnter={() => isDesktop && onOpen()} onMouseLeave={() => isDesktop && onClose()}>
+  <section onMouseEnter={onOpen} onMouseLeave={onClose}>
     <button
       type="button"
       className={cn(
@@ -142,7 +114,7 @@ const AdminContestSidebarSection = ({
       <ul inert={!isOpen} className="min-h-0 overflow-hidden">
         {section.links.map((link) => (
           <li key={link.to}>
-            <NavLink to={getContestLinkPath(contestId, link.to)} className={contestLinkClass} onClick={onNavigate}>
+            <NavLink to={getContestLinkPath(contestId, link.to)} className={contestLinkClass}>
               {link.label}
             </NavLink>
           </li>

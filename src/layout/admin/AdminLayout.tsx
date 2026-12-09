@@ -1,14 +1,20 @@
-import { Outlet } from 'react-router-dom';
-import { Menu } from 'lucide-react';
+import { useMediaQuery } from '@react-hookz/web';
+import { Outlet, useMatches } from 'react-router-dom';
 
 import useAuth from '@hooks/useAuth';
-import { useSidebar } from '@layout/SidebarContext';
+import { parsePositiveId } from '@utils/id';
 import AdminSidebar from './sidebar/AdminSidebar';
+import AdminMobileNavigation from './AdminMobileNavigation';
 import { AdminUiProvider } from '@components/admin/AdminUiContext';
 
 const AdminLayout = () => {
+  const isDesktop = useMediaQuery('(min-width: 1024px)') ?? false;
   const { isAdmin } = useAuth();
-  const { toggle, isOpen, triggerRef } = useSidebar();
+  const contestMatch = useMatches().find(({ handle }) => {
+    if (typeof handle !== 'object' || handle === null || !('adminSidebar' in handle)) return false;
+    return handle.adminSidebar === 'contest';
+  });
+  const contestId = contestMatch ? parsePositiveId(contestMatch.params.contestId) : null;
 
   if (!isAdmin) {
     return (
@@ -21,23 +27,9 @@ const AdminLayout = () => {
   return (
     <AdminUiProvider>
       <div className="flex flex-1 flex-col bg-white">
-        <AdminSidebar />
+        {isDesktop && <AdminSidebar contestId={contestId} />}
         <main className="min-w-0 flex-1 bg-white lg:ml-[272px]">
-          <div className="sticky top-0 z-20 bg-white px-4 py-3 sm:px-8 lg:hidden">
-            <button
-              ref={triggerRef}
-              id="admin-menu-trigger"
-              type="button"
-              aria-label="관리자 메뉴 열기"
-              aria-expanded={isOpen}
-              aria-controls="admin-mobile-navigation"
-              onClick={toggle}
-              className="border-lightGray text-mainBlue hover:bg-whiteGray focus-visible:outline-mainBlue flex min-h-11 items-center gap-1.5 rounded-md border px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              <Menu className="size-4" aria-hidden />
-              관리 메뉴
-            </button>
-          </div>
+          {!isDesktop && <AdminMobileNavigation contestId={contestId} />}
           <Outlet />
         </main>
       </div>
