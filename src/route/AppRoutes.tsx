@@ -105,7 +105,7 @@ const AppRoutes = () =>
         {
           path: 'admin',
           element: <AdminLayout />,
-          handle: { layout: { showFooter: false } },
+          handle: { layout: { showHeader: false, showFooter: false } },
           children: [
             {
               index: true,

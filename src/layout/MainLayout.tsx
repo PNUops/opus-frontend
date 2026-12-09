@@ -15,7 +15,7 @@ import { resolveMainLayout } from '../route/layout';
 
 const MainLayout = () => {
   const { isAuthInit } = useAuthInit();
-  const { showFooter, background } = resolveMainLayout(useMatches());
+  const { showHeader, showFooter, background } = resolveMainLayout(useMatches());
   useScrollToTop();
 
   if (!isAuthInit) return <></>;
@@ -24,7 +24,7 @@ const MainLayout = () => {
     <AxiosInterceptorProvider>
       <SidebarProvider>
         <div className={cn('flex min-h-dvh min-w-[350px] flex-col', background === 'dark' && 'bg-[#06172f]')}>
-          <Header />
+          {showHeader && <Header />}
           <div className="flex flex-1 flex-col">
             <Outlet />
           </div>

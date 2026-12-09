@@ -1,6 +1,7 @@
 import type { IndexRouteObject, NonIndexRouteObject } from 'react-router-dom';
 
 export interface MainLayoutOptions {
+  showHeader: boolean;
   showFooter: boolean;
   background: 'default' | 'dark';
 }
@@ -22,6 +23,7 @@ type AppNonIndexRouteObject = Omit<NonIndexRouteObject, 'handle' | 'children'> &
 export type AppRouteObject = AppIndexRouteObject | AppNonIndexRouteObject;
 
 export const DEFAULT_MAIN_LAYOUT: Readonly<MainLayoutOptions> = {
+  showHeader: true,
   showFooter: true,
   background: 'default',
 };
@@ -31,6 +33,7 @@ export const resolveMainLayout = (matches: ReadonlyArray<{ handle: unknown }>): 
 
   for (const match of matches) {
     const overrides = (match.handle as AppRouteHandle | undefined)?.layout;
+    layout.showHeader = overrides?.showHeader ?? layout.showHeader;
     layout.showFooter = overrides?.showFooter ?? layout.showFooter;
     layout.background = overrides?.background ?? layout.background;
   }

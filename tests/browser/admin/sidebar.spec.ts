@@ -9,6 +9,35 @@ test.beforeEach(async ({ context, baseURL }) => {
   ]);
 });
 
+for (const path of ['/admin', '/admin/accounts', '/admin/contest/create', '/admin/contest/1/projects']) {
+  test(`관리자 경로 ${path}에서는 서비스 헤더와 개인 알림·프로필 조회를 제공하지 않는다`, async ({ page }) => {
+    const personalRequests: string[] = [];
+    page.on('request', (request) => {
+      const pathname = new URL(request.url()).pathname;
+      if (pathname === '/api/notifications' || pathname === '/api/members/me/images/profile') {
+        personalRequests.push(pathname);
+      }
+    });
+
+    await page.goto(path);
+
+    await expect(page.getByRole('complementary', { name: '관리자 사이드 내비게이션' })).toBeVisible();
+    await expect(page.getByRole('banner')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: '프로필 메뉴 열기', exact: true })).toHaveCount(0);
+    expect(personalRequests).toEqual([]);
+  });
+}
+
+test('관리자 화면에서 서비스 홈으로 이동하면 공통 헤더와 프로필 메뉴를 표시한다', async ({ page }) => {
+  await page.goto('/admin');
+  const sidebar = page.getByRole('complementary', { name: '관리자 사이드 내비게이션' });
+  await sidebar.getByRole('link', { name: '서비스 홈', exact: true }).click();
+
+  await expect(page).toHaveURL('/');
+  await expect(page.getByRole('banner')).toBeVisible();
+  await expect(page.getByRole('button', { name: '프로필 메뉴 열기', exact: true })).toBeVisible();
+});
+
 test('루트 메뉴에서 관리 영역으로 이동하고 현재 위치를 표시한다', async ({ page }) => {
   await page.goto('/admin');
   const sidebar = page.getByRole('complementary', { name: '관리자 사이드 내비게이션' });
