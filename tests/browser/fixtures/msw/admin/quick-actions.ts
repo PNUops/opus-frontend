@@ -17,4 +17,10 @@ export const handlers = [
       : HttpResponse.json({}, { status: 201 }),
   ),
   http.get('/api/contests/:contestId/notices', () => HttpResponse.json([])),
+  http.post('/api/contests/:contestId/notices', async ({ params }) => {
+    await delay(5000);
+    return params.contestId === '2'
+      ? HttpResponse.json({ message: '저장 실패' }, { status: 500 })
+      : HttpResponse.json({}, { status: 201 });
+  }),
 ];

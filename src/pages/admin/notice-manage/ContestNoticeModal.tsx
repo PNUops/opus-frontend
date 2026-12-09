@@ -18,9 +18,23 @@ interface ContestNoticeModalProps {
   noticeId?: number;
   isOpen?: boolean;
   closeModal: () => void;
+  contestName?: string;
+  onRequestClose?: () => void;
+  onDirtyChange?: () => void;
+  onPendingChange?: (pending: boolean) => void;
 }
 
-export const ContestNoticeModal = ({ type, contestId, noticeId, isOpen, closeModal }: ContestNoticeModalProps) => {
+export const ContestNoticeModal = ({
+  type,
+  contestId,
+  noticeId,
+  isOpen,
+  closeModal,
+  contestName,
+  onRequestClose,
+  onDirtyChange,
+  onPendingChange,
+}: ContestNoticeModalProps) => {
   const toast = useToast();
   const [title, setTitle] = useState<string>('');
   const [description, setDescription] = useState<string>('');
@@ -35,6 +49,8 @@ export const ContestNoticeModal = ({ type, contestId, noticeId, isOpen, closeMod
       }
       return createContestNotice(contestId, payload);
     },
+    onMutate: () => onPendingChange?.(true),
+    onSettled: () => onPendingChange?.(false),
   });
 
   useEffect(() => {
@@ -45,6 +61,10 @@ export const ContestNoticeModal = ({ type, contestId, noticeId, isOpen, closeMod
   }, [type, isOpen, notice]);
 
   const handleClose = () => {
+    if (onRequestClose) {
+      onRequestClose();
+      return;
+    }
     setTitle(notice?.title || '');
     setDescription(notice?.description || '');
     closeModal();
@@ -78,6 +98,12 @@ export const ContestNoticeModal = ({ type, contestId, noticeId, isOpen, closeMod
   return (
     <DialogContent appearance="admin" className="w-[560px]" closeDisabled={upsertMutation.isPending}>
       <DialogTitle className="text-2xl font-bold">{`공지사항 ${type === 'create' ? '추가' : '수정'}`}</DialogTitle>
+      {contestName && (
+        <div className="rounded-md bg-blue-50 px-4 py-3 text-neutral-800">
+          <p className="text-xs text-neutral-600">대상 대회</p>
+          <p className="mt-1 text-sm font-semibold">{contestName}</p>
+        </div>
+      )}
       <div className="grid grid-cols-1 gap-2">
         <label htmlFor="title" className="text-sm font-medium">
           제목
@@ -88,7 +114,10 @@ export const ContestNoticeModal = ({ type, contestId, noticeId, isOpen, closeMod
           id="title"
           placeholder="제목을 입력해주세요"
           value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          onChange={(e) => {
+            setTitle(e.target.value);
+            onDirtyChange?.();
+          }}
         />
         <label htmlFor="description" className="text-sm font-medium">
           본문
@@ -103,7 +132,10 @@ export const ContestNoticeModal = ({ type, contestId, noticeId, isOpen, closeMod
           aria-describedby="description-count"
           aria-invalid={isDescriptionTooLong}
           value={description}
-          onChange={(e) => setDescription(e.target.value)}
+          onChange={(e) => {
+            setDescription(e.target.value);
+            onDirtyChange?.();
+          }}
         />
         <p
           id="description-count"

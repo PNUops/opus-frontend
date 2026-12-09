@@ -6,6 +6,7 @@ import type { SubmissionItemRequestDto, SubmissionItemResponseDto } from '@dto/s
 const itemsByContest = new Map<string, SubmissionItemResponseDto[]>();
 
 export const quickActionsHandlers = [
+  http.post(`${API_BASE_URL}/api/contests/:contestId/notices`, () => HttpResponse.json({}, { status: 201 })),
   http.get(`${API_BASE_URL}/api/contests/:contestId/tracks`, () => HttpResponse.json(mockTracksAdminResponse)),
   http.post(`${API_BASE_URL}/api/contests/:contestId/teams/bulk`, () =>
     HttpResponse.json(mockContestBulkAddTeamsResponse),

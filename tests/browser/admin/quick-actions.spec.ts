@@ -184,10 +184,45 @@ test('선택한 대회로 제출 항목을 저장하고 실패 시 입력을 유
   }
 });
 
-test('대회 공지 작성은 선택한 대회의 공지 관리로 이동한다', async ({ page }) => {
+test('대회 공지를 대시보드에서 작성하고 실패 시 내용을 유지한다', async ({ page }) => {
   await page.goto('/admin');
-  await page.getByRole('button', { name: /공지 작성/ }).click();
-  await page.getByRole('button', { name: /제5회PNU창의융합SW해커톤/ }).click();
-  await expect(page).toHaveURL(/\/admin\/contest\/2\/notices$/);
-  await expect(page.getByRole('button', { name: '+ 새 공지' })).toBeVisible();
+  for (const [name, id, success] of [
+    ['제5회PNU창의융합SW해커톤', 2, false],
+    ['제6회PNU창의융합SW해커톤', 1, true],
+  ] as const) {
+    if (success) await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole('button', { name: /공지 작성/ }).click();
+    await page.getByRole('button', { name: new RegExp(name) }).click();
+    const dialog = page.getByRole('dialog', { name: '공지사항 추가' });
+    await expect(dialog).toContainText(name);
+    await dialog.getByLabel('제목').fill('대회 안내');
+    await dialog.getByLabel('본문').fill('공지 내용');
+    const request = page.waitForRequest(
+      (req) => req.method() === 'POST' && req.url().endsWith(`/api/contests/${id}/notices`),
+    );
+    await dialog.getByRole('button', { name: '추가' }).click();
+    await expect(dialog.getByRole('button', { name: '취소' })).toBeDisabled();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeVisible();
+    expect((await request).postDataJSON()).toEqual({ title: '대회 안내', description: '공지 내용' });
+    if (success) {
+      await expect(dialog).toBeHidden();
+      await expect(page).toHaveURL(/\/admin$/);
+      await expect(page.getByRole('button', { name: /공지 작성/ })).toBeFocused();
+    } else {
+      await expect(dialog.getByText('저장에 실패했어요.', { exact: false })).toBeVisible();
+      await expect(dialog.getByLabel('본문')).toHaveValue('공지 내용');
+      await dialog.getByRole('button', { name: '취소' }).click();
+      await page
+        .getByRole('dialog', { name: '작성을 취소하시겠어요?' })
+        .getByRole('button', { name: '계속 작성' })
+        .click();
+      await expect(dialog.getByLabel('본문')).toHaveValue('공지 내용');
+      await dialog.getByRole('button', { name: '취소' }).click();
+      await page
+        .getByRole('dialog', { name: '작성을 취소하시겠어요?' })
+        .getByRole('button', { name: '작성 취소' })
+        .click();
+    }
+  }
 });

@@ -15,6 +15,7 @@ import type { SubmissionItemRequestDto } from '@dto/submissionDto';
 import type { ContestResponseDto } from '@dto/contestsDto';
 import ContestTeamSetting from './team-setting/ContestTeamSetting';
 import { SubmissionFormModal } from './submission-manage/components/SubmissionFormModal';
+import { ContestNoticeModal } from './notice-manage/ContestNoticeModal';
 
 type Action = 'teams' | 'notice' | 'submission';
 const actions = [
@@ -46,6 +47,8 @@ const QuickActions = () => {
   const [contest, setContest] = useState<ContestResponseDto | null>(null);
   const [teamPending, setTeamPending] = useState(false);
   const [submissionDirty, setSubmissionDirty] = useState(false);
+  const [noticeDirty, setNoticeDirty] = useState(false);
+  const [noticePending, setNoticePending] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const navigate = useNavigate();
@@ -75,18 +78,13 @@ const QuickActions = () => {
     setAction(null);
     setContest(null);
     setSubmissionDirty(false);
+    setNoticeDirty(false);
     setConfirmDiscard(false);
     requestAnimationFrame(() => triggerRef.current?.focus());
   };
   const requestClose = () => {
-    if (action === 'submission' && submissionDirty) setConfirmDiscard(true);
+    if ((action === 'submission' && submissionDirty) || (action === 'notice' && noticeDirty)) setConfirmDiscard(true);
     else close();
-  };
-  const chooseContest = (selected: ContestResponseDto) => {
-    if (action === 'notice') {
-      close();
-      navigate(`/admin/contest/${selected.contestId}/notices`);
-    } else setContest(selected);
   };
   const currentAction = actions.find((item) => item.id === action);
 
@@ -127,7 +125,7 @@ const QuickActions = () => {
       <Dialog
         open={action !== null}
         onOpenChange={(open) => {
-          if (!open && !teamPending && !createSubmission.isPending) requestClose();
+          if (!open && !teamPending && !noticePending && !createSubmission.isPending) requestClose();
         }}
       >
         {action && action !== 'teams' && !contest && (
@@ -155,7 +153,7 @@ const QuickActions = () => {
                     <li key={item.contestId}>
                       <button
                         type="button"
-                        onClick={() => chooseContest(item)}
+                        onClick={() => setContest(item)}
                         className="border-lightGray focus-visible:outline-mainBlue flex min-h-11 w-full items-center justify-between gap-3 rounded-md border px-4 py-3 text-left text-sm hover:bg-blue-50 focus-visible:outline-2"
                       >
                         <span>{item.contestName}</span>
@@ -229,6 +227,17 @@ const QuickActions = () => {
               }}
             />
           </DialogContent>
+        )}
+        {action === 'notice' && contest && (
+          <ContestNoticeModal
+            type="create"
+            contestId={contest.contestId}
+            contestName={contest.contestName}
+            closeModal={close}
+            onRequestClose={requestClose}
+            onDirtyChange={() => setNoticeDirty(true)}
+            onPendingChange={setNoticePending}
+          />
         )}
         {action === 'submission' &&
           contest &&
