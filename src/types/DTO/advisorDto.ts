@@ -1,8 +1,8 @@
-import type { MemberType } from 'types/MemberType';
+import type { MemberRoleType } from 'types/MemberRoleType';
 
 import type { SubmissionFileResponseDto } from './submissionDto';
 
-export type AdvisorRoleType = Extract<MemberType, 'ROLE_교수' | 'ROLE_외부멘토'>;
+export type AdvisorRoleType = Extract<MemberRoleType, 'ROLE_교수' | 'ROLE_외부멘토'>;
 export type AdvisorFeedbackStatus = 'PENDING' | 'COMPLETED';
 
 export interface AdvisorProjectDto {

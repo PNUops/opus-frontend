@@ -39,7 +39,7 @@ import { ProjectDetailsEditDto } from '@dto/projectEditorDto';
 import { PreviewImagesResponseDto, PreviewResult } from '@dto/projectViewerDto';
 import { TeamDetailDto } from '@dto/teams/teamsDto';
 import { RequiredFieldsDto } from '@dto/requiredFieldsDto';
-import { MemberType } from 'types/MemberType';
+import type { TeamMemberRoleType } from 'types/MemberRoleType';
 
 interface ProjectFormState {
   contestId: number | null;
@@ -86,8 +86,6 @@ type ProjectImageAction =
   | { type: 'ADD_PREVIEWS_FILES'; payload: File[] }
   | { type: 'MARK_PREVIEW_FOR_DELETE'; payload: number }
   | { type: 'RESET_IMAGES_AFTER_SAVE' };
-
-type TeamMemberRoleType = Extract<MemberType, 'ROLE_팀장' | 'ROLE_팀원'>;
 
 export interface FormTeamMember {
   clientId: string;

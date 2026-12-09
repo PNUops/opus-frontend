@@ -1,12 +1,12 @@
-﻿import type { MemberType } from 'types/MemberType';
+﻿import type { MemberRoleType } from 'types/MemberRoleType';
 import type { PaginationResponseDto } from '@dto/commonDto';
 
-export type MemberRole = Extract<MemberType, 'ROLE_학생' | 'ROLE_교수' | 'ROLE_직원' | 'ROLE_외부멘토' | 'ROLE_관리자'>;
+export type MemberRole = MemberRoleType;
 export type BaseMemberRole = Exclude<MemberRole, 'ROLE_관리자'>;
 export type MemberStatus = 'ACTIVE' | 'WITHDRAWN';
 export interface SearchAdminMembersParams {
   keyword: string;
-  roleType?: MemberType;
+  roleType?: MemberRoleType;
 }
 export interface MemberListParams {
   keyword?: string;
