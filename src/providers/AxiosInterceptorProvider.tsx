@@ -5,6 +5,7 @@ import apiClient from '@apis/apiClient';
 import { getAccessToken, isTokenExpired } from '@utils/token';
 import { useToast } from '@hooks/useToast';
 import useAuth from '@hooks/useAuth';
+import { safeInvitationPath } from '@utils/invitation';
 
 interface AxiosInterceptorProviderProps {
   children: ReactNode;
@@ -21,7 +22,8 @@ const AxiosInterceptorProvider = ({ children }: AxiosInterceptorProviderProps) =
   const handleTokenExpired = useCallback(() => {
     signOut();
     toast('세션이 만료되었어요. 다시 로그인해주세요.', 'error');
-    navigate('/signin');
+    const invitation = safeInvitationPath(window.location.pathname);
+    navigate('/signin', invitation ? { state: { invitation } } : undefined);
   }, [signOut, toast, navigate]);
 
   useEffect(() => {
