@@ -124,7 +124,7 @@ export const SubmissionFormModal = ({
             value={values.trackId === null ? ALL_TRACKS : String(values.trackId)}
             onValueChange={(v) => update('trackId', v === ALL_TRACKS ? null : Number(v))}
           >
-            <SelectTrigger appearance="admin" aria-label="대상 분과" className="w-full">
+            <SelectTrigger aria-label="대상 분과" className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -156,7 +156,7 @@ export const SubmissionFormModal = ({
 
         <FormRow label="파일 크기">
           <Select value={String(values.maxFileSizeMb)} onValueChange={(v) => update('maxFileSizeMb', Number(v))}>
-            <SelectTrigger appearance="admin" aria-label="파일 크기" className="w-full">
+            <SelectTrigger aria-label="파일 크기" className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -195,7 +195,7 @@ export const SubmissionFormModal = ({
 
         <FormRow label={<VisibilityLabel />}>
           <Select value={values.visibility} onValueChange={(v) => update('visibility', v as SubmissionVisibility)}>
-            <SelectTrigger appearance="admin" aria-label="공개 범위" className="w-full">
+            <SelectTrigger aria-label="공개 범위" className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

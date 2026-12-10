@@ -27,7 +27,7 @@ const CategorySelect = ({ categoryId, onChange }: CategorySelectProps) => {
 
   return (
     <Select onValueChange={onChange} value={categoryId}>
-      <SelectTrigger appearance="admin" className="w-[250px]">
+      <SelectTrigger className="w-[250px]">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

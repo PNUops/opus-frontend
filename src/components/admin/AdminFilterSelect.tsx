@@ -28,7 +28,7 @@ export const AdminFilterSelect = <T extends string>({
         if (option) onChange(option.value);
       }}
     >
-      <SelectTrigger appearance="admin" aria-label={label} className={cn('w-fit min-w-[140px] gap-3', className)}>
+      <SelectTrigger aria-label={label} className={cn('w-fit min-w-[140px] gap-3', className)}>
         <SelectValue placeholder={label}>{label}</SelectValue>
       </SelectTrigger>
       <SelectContent collisionPadding={16} className="border-lightGray shadow-sm">

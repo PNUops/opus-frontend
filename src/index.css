@@ -177,6 +177,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    overflow-y: scroll;
   }
   button {
     @apply cursor-pointer;

@@ -5,7 +5,14 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tsconfigPaths(), tailwindcss()],
+  plugins: [
+    react(),
+    tsconfigPaths({
+      // Local backups and worktrees may contain incomplete or unrelated configs.
+      skip: (dir) => ['.local-backups', '.worktrees', '.demo-worktrees'].includes(dir),
+    }),
+    tailwindcss(),
+  ],
   css: {
     postcss: './postcss.config.cjs',
   },

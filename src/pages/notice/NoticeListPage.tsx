@@ -20,7 +20,7 @@ const NoticeListPage = () => (
   <section aria-labelledby="notice-list-title" className="mx-auto w-full max-w-4xl">
     <header className="pb-6 sm:pb-8">
       <h1 id="notice-list-title" className="text-2xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-3xl">
-        전체 공지사항
+        대표 공지사항
       </h1>
       <p className="text-midGray mt-2 text-sm sm:text-base">OPUS의 새로운 소식과 주요 안내를 확인할 수 있어요.</p>
     </header>

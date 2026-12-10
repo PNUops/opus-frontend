@@ -20,7 +20,7 @@ const ContestSelect = ({ contestId, onChange }: ContestSelectProps) => {
 
   return (
     <Select onValueChange={onChange} value={contestId}>
-      <SelectTrigger appearance="admin" className="w-fit min-w-[220px] gap-3">
+      <SelectTrigger className="w-fit min-w-[220px] gap-3">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
