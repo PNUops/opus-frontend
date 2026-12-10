@@ -3,7 +3,9 @@ import { API_BASE_URL } from '@constants/env';
 import { useToast } from '@hooks/useToast';
 import { postSetOAuthRedirect } from '@apis/oauth';
 
-const GoogleSignInButton = () => {
+import { rememberOAuthReturn } from '@utils/invitation';
+
+const GoogleSignInButton = ({ invitation }: { invitation?: string | null }) => {
   const GOOGLE_AUTH_URL = `${API_BASE_URL}/api/oauth2/authorization/google`;
 
   const toast = useToast();
@@ -13,6 +15,7 @@ const GoogleSignInButton = () => {
       if (import.meta.env.DEV) {
         await postSetOAuthRedirect('local');
       }
+      rememberOAuthReturn(invitation);
       window.location.href = GOOGLE_AUTH_URL;
     } catch {
       toast('구글 로그인 도중 오류가 발생했어요.', 'error');

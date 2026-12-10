@@ -2,7 +2,7 @@ import { test, expect } from '../fixtures/test';
 import { expectMswReady } from '../support/ready';
 import { mockSignInResponsesByEmail } from '../../../src/mocks/data/sign-in';
 
-test.use({ mockModules: ['admin/sidebar'] });
+test.use({ mockModules: ['admin/sidebar', 'admin/account-filters'] });
 
 test('계정 상태·역할을 유지하며 검색어를 적용하고 지울 수 있다', async ({ page, context, baseURL }) => {
   await context.addCookies([
@@ -14,7 +14,7 @@ test('계정 상태·역할을 유지하며 검색어를 적용하고 지울 수
   await page.getByRole('option', { name: '활성', exact: true }).click();
   await page.getByRole('combobox', { name: 'OPUS 역할 전체' }).click();
   await page.getByRole('option', { name: '학생', exact: true }).click();
-  const waitForList = (keyword: string | null) =>
+  const waitForList = (keyword: string) =>
     page.waitForResponse((response) => {
       const { pathname, searchParams } = new URL(response.url());
       return (
@@ -28,7 +28,12 @@ test('계정 상태·역할을 유지하며 검색어를 적용하고 지울 수
     });
   const search = page.getByRole('searchbox');
   await Promise.all([waitForList('Alice'), search.fill('Alice')]);
-  await Promise.all([waitForList(null), page.getByRole('button', { name: '검색어 지우기' }).click()]);
+  await expect(page.getByRole('cell', { name: 'Alice', exact: true })).toBeVisible();
+  await expect(page.getByRole('cell', { name: 'Bob', exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: '검색어 지우기' }).click();
+  await expect(page.getByRole('cell', { name: 'Bob', exact: true })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: '활성', exact: true })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: '학생', exact: true })).toBeVisible();
   await expect(search).toBeFocused();
   await expect(search).toHaveValue('');
 });

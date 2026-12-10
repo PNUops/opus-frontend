@@ -1,11 +1,7 @@
-﻿import axios from 'axios';
-import { getApiErrorMessage } from '@utils/error';
-
-export const getMemberErrorStatus = (error: unknown) =>
-  axios.isAxiosError(error) ? error.response?.status : undefined;
+﻿import { getApiErrorMessage, getApiErrorStatus } from '@utils/error';
 
 export const getMemberErrorMessage = (error: unknown) => {
-  const status = getMemberErrorStatus(error);
+  const status = getApiErrorStatus(error);
   const messages: Record<number, string> = {
     400: '입력값을 확인해 주세요.',
     401: '인증이 만료되었습니다. 다시 로그인해 주세요.',

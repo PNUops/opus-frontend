@@ -19,6 +19,8 @@ import AdminContestLayout from '@layout/admin/contest/AdminContestLayout';
 import FullContainer from '@layout/FullContainer';
 import AdminDashBoardPage from '@pages/admin/AdminDashBoardPage';
 import AccountManagePage from '@pages/admin/account-manage/AccountManagePage';
+import InvitationManagePage from '@pages/admin/invitations/InvitationManagePage';
+import InvitationPage from '@pages/invitations/InvitationPage';
 import ProjectManagePage from '@pages/admin/project-manage/ProjectManagePage';
 import SortManagePage from '@pages/admin/sort/SortManagePage';
 import RequiredFieldsPage from '@pages/admin/required-field/RequiredFieldsPage';
@@ -69,6 +71,11 @@ const AppRoutes = () =>
             { path: 'contest/:contestId/teams/edit/:teamId', element: <ProjectEditPage /> },
             { path: 'find', element: <FindPage /> },
             { path: 'oauth/callback', element: <OAuthCallback /> },
+            {
+              path: 'invitations/:token',
+              element: <InvitationPage />,
+              handle: { layout: { showHeader: false, showFooter: false } },
+            },
             { path: 'notices', element: <NoticeListPage /> },
             { path: 'notices/:noticeId', element: <NoticeDetailPage /> },
             { path: 'notices/:contestId/:noticeId', element: <NoticeDetailPage /> },
@@ -112,6 +119,14 @@ const AppRoutes = () =>
               element: (
                 <FullContainer className="my-0 py-10">
                   <AdminDashBoardPage />
+                </FullContainer>
+              ),
+            },
+            {
+              path: 'invitations',
+              element: (
+                <FullContainer className="my-0 py-10">
+                  <InvitationManagePage />
                 </FullContainer>
               ),
             },

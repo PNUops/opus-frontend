@@ -2,7 +2,8 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { invalidateMemberQueries } from '@queries/admin/member';
 import { useToast } from '@hooks/useToast';
-import { getMemberErrorMessage, getMemberErrorStatus } from '../memberError';
+import { getMemberErrorMessage } from '../memberError';
+import { getApiErrorStatus } from '@utils/error';
 
 export const useAccountAction = (onComplete: () => void, onConflict: () => Promise<void>) => {
   const client = useQueryClient();
@@ -23,7 +24,7 @@ export const useAccountAction = (onComplete: () => void, onConflict: () => Promi
         onComplete();
       }
     } catch (cause) {
-      const status = getMemberErrorStatus(cause);
+      const status = getApiErrorStatus(cause);
       setError(getMemberErrorMessage(cause));
       if (status === 409) {
         try {

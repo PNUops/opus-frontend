@@ -35,7 +35,7 @@ export const adminSidebarSections: AdminSidebarSection[] = [
     title: '사용자 및 권한',
     links: [
       { label: '계정 관리', to: '/admin/accounts', icon: UserCog },
-      { label: '외부 사용자 초대', icon: UserRoundClock },
+      { label: '외부멘토 초대', to: '/admin/invitations', icon: UserRoundClock },
     ],
   },
   {

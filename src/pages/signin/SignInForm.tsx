@@ -15,7 +15,7 @@ import { Button } from '@components/ui/button';
 import AuthField from '../auth/AuthField';
 import { authInputClass, authPasswordToggleClass, authPrimaryButtonClass } from '../auth/styles';
 
-const SignInForm = () => {
+const SignInForm = ({ invitation }: { invitation: string | null }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const toast = useToast();
@@ -29,7 +29,7 @@ const SignInForm = () => {
     onSuccess: (data) => {
       signIn(data.token);
       queryClient.invalidateQueries({ queryKey: ['teams'] });
-      navigate('/');
+      navigate(invitation ?? '/', { replace: !!invitation });
     },
     onError: (error) => {
       toast(getApiErrorMessage(error, '로그인에 실패했어요.'), 'error');
@@ -88,7 +88,7 @@ const SignInForm = () => {
       </form>
       <Divider />
       <div className="flex w-full justify-center">
-        <GoogleSignInButton />
+        <GoogleSignInButton invitation={invitation} />
       </div>
     </div>
   );
