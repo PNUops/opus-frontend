@@ -23,8 +23,8 @@ const DashBoardPage = () => {
         <QuickActions />
         <RecentAdminActivities />
       </div>
-      <ContestCategorySection />
       <ContentListSection />
+      <ContestCategorySection />
       <AllNoticeListSection />
       <ServiceInfoSection />
     </div>
