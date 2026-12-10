@@ -9,6 +9,7 @@ import { Dialog } from '@components/ui/dialog';
 import { cn } from '@utils/classname';
 import { postBulkAddTeams } from '@apis/contest';
 import { useToast } from '@hooks/useToast';
+import { useFileDrop } from '@hooks/useFileDrop';
 import { ContestBulkAddTeamsErrorDto } from '@dto/contestsDto';
 import { TemplateErrorModal } from '../create/TemplateErrorModal';
 
@@ -30,7 +31,6 @@ const ContestTeamSetting = ({
   maxFileSizeMb,
 }: ContestTeamInsertProps) => {
   const [file, setFile] = useState<File | null>(null);
-  const [isDragging, setIsDragging] = useState(false);
   const [templateErrors, setTemplateErrors] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const toast = useToast();
@@ -58,33 +58,7 @@ const ContestTeamSetting = ({
     }
   };
 
-  const handleDragEnter = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(true);
-  };
-
-  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(false);
-  };
-
-  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-  };
-
-  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(false);
-
-    const droppedFiles = e.dataTransfer.files;
-    if (droppedFiles && droppedFiles.length > 0) {
-      handleFileChange(droppedFiles[0]);
-    }
-  };
+  const { isDragging, ...dropHandlers } = useFileDrop(handleFileChange, bulkAddTeams.isPending);
 
   const handleAreaClick = () => {
     inputRef.current?.click();
@@ -161,10 +135,7 @@ const ContestTeamSetting = ({
             'border-mainBlue bg-blue-50': isDragging,
           },
         )}
-        onDragEnter={handleDragEnter}
-        onDragLeave={handleDragLeave}
-        onDragOver={handleDragOver}
-        onDrop={handleDrop}
+        {...dropHandlers}
       >
         {file ? (
           <div className="flex w-full min-w-0 items-center justify-center gap-2 text-gray-700">

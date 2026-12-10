@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { MdOutlineFileUpload } from 'react-icons/md';
 import { FiX } from 'react-icons/fi';
 import { useToast } from '@hooks/useToast';
+import { useFileDrop } from '@hooks/useFileDrop';
 import { useImageObjectUrl } from '@hooks/useImageBlob';
 import { postBanner } from '@apis/banner';
 import { cn } from '@components/lib/utils';
@@ -14,7 +15,6 @@ import { getApiErrorMessage } from '@utils/error';
 const BannerUploadSection = () => {
   const contestId = useContestIdOrRedirect();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
   const [newBannerFile, setNewBannerFile] = useState<File | null>(null);
   const newBannerPreview = useImageObjectUrl(newBannerFile);
   const toast = useToast();
@@ -47,27 +47,7 @@ const BannerUploadSection = () => {
     setFileAndPreview(file);
   };
 
-  const handleDragEnter = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(true);
-  };
-
-  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(false);
-  };
-
-  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-  };
-
-  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    const file = e.dataTransfer.files?.[0];
-    setFileAndPreview(file);
-  };
+  const { isDragging, ...dropHandlers } = useFileDrop(setFileAndPreview);
 
   const handleRemoveFile = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
@@ -103,10 +83,7 @@ const BannerUploadSection = () => {
             'border-mainBlue bg-blue-50': isDragging,
           },
         )}
-        onDrop={handleDrop}
-        onDragEnter={handleDragEnter}
-        onDragLeave={handleDragLeave}
-        onDragOver={handleDragOver}
+        {...dropHandlers}
         onClick={() => fileInputRef.current?.click()}
       >
         {newBannerPreview ? (
