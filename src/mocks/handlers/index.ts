@@ -7,6 +7,7 @@ import { statisticsHandlers } from './statistics';
 import { teamsHandlers } from './teams';
 import { meHandlers } from './me';
 import { memberHandlers } from './member';
+import { invitationHandlers } from './invitations';
 import { teamCommentsHandlers } from './teamComments';
 import { notificationScenarioHandlers } from './notificationScenario';
 import { http, HttpResponse } from 'msw';
@@ -23,6 +24,7 @@ export const handlers = [
   ...teamsHandlers,
   ...meHandlers,
   ...memberHandlers,
+  ...invitationHandlers,
   ...teamCommentsHandlers,
   ...(import.meta.env.MODE === 'mock'
     ? [
