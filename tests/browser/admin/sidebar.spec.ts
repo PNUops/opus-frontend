@@ -45,8 +45,7 @@ test('루트 메뉴에서 관리 영역으로 이동하고 현재 위치를 표�
   await page.goto('/admin');
   await expectMswReady(page);
   const sidebar = page.getByRole('complementary', { name: '관리자 사이드 내비게이션' });
-  await expect(sidebar.getByText('외부 사용자 초대', { exact: true })).toBeVisible();
-  await expect(sidebar.getByText('준비 중', { exact: true })).toBeVisible();
+  await expect(sidebar.getByRole('link', { name: '외부멘토 초대', exact: true })).toBeVisible();
   await sidebar.getByRole('link', { name: '대회 카테고리' }).click();
   await expect(page).toHaveURL(/\/admin#contest-categories$/);
   await expect(sidebar.getByRole('link', { name: '대회 카테고리' })).toHaveAttribute('aria-current', 'location');
@@ -124,7 +123,7 @@ for (const width of [350, 1023]) {
     const navigation = page.getByRole('dialog', { name: '관리자 메뉴' });
     await expect(page.getByRole('combobox', { name: '관리할 대회' })).toBeVisible();
     await expect(navigation.getByRole('link', { name: '계정 관리' })).toBeVisible();
-    await expect(navigation.getByText('외부 사용자 초대', { exact: true })).toBeVisible();
+    await expect(navigation.getByRole('link', { name: '외부멘토 초대', exact: true })).toBeVisible();
     await expect(navigation.getByRole('link', { name: '프로젝트 관리', exact: true })).toHaveAttribute(
       'aria-current',
       'page',
@@ -162,7 +161,7 @@ test('대회 내부의 데스크톱 사이드바에서도 전역 계정 관리�
   await page.goto('/admin/contest/1/projects');
   await expectMswReady(page);
   const sidebar = page.getByRole('complementary', { name: '관리자 사이드 내비게이션' });
-  await expect(sidebar.getByText('외부 사용자 초대', { exact: true })).toBeVisible();
+  await expect(sidebar.getByRole('link', { name: '외부멘토 초대', exact: true })).toBeVisible();
   await sidebar.getByRole('link', { name: '계정 관리' }).click();
   await expect(page).toHaveURL('/admin/accounts');
   await expect(page.getByRole('heading', { name: '계정 관리', exact: true })).toBeVisible();
