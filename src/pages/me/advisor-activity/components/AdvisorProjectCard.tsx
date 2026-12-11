@@ -7,6 +7,7 @@ import { cn } from '@utils/classname';
 import type { AdvisorProject, AdvisorSubmissionFile } from '../types';
 import { getAdvisorRoleLabel } from '../utils/format';
 import { AdvisorSubmissionPanel } from './AdvisorSubmissionPanel';
+import { Button } from '@components/ui/button';
 
 interface AdvisorProjectCardProps {
   targetRef?: Ref<HTMLElement>;
@@ -81,15 +82,16 @@ export const AdvisorProjectCard = ({
           >
             프로젝트 보기
           </Link>
-          <button
+          <Button
+            variant="unstyled"
             type="button"
             onClick={onToggle}
-            className="border-mainBlue text-mainBlue focus-visible:outline-mainBlue inline-flex min-h-11 items-center justify-center rounded-md border px-3 text-center text-sm font-medium transition-colors hover:bg-blue-50 focus-visible:outline-2"
+            className="border-mainBlue text-mainBlue inline-flex min-h-11 items-center justify-center rounded-md border px-3 text-center text-sm font-medium hover:bg-blue-50"
             aria-expanded={expanded}
           >
             피드백 작성
             <ChevronDown className={cn('ml-2 size-4 transition-transform duration-300', expanded && 'rotate-180')} />
-          </button>
+          </Button>
         </div>
       </div>
 

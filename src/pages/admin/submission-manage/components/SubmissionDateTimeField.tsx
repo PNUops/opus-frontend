@@ -5,6 +5,7 @@ import { CiCalendar } from 'react-icons/ci';
 
 import { Calendar } from '@components/Calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover';
+import { Button } from '@components/ui/button';
 
 interface SubmissionDateTimeFieldProps {
   /** ISO 문자열 */
@@ -32,13 +33,14 @@ export const SubmissionDateTimeField = ({ value, onChange }: SubmissionDateTimeF
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button
+        <Button
+          variant="unstyled"
           type="button"
-          className="border-lightGray focus-visible:outline-mainBlue flex h-11 w-full items-center justify-between rounded-md border bg-white px-3 text-sm focus-visible:outline-2"
+          className="border-lightGray flex h-11 w-full items-center justify-between rounded-md border bg-white px-3 text-sm"
         >
           {current.format('YYYY-MM-DD HH:mm')}
           <CiCalendar size={18} className="text-neutral-600" />
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="pointer-events-auto w-auto p-0">
         <Calendar

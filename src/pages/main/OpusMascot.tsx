@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Button } from '@components/ui/button';
 
 const OpusMascot = () => {
   const mascotRef = useRef<HTMLButtonElement | null>(null);
@@ -105,10 +106,11 @@ const OpusMascot = () => {
   }, []);
 
   return (
-    <button
+    <Button
+      variant="unstyled"
       ref={mascotRef}
       type="button"
-      className={`opus-mascot ${isGreeting ? 'is-greeting' : ''}`}
+      className={`opus-mascot [--button-accent:var(--opus-home-cyan)] ${isGreeting ? 'is-greeting' : ''}`}
       aria-label="OPUS 마스코트에게 인사하기"
       onClick={handleGreeting}
     >
@@ -232,7 +234,7 @@ const OpusMascot = () => {
           </svg>
         </span>
       </span>
-    </button>
+    </Button>
   );
 };
 

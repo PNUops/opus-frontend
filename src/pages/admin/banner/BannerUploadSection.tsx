@@ -10,6 +10,7 @@ import { bannerOption } from '@queries/banner';
 import { useContestIdOrRedirect } from '@hooks/useId';
 import { AdminActionButton, AdminHeader } from '@components/admin';
 import { getApiErrorMessage } from '@utils/error';
+import { Button } from '@components/ui/button';
 
 const BannerUploadSection = () => {
   const contestId = useContestIdOrRedirect();
@@ -112,12 +113,13 @@ const BannerUploadSection = () => {
         {newBannerPreview ? (
           <div className="relative">
             <img src={newBannerPreview} alt="새 배너 미리보기" className="max-h-48 w-auto" />
-            <button
+            <Button
+              variant="unstyled"
               onClick={handleRemoveFile}
               className="absolute top-[-4px] right-[-4px] rounded-full p-1 hover:bg-gray-200"
             >
               <FiX className="stroke-red-600" size={22} />
-            </button>
+            </Button>
           </div>
         ) : (
           <div className="flex flex-col items-center gap-1">

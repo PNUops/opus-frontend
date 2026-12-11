@@ -10,8 +10,7 @@ import StatCardsSection from './StatCardsSection';
 import VoteRankingSection from './VoteRankingSection';
 
 const formatTime = (value: string) => (dayjs(value).isValid() ? dayjs(value).format('YYYY.MM.DD HH:mm') : '—');
-const outlineClass =
-  'min-h-11 text-neutral-700 shadow-none hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mainBlue';
+const outlineClass = 'min-h-11 text-neutral-700 shadow-none hover:shadow-none';
 
 export const VoteReportSection = ({ contestId }: { contestId: number }) => {
   const query = useQuery(voteReportOption(contestId));
@@ -56,7 +55,7 @@ export const VoteReportSection = ({ contestId }: { contestId: number }) => {
               <Eye size={18} aria-hidden /> PDF 미리보기
             </AdminActionButton>
             <AdminActionButton
-              className="focus-visible:outline-mainBlue min-h-11 shadow-none hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="min-h-11 shadow-none hover:shadow-none"
               disabled={!report?.isVoteEnded || pdf.isLoading}
               onClick={() => void pdf.download()}
               loading={pdf.state.status === 'loading' && pdf.state.mode === 'download'}

@@ -9,15 +9,16 @@ import { type GroupedContestResponseDto } from '@dto/contestsDto';
 import useAuth from '@hooks/useAuth';
 import SidebarSortEditor from './SidebarSortEditor';
 import { cn } from '@utils/classname';
+import { Button } from '@components/ui/button';
 
 const PREVIEW_COUNT = 5;
 const HOVER_OPEN_DELAY = 120;
 const HOVER_CLOSE_DELAY = 200;
 const normalize = (value: string) => value.toLocaleLowerCase('ko').replace(/\s+/g, '');
 const focusClass =
-  '[&_:focus-visible:not(input)]:outline-2 [&_:focus-visible:not(input)]:outline-offset-[3px] [&_:focus-visible:not(input)]:outline-(--contest-accent)';
+  '[--button-accent:var(--contest-accent)] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-[3px] [&_a:focus-visible]:outline-(--contest-accent)';
 const triggerClass =
-  'inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-md p-2 text-sm font-medium whitespace-nowrap text-inherit transition-[background-color] duration-150 ease-[ease] hover:bg-(--contest-selected) aria-expanded:bg-(--contest-selected) data-[selected]:bg-(--contest-selected) sm:gap-2 sm:px-3';
+  'inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-md p-2 text-sm font-medium whitespace-nowrap text-inherit hover:bg-(--contest-selected) aria-expanded:bg-(--contest-selected) data-[selected]:bg-(--contest-selected) sm:gap-2 sm:px-3';
 const gridClass = 'grid grid-cols-1 items-start gap-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
 const actionClass =
   'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md p-2 text-[13px] hover:bg-(--contest-surface-muted) disabled:opacity-50';
@@ -158,7 +159,8 @@ const ContestNavigation = ({
             onPointerLeave={closeOnHoverLeave}
           >
             <PopoverTrigger asChild>
-              <button
+              <Button
+                variant="unstyled"
                 type="button"
                 className={triggerClass}
                 aria-label={open ? '대회 탐색 닫기' : '대회 탐색 열기'}
@@ -180,13 +182,14 @@ const ContestNavigation = ({
                 <span className="sm:hidden">대회</span>
                 <span className="hidden sm:inline">대회 탐색</span>
                 <ChevronDown size={15} aria-hidden className={cn('transition-transform', open && 'rotate-180')} />
-              </button>
+              </Button>
             </PopoverTrigger>
             <div className="hidden min-w-0 items-center gap-1.5 overflow-x-auto [scrollbar-width:thin] xl:flex">
               {groups.map((group) => {
                 const selected = open ? selectedCategoryId === group.categoryId : activeCategoryId === group.categoryId;
                 return (
-                  <button
+                  <Button
+                    variant="unstyled"
                     key={group.categoryId}
                     type="button"
                     className={triggerClass}
@@ -225,7 +228,7 @@ const ContestNavigation = ({
                       aria-hidden
                       className={cn('transition-transform', open && selected && 'rotate-180')}
                     />
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -296,7 +299,8 @@ const ContestNavigation = ({
             )}
             <div className="ml-auto flex items-center gap-1">
               {isAdmin && !isSorting && groups.length > 0 && (
-                <button
+                <Button
+                  variant="unstyled"
                   ref={sortButtonRef}
                   type="button"
                   className={actionClass}
@@ -306,9 +310,10 @@ const ContestNavigation = ({
                   }}
                 >
                   <ListRestart size={17} aria-hidden /> 정렬
-                </button>
+                </Button>
               )}
-              <button
+              <Button
+                variant="unstyled"
                 type="button"
                 aria-label="대회 탐색 닫기"
                 className={actionClass}
@@ -318,7 +323,7 @@ const ContestNavigation = ({
                 }}
               >
                 <X size={20} aria-hidden />
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -326,14 +331,15 @@ const ContestNavigation = ({
             {query.isError && (
               <div role="alert" className="mb-4 flex flex-wrap items-center gap-3 text-sm">
                 <p>{query.data ? '목록을 새로 불러오지 못했어요.' : '대회 목록을 불러오지 못했어요.'}</p>
-                <button
+                <Button
+                  variant="unstyled"
                   type="button"
                   className={cn(actionClass, 'underline underline-offset-4')}
                   disabled={query.isFetching}
                   onClick={() => void query.refetch()}
                 >
                   다시 시도
-                </button>
+                </Button>
               </div>
             )}
             {isSorting && isAdmin ? (
@@ -446,14 +452,15 @@ const ContestCategory = ({
         )}
       </ul>
       {remaining > 0 && (
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           className="mt-1 flex min-h-11 items-center gap-1.5 rounded-md px-4 py-2.5 text-xs hover:bg-(--contest-surface-muted)"
           onClick={onExpand}
         >
           {group.categoryName} 더 보기 <span className="opacity-50">+{remaining}</span>
           <ChevronDown size={14} aria-hidden />
-        </button>
+        </Button>
       )}
     </section>
   );

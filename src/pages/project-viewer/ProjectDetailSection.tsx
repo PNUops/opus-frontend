@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
 
 import { TeamDetailDto } from '@dto/teams/teamsDto';
+import { Button } from '@components/ui/button';
 
 interface ProjectDetailSectionProps {
   data: TeamDetailDto;
@@ -53,16 +54,17 @@ const ProjectDetailSection = ({ data }: ProjectDetailSectionProps) => {
               {visibleText}
             </p>
             {shouldTruncate && (
-              <button
+              <Button
+                variant="unstyled"
                 type="button"
                 aria-expanded={isExpanded}
                 aria-controls="project-overview-content"
                 onClick={toggleOverview}
-                className="text-mainBlue focus-visible:outline-mainBlue mt-3 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+                className="text-mainBlue mt-3 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium underline-offset-4 hover:underline"
               >
                 {isExpanded ? '소개 접기' : '소개 전체 읽기'}
                 {isExpanded ? <FiChevronUp aria-hidden /> : <FiChevronDown aria-hidden />}
-              </button>
+              </Button>
             )}
           </>
         ) : (

@@ -10,6 +10,7 @@ import ImageUploaderSection from './ImageUploaderSection';
 import PosterUploaderSection from './PosterUploaderSection';
 import OverviewInput from './OverviewInput';
 import { RequiredFieldsDto } from '@dto/requiredFieldsDto';
+import { Button } from '@components/ui/button';
 
 const ProjectEditForm = () => {
   const navigate = useNavigate();
@@ -128,19 +129,21 @@ const ProjectEditForm = () => {
       <div className="h-20" />
 
       <div className="flex flex-col-reverse items-end gap-5 sm:flex-row sm:justify-end sm:gap-10">
-        <button
+        <Button
+          variant="unstyled"
           onClick={() => navigate(-1)}
           className="border-mainGreen hover:bg-whiteGray focus:bg-subGreen text-mainGreen rounded-full border px-15 py-4 font-bold hover:cursor-pointer focus:outline-none"
         >
           취소
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="unstyled"
           onClick={handleSave}
           disabled={isSaved || !hasEditorChanges() || (!isAdmin && !hasCreatorInputs())}
-          className={`${isSaved || !hasEditorChanges() || (!isAdmin && !hasCreatorInputs()) ? 'bg-lightGray cursor-not-allowed' : 'bg-mainGreen cursor-pointer hover:bg-green-700 focus:bg-green-400'} rounded-full px-15 py-4 text-sm font-bold text-white transition-colors duration-300 ease-in-out focus:outline-none`}
+          className={`${isSaved || !hasEditorChanges() || (!isAdmin && !hasCreatorInputs()) ? 'bg-lightGray cursor-not-allowed' : 'bg-mainGreen cursor-pointer [--button-accent:var(--color-mainGreen)] hover:bg-green-700 focus:bg-green-400'} rounded-full px-15 py-4 text-sm font-bold text-white ease-in-out focus:outline-none`}
         >
           저장
-        </button>
+        </Button>
       </div>
     </div>
   );

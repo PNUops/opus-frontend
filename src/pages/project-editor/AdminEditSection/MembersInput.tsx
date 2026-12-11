@@ -7,6 +7,7 @@ import Menu, { MenuOption } from '@components/Menu';
 import { RequiredFieldsDto } from '@dto/requiredFieldsDto';
 import type { FormTeamMember } from '@hooks/useProjectForm';
 import type { TeamMemberRoleType } from 'types/MemberRoleType';
+import { Button } from '@components/ui/button';
 
 interface MembersInputProps {
   teamMembers: FormTeamMember[];
@@ -81,13 +82,14 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
               ))}
             </div>
           ) : (
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               onClick={handleFocusOnTeamMemberInput}
               className="border-lightGray text-lightGray bg-whiteGray/30 hover:bg-whiteGray flex min-h-12 w-full items-center justify-between gap-3 rounded border px-4 py-3"
             >
               팀장 정보를 입력해주세요.
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -104,13 +106,14 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
               ))}
             </div>
           ) : (
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               onClick={handleFocusOnTeamMemberInput}
               className="border-lightGray text-lightGray bg-whiteGray/30 hover:bg-whiteGray flex min-h-12 w-full items-center justify-between gap-3 rounded border px-4 py-3"
             >
               팀원 정보를 입력해주세요.
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -150,7 +153,8 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
                 onChange={(value) => setNewMemberRole(value)}
                 placeholder="권한을 선택해주세요."
               />
-              <button
+              <Button
+                variant="unstyled"
                 type="button"
                 onClick={handleAddMember}
                 disabled={!newteamMemberName.trim() || !newteamMemberStudentId.trim()}
@@ -161,7 +165,7 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
                 }`}
               >
                 추가
-              </button>
+              </Button>
             </div>
           )}
           <p className="text-lightGray text-xs">
@@ -199,13 +203,14 @@ const RegisteredMember = ({
           {member.roleType === 'ROLE_팀장' ? '팀장' : '팀원'}
         </span>
       </div>
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         onClick={() => onMemberRemove(member.clientId)}
         className="shrink-0 text-sm text-red-500 hover:cursor-pointer hover:text-red-700"
       >
         <AiOutlineUserDelete className="mr-1 inline-block" size={14} />
-      </button>
+      </Button>
     </div>
   );
 };

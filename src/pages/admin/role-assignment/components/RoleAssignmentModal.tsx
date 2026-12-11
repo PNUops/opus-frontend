@@ -22,6 +22,7 @@ import type {
   RoleAssignmentFormValues,
   RoleType,
 } from '../types/roleAssignment';
+import { Button } from '@components/ui/button';
 
 type FocusedField = 'member' | 'role' | 'team';
 
@@ -442,14 +443,15 @@ const MemberChip = ({ member, onRemove }: { member: AssignableMember; onRemove?:
       <span className="shrink-0 font-medium">{member.name}</span>
       <span className="min-w-0 truncate">{member.email}</span>
       {onRemove && (
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           className="text-mainBlue shrink-0 rounded-full p-0.5 hover:bg-white/60"
           onClick={onRemove}
           aria-label={`${member.email} 선택 해제`}
         >
           <X size={14} />
-        </button>
+        </Button>
       )}
     </span>
   );
@@ -463,11 +465,12 @@ interface MemberOptionProps {
 
 const MemberOption = ({ member, selected, onToggle }: MemberOptionProps) => {
   return (
-    <button
+    <Button
+      variant="unstyled"
       type="button"
       onClick={onToggle}
       className={cn(
-        'flex min-h-12 w-full items-center gap-3 rounded-md px-3 py-2 text-left transition-colors',
+        'flex min-h-12 w-full items-center gap-3 rounded-md px-3 py-2 text-left',
         selected ? 'bg-whiteGray' : 'hover:bg-whiteGray',
       )}
     >
@@ -484,7 +487,7 @@ const MemberOption = ({ member, selected, onToggle }: MemberOptionProps) => {
         <span className="text-darkGray truncate text-sm font-medium">{member.name}</span>
         <span className="truncate text-sm text-neutral-600">{member.email}</span>
       </span>
-    </button>
+    </Button>
   );
 };
 
@@ -494,7 +497,8 @@ const TeamChip = ({ team, onRemove }: { team: AssignableTeam; onRemove: () => vo
   return (
     <span className="inline-flex h-7 max-w-full items-center gap-2 rounded-full bg-sky-50 px-3 text-sm text-neutral-800">
       <span className="min-w-0 truncate">{teamName}</span>
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         className="shrink-0 rounded-full p-0.5 text-neutral-600 hover:bg-white"
         onClick={(event) => {
@@ -504,7 +508,7 @@ const TeamChip = ({ team, onRemove }: { team: AssignableTeam; onRemove: () => vo
         aria-label={`${teamName} 선택 해제`}
       >
         <X size={13} />
-      </button>
+      </Button>
     </span>
   );
 };
@@ -521,16 +525,17 @@ const TeamOption = ({
   const teamName = getTrimmedValue(team.teamName);
 
   return (
-    <button
+    <Button
+      variant="unstyled"
       type="button"
       onClick={onToggle}
       className={cn(
-        'flex min-h-10 w-full items-center gap-3 rounded-md px-4 text-left transition-colors',
+        'flex min-h-10 w-full items-center gap-3 rounded-md px-4 text-left',
         selected ? 'bg-whiteGray' : 'hover:bg-whiteGray',
       )}
     >
       <span className="min-w-0 flex-1 truncate text-sm font-medium text-neutral-800">{teamName}</span>
       <Check className={cn('text-mainBlue size-4 shrink-0', !selected && 'invisible')} aria-hidden />
-    </button>
+    </Button>
   );
 };

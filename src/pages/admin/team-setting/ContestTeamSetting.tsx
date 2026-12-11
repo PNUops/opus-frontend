@@ -10,6 +10,7 @@ import { postBulkAddTeams } from '@apis/contest';
 import { useToast } from '@hooks/useToast';
 import { ContestBulkAddTeamsErrorDto } from '@dto/contestsDto';
 import { TemplateErrorModal } from '../create/TemplateErrorModal';
+import { Button } from '@components/ui/button';
 
 interface ContestTeamInsertProps {
   contestId: number;
@@ -140,9 +141,9 @@ const ContestTeamSetting = ({ contestId, handleSkip }: ContestTeamInsertProps) =
           <div className="flex items-center gap-2 text-gray-700">
             <PiMicrosoftExcelLogo size={24} className="fill-mainGreen" />
             <span className="font-semibold">{file.name}</span>
-            <button onClick={handleRemoveFile} className="rounded-full p-1 hover:bg-gray-200">
+            <Button variant="unstyled" onClick={handleRemoveFile} className="rounded-full p-1 hover:bg-gray-200">
               <FiX size={18} />
-            </button>
+            </Button>
           </div>
         ) : (
           <>

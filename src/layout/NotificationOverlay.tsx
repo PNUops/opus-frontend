@@ -8,6 +8,7 @@ import { notificationTargetTypeLabel } from '@constants/notification';
 import { useNotificationActions } from '@hooks/useNotificationActions';
 import type { NotificationDto } from '@dto/notificationDto';
 import { formatNotificationCreatedAt } from '@utils/notification';
+import { Button } from '@components/ui/button';
 
 interface NotificationOverlayProps {
   children: ReactNode;
@@ -69,23 +70,25 @@ const NotificationOverlay = ({
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-1">
-            <button
+            <Button
+              variant="unstyled"
               type="button"
-              className="hover:bg-whiteGray focus-visible:outline-mainBlue inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-xs text-neutral-700 transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50"
+              className="hover:bg-whiteGray inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-xs text-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
               onClick={() => void markAllRead()}
               disabled={unreadCount === 0 || busy}
             >
               <CheckCheck size={14} />
               모두 읽음
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="unstyled"
               type="button"
               aria-label="알림 닫기"
               onClick={close}
-              className="hover:bg-whiteGray focus-visible:outline-mainBlue flex size-11 items-center justify-center rounded-md text-neutral-600 focus-visible:outline-2"
+              className="hover:bg-whiteGray flex size-11 items-center justify-center rounded-md text-neutral-600"
             >
               <X size={18} aria-hidden />
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -124,9 +127,10 @@ const NotificationItem = ({
 }) => {
   return (
     <li>
-      <button
+      <Button
+        variant="unstyled"
         type="button"
-        className="hover:bg-whiteGray focus-visible:outline-mainBlue flex w-full items-start gap-3 px-4 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 disabled:cursor-wait"
+        className="hover:bg-whiteGray flex w-full items-start gap-3 px-4 py-4 text-left focus-visible:ring-offset-0 focus-visible:ring-inset disabled:cursor-wait"
         onClick={onClick}
         disabled={isPending}
       >
@@ -160,7 +164,7 @@ const NotificationItem = ({
           </span>
         </span>
         <ChevronRight className="text-midGray mt-1 size-4 shrink-0" />
-      </button>
+      </Button>
     </li>
   );
 };
@@ -177,14 +181,15 @@ const NotificationError = ({ onRetry }: { onRetry: () => void }) => {
   return (
     <div className="flex min-h-36 flex-col items-center justify-center gap-3 px-5 py-8 text-center">
       <p className="text-mainRed text-sm font-semibold">알림을 불러오지 못했습니다.</p>
-      <button
+      <Button
+        variant="unstyled"
         type="button"
-        className="border-lightGray hover:bg-whiteGray inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium text-neutral-800 transition-colors"
+        className="border-lightGray hover:bg-whiteGray inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium text-neutral-800"
         onClick={onRetry}
       >
         <RotateCw size={14} />
         다시 시도
-      </button>
+      </Button>
     </div>
   );
 };

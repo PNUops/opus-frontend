@@ -2,7 +2,6 @@ import { type ChangeEvent, type ReactNode, useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { MdEdit } from 'react-icons/md';
 import { RxCross2 } from 'react-icons/rx';
-import { ButtonLoadingContent } from '@components/ui/ButtonLoading';
 import PasswordInput from '@components/PasswordInput';
 import Divider from '@components/ui/divider';
 import { useToast } from '@hooks/useToast';
@@ -20,6 +19,7 @@ import { isValidGithubUrl } from '@pages/project-editor/urlValidators';
 import { getApiErrorMessage } from '@utils/error';
 import { useTokenStore } from '@stores/useTokenStore';
 import QueryWrapper from '@providers/QueryWrapper';
+import { Button } from '@components/ui/button';
 
 const SECTION_STACK_CLASS = 'flex flex-col gap-8 sm:gap-10 md:gap-12';
 
@@ -42,14 +42,15 @@ const AccountModal = ({ title, onClose, children, className = 'w-[350px] rounded
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm" onClick={onClose}>
       <div className={`relative bg-white shadow-xl ${className}`} onClick={(e) => e.stopPropagation()}>
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
           onClick={onClose}
           aria-label="닫기"
         >
           <RxCross2 size={20} />
-        </button>
+        </Button>
 
         <h3 className="mb-4 text-center text-lg font-semibold">{title}</h3>
         {children}
@@ -219,9 +220,14 @@ const GithubField = ({ githubUrl }: GithubFieldProps) => {
 
   if (!githubUrl) {
     return (
-      <button type="button" onClick={() => setIsEditing(true)} className="text-midGray truncate p-1.5 text-left">
+      <Button
+        variant="unstyled"
+        type="button"
+        onClick={() => setIsEditing(true)}
+        className="text-midGray truncate p-1.5 text-left"
+      >
         아직 GitHub 계정이 연결되지 않았어요.
-      </button>
+      </Button>
     );
   }
 
@@ -263,7 +269,8 @@ const EditableProfileImage = ({ name, profileImageUrl }: EditableProfileImagePro
 
   return (
     <>
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         className="group relative h-16 w-16 overflow-hidden rounded-full"
         onClick={() => setIsModalOpen(true)}
@@ -273,7 +280,7 @@ const EditableProfileImage = ({ name, profileImageUrl }: EditableProfileImagePro
         <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/35 group-focus-visible:bg-black/35">
           <MdEdit className="text-xl text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
         </div>
-      </button>
+      </Button>
 
       {isModalOpen && (
         <ProfileImageEditModal name={name} profileImageUrl={profileImageUrl} onClose={() => setIsModalOpen(false)} />
@@ -386,14 +393,15 @@ interface ProfileImagePickerActionsProps {
 const ProfileImagePickerActions = ({ isPending, onDelete, onFileChange }: ProfileImagePickerActionsProps) => {
   return (
     <div className="flex w-full justify-between gap-2">
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         className="border-lightGray text-midGray hover:bg-whiteGray w-34 rounded-sm border px-3 py-2 text-sm"
         onClick={onDelete}
         disabled={isPending}
       >
         기본 이미지 설정
-      </button>
+      </Button>
       <label className="bg-mainGreen/90 hover:bg-mainGreen flex-1 cursor-pointer rounded-sm px-3 py-2 text-center text-sm text-white">
         기기에서 업로드
         <input type="file" accept="image/*" className="hidden" onChange={onFileChange} disabled={isPending} />
@@ -411,23 +419,25 @@ interface ProfileImageSaveActionsProps {
 const ProfileImageSaveActions = ({ isPending, onCancel, onSave }: ProfileImageSaveActionsProps) => {
   return (
     <div className="flex w-full justify-between gap-2">
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         className="border-lightGray text-midGray hover:bg-whiteGray w-34 rounded-sm border px-3 py-2 text-sm"
         onClick={onCancel}
         disabled={isPending}
       >
         취소
-      </button>
-      <button
+      </Button>
+      <Button
+        variant="unstyled"
         type="button"
-        className="bg-mainGreen/90 hover:bg-mainGreen disabled:bg-midGray flex-1 rounded-sm px-5 py-2 text-sm text-white"
+        className="bg-mainGreen/90 hover:bg-mainGreen disabled:bg-midGray flex-1 rounded-sm px-5 py-2 text-sm text-white [--button-accent:var(--color-mainGreen)]"
         onClick={onSave}
         disabled={isPending}
-        aria-busy={isPending}
+        loading={isPending}
       >
-        <ButtonLoadingContent loading={isPending}>프로필 이미지 변경</ButtonLoadingContent>
-      </button>
+        프로필 이미지 변경
+      </Button>
     </div>
   );
 };
@@ -536,9 +546,13 @@ const StudentIdEditSection = () => {
             onChange={handleInputChange}
             className="bg-lightGray rounded-lg px-3 py-1.5"
           />
-          <button onClick={() => updateStudentId(studentId)} className="bg-mainBlue rounded-lg px-3 py-1.5 text-white">
+          <Button
+            variant="unstyled"
+            onClick={() => updateStudentId(studentId)}
+            className="bg-mainBlue rounded-lg px-3 py-1.5 text-white [--button-accent:var(--color-mainBlue)]"
+          >
             변경하기
-          </button>
+          </Button>
         </div>
       </MyPageSection.Body>
     </MyPageSection.Root>
@@ -622,9 +636,13 @@ const PasswordEditSection = () => {
     <MyPageSection.Root>
       <MyPageSection.Header>비밀번호</MyPageSection.Header>
       <MyPageSection.Body>
-        <button onClick={openModal} className="bg-mainBlue w-fit rounded-lg px-3 py-1.5 text-sm text-white">
+        <Button
+          variant="unstyled"
+          onClick={openModal}
+          className="bg-mainBlue w-fit rounded-lg px-3 py-1.5 text-sm text-white [--button-accent:var(--color-mainBlue)]"
+        >
           비밀번호 변경하기
-        </button>
+        </Button>
         {isModalOpen && (
           <AccountModal title="비밀번호 변경" onClose={closeModal}>
             <form
@@ -660,14 +678,15 @@ const PasswordEditSection = () => {
                 placeholder="비밀번호 확인"
               />
               {error && <div className="text-mainRed mt-1 text-xs">{error}</div>}
-              <button
+              <Button
+                variant="unstyled"
                 type="submit"
-                className="bg-mainBlue disabled:bg-midGray mt-2 rounded-lg px-3 py-1.5 text-white"
+                className="bg-mainBlue disabled:bg-midGray mt-2 rounded-lg px-3 py-1.5 text-white [--button-accent:var(--color-mainBlue)]"
                 disabled={isChangingPassword}
-                aria-busy={isChangingPassword}
+                loading={isChangingPassword}
               >
-                <ButtonLoadingContent loading={isChangingPassword}>변경하기</ButtonLoadingContent>
-              </button>
+                변경하기
+              </Button>
             </form>
           </AccountModal>
         )}
@@ -700,12 +719,13 @@ const AccountManagementSection = () => {
     <MyPageSection.Root>
       <MyPageSection.Header>계정 탈퇴</MyPageSection.Header>
       <MyPageSection.Body>
-        <button
+        <Button
+          variant="unstyled"
           onClick={() => setIsModalOpen(true)}
           className="border-mainRed text-mainRed hover:bg-whiteGray w-fit rounded-lg border-1 px-3 py-1.5 text-sm font-medium"
         >
           계정 탈퇴하기
-        </button>
+        </Button>
         {isModalOpen && (
           <AccountModal title="계정 탈퇴" onClose={() => setIsModalOpen(false)}>
             <div className="flex flex-col gap-3">
@@ -720,15 +740,16 @@ const AccountManagementSection = () => {
                 </div>
               </div>
 
-              <button
+              <Button
+                variant="unstyled"
                 type="button"
                 className="border-mainRed text-mainRed hover:bg-whiteGray disabled:bg-whiteGray mt-2 rounded-lg border px-3 py-1.5 font-medium"
                 onClick={() => withdrawAccount()}
                 disabled={isWithdrawing}
-                aria-busy={isWithdrawing}
+                loading={isWithdrawing}
               >
-                <ButtonLoadingContent loading={isWithdrawing}>탈퇴하기</ButtonLoadingContent>
-              </button>
+                탈퇴하기
+              </Button>
             </div>
           </AccountModal>
         )}

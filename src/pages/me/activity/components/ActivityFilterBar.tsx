@@ -5,6 +5,7 @@ import { getDateRange } from '@pages/me/activity/utils/date';
 import { SortType } from '@pages/me/activity/types/filter';
 import { useEffect, useMemo, useState } from 'react';
 import { TbReload } from 'react-icons/tb';
+import { Button } from '@components/ui/button';
 
 interface ActivityFilterBarProps {
   query: FilterState;
@@ -93,9 +94,10 @@ const ActivityFilterBar = ({
                 className="border-lightGray rounded-sm border bg-white px-2 py-1 text-sm"
               />
             </div>
-            <button
+            <Button
+              variant="unstyled"
               type="button"
-              className="bg-mainBlue rounded-sm px-2 py-1 text-sm font-medium text-white transition-colors hover:bg-sky-800"
+              className="bg-mainBlue rounded-sm px-2 py-1 text-sm font-medium text-white [--button-accent:var(--color-mainBlue)] hover:bg-sky-800"
               onClick={() =>
                 onQueryChange({
                   dateType: 'custom',
@@ -106,7 +108,7 @@ const ActivityFilterBar = ({
               }
             >
               적용
-            </button>
+            </Button>
           </div>
         )}
       </div>
@@ -135,9 +137,9 @@ const ActivityFilterBar = ({
         />
       )}
 
-      <button onClick={onQueryReset} className="hover:bg-lightGray bg-whiteGray rounded-sm p-1 transition-colors">
+      <Button variant="unstyled" onClick={onQueryReset} className="hover:bg-lightGray bg-whiteGray rounded-sm p-1">
         <TbReload className="size-4" />
-      </button>
+      </Button>
     </div>
   );
 };

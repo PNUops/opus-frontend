@@ -1,21 +1,22 @@
-import { ButtonLoadingContent, type ButtonLoadingProps } from '@components/ui/ButtonLoading';
+import { Button, buttonOutlineClass } from '@components/ui/button';
+import type { ButtonLoadingProps } from '@components/ui/ButtonLoading';
+import { cn } from '@utils/classname';
 
 interface Props extends React.ButtonHTMLAttributes<HTMLButtonElement>, ButtonLoadingProps {
   className?: string;
 }
 
-const RoundedButton = ({ className = '', children, loading, loadingVariant, disabled, ...props }: Props) => {
+const RoundedButton = ({ className, ...props }: Props) => {
   return (
-    <button
+    <Button
       {...props}
-      disabled={disabled || loading}
-      aria-busy={loading || props['aria-busy']}
-      className={`border-lightGray hover:bg-mainGreen rounded-full border p-1 hover:text-white md:p-3 ${className}`}
-    >
-      <ButtonLoadingContent loading={loading} loadingVariant={loadingVariant}>
-        {children}
-      </ButtonLoadingContent>
-    </button>
+      variant="unstyled"
+      className={cn(
+        'hover:bg-mainGreen rounded-full border p-1 [--button-accent:var(--color-mainGreen)] hover:text-white md:p-3',
+        buttonOutlineClass,
+        className,
+      )}
+    />
   );
 };
 

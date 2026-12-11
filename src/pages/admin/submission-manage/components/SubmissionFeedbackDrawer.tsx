@@ -10,6 +10,7 @@ import type {
 
 import { formatDateTime, formatFileSize } from '../utils/format';
 import { SubmissionTeamSummary } from './SubmissionTeamSummary';
+import { Button } from '@components/ui/button';
 
 interface SubmissionFeedbackDrawerProps {
   detail: SubmissionDetailResponseDto;
@@ -23,13 +24,14 @@ export const SubmissionFeedbackDrawer = ({ detail, feedbacks, onDownloadFile }: 
       {/* 헤더 */}
       <div className="border-lightGray flex min-w-0 flex-wrap items-center gap-2 border-b px-5 py-4">
         <SheetClose asChild>
-          <button
+          <Button
+            variant="unstyled"
             type="button"
             aria-label="닫기"
-            className="hover:bg-whiteGray focus-visible:outline-mainBlue flex size-11 shrink-0 items-center justify-center rounded-md text-neutral-600 focus-visible:outline-2"
+            className="hover:bg-whiteGray flex size-11 shrink-0 items-center justify-center rounded-md text-neutral-600"
           >
             <PanelRightClose size={20} />
-          </button>
+          </Button>
         </SheetClose>
         <SheetTitle className="text-base font-semibold">피드백 보기</SheetTitle>
       </div>
@@ -80,16 +82,17 @@ const FeedbackItem = ({ feedback, onDownloadFile }: FeedbackItemProps) => {
       {feedback.files.length > 0 && (
         <div className="mt-3 flex flex-col gap-1">
           {feedback.files.map((file) => (
-            <button
+            <Button
+              variant="unstyled"
               key={file.fileId}
               type="button"
               onClick={() => onDownloadFile(feedback.feedbackId, file)}
-              className="bg-whiteGray hover:bg-lightGray flex items-center gap-3 rounded-md px-3 py-2 text-left transition-colors"
+              className="bg-whiteGray hover:bg-lightGray flex items-center gap-3 rounded-md px-3 py-2 text-left"
             >
               <FileText size={16} className="shrink-0 text-neutral-600" />
               <span className="text-darkGray min-w-0 flex-1 text-sm break-words">{file.fileName}</span>
               <span className="shrink-0 text-xs text-neutral-600">{formatFileSize(file.fileSize)}</span>
-            </button>
+            </Button>
           ))}
         </div>
       )}

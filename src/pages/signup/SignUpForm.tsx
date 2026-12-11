@@ -94,8 +94,8 @@ const SignUpForm = () => {
         <Button type="button" variant="outline" onClick={() => navigate(-1)} className={authSecondaryButtonClass}>
           취소
         </Button>
-        <Button className={authPrimaryButtonClass} type="submit" disabled={mutation.isPending}>
-          {mutation.isPending ? '가입 중…' : '회원가입'}
+        <Button className={authPrimaryButtonClass} type="submit" loading={mutation.isPending}>
+          회원가입
         </Button>
       </div>
     </form>

@@ -17,6 +17,7 @@ import { cn } from '@utils/classname';
 import AdminContestSelect from './contest/AdminContestSelect';
 import AdminMobileMenuLinks from './AdminMobileMenuLinks';
 import logoOpusAdmin from './logo-opus-admin.svg';
+import { Button } from '@components/ui/button';
 
 const AdminMobileNavigation = ({ contestId }: { contestId: number | null }) => {
   const [openMethod, setOpenMethod] = useState<'closed' | 'pointer' | 'keyboard'>('closed');
@@ -90,13 +91,14 @@ const AdminMobileNavigation = ({ contestId }: { contestId: number | null }) => {
                 <img src={logoOpusAdmin} alt="OPUS Admin" width={112} height={28} className="h-7 w-28 max-w-full" />
               </Link>
               <PopoverTrigger asChild>
-                <button
+                <Button
+                  variant="unstyled"
                   ref={triggerRef}
                   id="admin-menu-trigger"
                   type="button"
                   aria-label="관리자 메뉴 열기"
                   aria-controls="admin-mobile-navigation"
-                  className="text-mainBlue hover:bg-mainBlue/5 focus-visible:outline-mainBlue inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="text-mainBlue hover:bg-mainBlue/5 inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium"
                   onPointerEnter={openOnHover}
                   onPointerLeave={cancelHoverTimer}
                   onPointerDown={cancelHoverTimer}
@@ -104,7 +106,7 @@ const AdminMobileNavigation = ({ contestId }: { contestId: number | null }) => {
                 >
                   관리 메뉴
                   <ChevronDown aria-hidden className={cn('size-4 transition-transform', isOpen && 'rotate-180')} />
-                </button>
+                </Button>
               </PopoverTrigger>
             </nav>
             {contestId !== null && (
@@ -140,14 +142,15 @@ const AdminMobileNavigation = ({ contestId }: { contestId: number | null }) => {
           <div className="flex max-h-[inherit] flex-col">
             <div className="flex shrink-0 items-center justify-between gap-3 px-4 pt-4 pb-2 sm:px-8">
               <h2 className="text-lg font-semibold text-gray-900">관리 메뉴</h2>
-              <button
+              <Button
+                variant="unstyled"
                 type="button"
                 aria-label="관리자 메뉴 닫기"
                 onClick={closeAndFocusTrigger}
-                className="hover:bg-whiteGray focus-visible:outline-mainBlue inline-flex size-11 items-center justify-center rounded-md text-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="hover:bg-whiteGray inline-flex size-11 items-center justify-center rounded-md text-gray-600"
               >
                 <X className="size-5" aria-hidden />
-              </button>
+              </Button>
             </div>
             <AdminMobileMenuLinks contestId={hasSelectedContest ? contestId : null} onNavigate={closeMenu} />
           </div>

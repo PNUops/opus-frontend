@@ -29,6 +29,7 @@ import { FeedbackList } from './FeedbackList';
 import { ConfirmMemo } from './ConfirmMemo';
 import { FileChips } from './FileChips';
 import { StatusBadge } from './StatusBadge';
+import { Button } from '@components/ui/button';
 
 interface SubmissionDetailPanelProps {
   contestId: number;
@@ -121,14 +122,15 @@ export const SubmissionDetailPanel = ({ contestId, teamId, item }: SubmissionDet
             <h4 className="text-darkGray text-base font-bold">{item.submissionItemName}</h4>
             <p className="text-sm leading-6 text-neutral-600">{item.description}</p>
           </div>
-          <button
+          <Button
+            variant="unstyled"
             type="button"
             disabled={!setting || (item.submissionId !== null && !isDetailReady)}
             onClick={() => setUploadOpen(true)}
-            className="border-mainGreen text-mainGreen focus-visible:outline-mainGreen min-h-11 shrink-0 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-green-50 focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50"
+            className="border-mainGreen text-mainGreen min-h-11 shrink-0 rounded-md border px-3 py-1.5 text-sm font-medium [--button-accent:var(--color-mainGreen)] hover:bg-green-50 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {item.submissionId === null ? '제출하기' : '다시 제출하기'}
-          </button>
+          </Button>
         </div>
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-3 xl:grid-cols-2">

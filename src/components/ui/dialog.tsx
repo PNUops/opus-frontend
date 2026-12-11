@@ -3,6 +3,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { RxCross2 } from 'react-icons/rx';
 
 import { cn } from '@components/lib/utils';
+import { Button } from '@components/ui/button';
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
@@ -54,15 +55,15 @@ function DialogContent({
           asChild
           disabled={closeDisabled}
           className={cn(
-            'ring-offset-background focus:ring-ring data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-2 right-2 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:pointer-events-none',
+            'data-[state=open]:bg-accent data-[state=open]:text-muted-foreground absolute top-2 right-2 rounded-sm opacity-70 transition-[opacity,background-color,box-shadow] hover:opacity-100 disabled:pointer-events-none',
             appearance === 'admin' &&
-              'focus:ring-mainBlue hover:bg-whiteGray flex size-11 items-center justify-center rounded-md text-neutral-600 opacity-100',
+              'hover:bg-whiteGray flex size-11 items-center justify-center rounded-md text-neutral-600 opacity-100',
           )}
         >
-          <button type="button" disabled={closeDisabled}>
+          <Button variant="unstyled" type="button" disabled={closeDisabled}>
             <RxCross2 size={20} />
             <span className="sr-only">{appearance === 'admin' ? '닫기' : 'Close'}</span>
-          </button>
+          </Button>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>

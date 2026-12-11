@@ -6,6 +6,7 @@ const test = require('node:test');
 const ts = require('typescript');
 
 function loadRankingList() {
+  const { createElement } = require('react');
   const load = (relativePath) => {
     const source = ts.transpileModule(fs.readFileSync(path.join(__dirname, relativePath), 'utf8'), {
       compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
@@ -13,7 +14,13 @@ function loadRankingList() {
     const exports = {};
     vm.runInNewContext(source, {
       exports,
-      require: (name) => (name === '@utils/classname' ? load('../src/utils/classname.ts') : require(name)),
+      require: (name) => {
+        if (name === '@utils/classname') return load('../src/utils/classname.ts');
+        if (name === '@components/ui/button') {
+          return { Button: ({ variant: _variant, ...props }) => createElement('button', props) };
+        }
+        return require(name);
+      },
     });
     return exports;
   };

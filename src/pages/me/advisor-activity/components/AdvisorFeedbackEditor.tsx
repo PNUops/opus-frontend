@@ -1,9 +1,9 @@
-import { ButtonLoadingContent } from '@components/ui/ButtonLoading';
 import { useId, useRef, type ChangeEvent } from 'react';
 import { Paperclip } from 'lucide-react';
 
 import type { AdvisorSubmissionFile } from '../types';
 import { AdvisorFileList } from './AdvisorFileList';
+import { Button } from '@components/ui/button';
 
 interface AdvisorFeedbackEditorProps {
   submissionItemName: string;
@@ -88,24 +88,26 @@ export const AdvisorFeedbackEditor = ({
           aria-label="참고 자료 파일"
           onChange={handleFileChange}
         />
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           disabled={!canAttach}
           onClick={() => fileInputRef.current?.click()}
-          className="hover:text-mainBlue focus-visible:outline-mainBlue flex min-h-11 w-fit items-center gap-2 rounded-md px-2 text-sm font-medium text-neutral-600 transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:opacity-50"
+          className="hover:text-mainBlue flex min-h-11 w-fit items-center gap-2 rounded-md px-2 text-sm font-medium text-neutral-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Paperclip size={16} />
           참고 자료 첨부
-        </button>
-        <button
-          aria-busy={isSaving}
+        </Button>
+        <Button
+          variant="unstyled"
+          loading={isSaving}
           type="button"
           onClick={onSave}
           disabled={!canSave}
-          className="bg-mainBlue disabled:bg-midGray focus-visible:outline-mainBlue inline-flex min-h-11 items-center justify-center rounded-md px-4 text-sm font-medium text-white transition-colors hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed"
+          className="bg-mainBlue disabled:bg-midGray inline-flex min-h-11 items-center justify-center rounded-md px-4 text-sm font-medium text-white [--button-accent:var(--color-mainBlue)] hover:bg-sky-800 disabled:cursor-not-allowed"
         >
-          <ButtonLoadingContent loading={isSaving}>저장하기</ButtonLoadingContent>
-        </button>
+          저장하기
+        </Button>
       </div>
     </div>
   );

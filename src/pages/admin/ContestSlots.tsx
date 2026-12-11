@@ -10,6 +10,7 @@ import { Dialog, DialogClose, DialogContent, DialogTitle } from '@components/ui/
 import { patchChangeOngoingContest } from '@apis/contest';
 import { useToast } from '@hooks/useToast';
 import { contestsOption, currentContestOption } from '@queries/contest';
+import { Button } from '@components/ui/button';
 
 const MAX_ONGOING_CONTESTS = 2;
 
@@ -88,35 +89,37 @@ export const ContestSlots = () => {
               <span className="bg-mainBlue shrink-0 rounded-full px-2 py-0.5 text-xs leading-5 font-medium text-white">
                 진행 중
               </span>
-              <button
+              <Button
+                variant="unstyled"
                 type="button"
                 aria-label={`${contest.contestName} 진행 중 설정 해제`}
                 aria-busy={isRemoving}
                 title="진행 중 설정 해제"
                 disabled={changeOngoingContest.isPending}
                 onClick={() => toggleOngoingContest(contest, false)}
-                className="focus-visible:outline-mainBlue flex size-11 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-white/70 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-50"
+                className="flex size-11 shrink-0 items-center justify-center rounded-md text-neutral-500 hover:bg-white/70 hover:text-neutral-900 disabled:cursor-wait disabled:opacity-50"
               >
                 {isRemoving ? <ButtonLoadingIndicator variant="spinner" /> : <X className="size-4" aria-hidden />}
-              </button>
+              </Button>
             </div>
           );
         })}
         {Array.from({ length: Math.max(0, MAX_ONGOING_CONTESTS - ongoingContests.length) }, (_, index) => (
-          <button
+          <Button
+            variant="unstyled"
             key={`add-${index}`}
             type="button"
             aria-label={`${ongoingContests.length + index + 1}번째 진행 중인 대회 추가`}
             aria-haspopup="dialog"
             disabled={changeOngoingContest.isPending}
             onClick={(event) => openPicker(event.currentTarget)}
-            className="hover:border-mainBlue hover:bg-mainBlue/5 hover:text-mainBlue focus-visible:outline-mainBlue group flex min-h-20 min-w-0 items-center justify-center gap-3 rounded-lg border border-dashed border-neutral-300 px-5 py-3 text-neutral-500 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-50"
+            className="hover:border-mainBlue hover:bg-mainBlue/5 hover:text-mainBlue group flex min-h-20 min-w-0 items-center justify-center gap-3 rounded-lg border border-dashed border-neutral-300 px-5 py-3 text-neutral-500 disabled:cursor-wait disabled:opacity-50"
           >
             <span className="group-hover:bg-mainBlue/10 flex size-8 shrink-0 items-center justify-center rounded-full bg-neutral-100 transition-colors">
               <Plus className="size-4" aria-hidden />
             </span>
             <span className="text-sm font-medium">대회 추가</span>
-          </button>
+          </Button>
         ))}
       </div>
       <div className="flex max-w-[720px] flex-wrap items-center justify-between gap-2 text-xs leading-5 text-neutral-500">
@@ -204,13 +207,14 @@ export const ContestSlots = () => {
 
                   return (
                     <li key={contest.contestId}>
-                      <button
+                      <Button
+                        variant="unstyled"
                         type="button"
                         aria-label={`${contest.contestName} 추가`}
                         aria-busy={isAdding}
                         disabled={changeOngoingContest.isPending}
                         onClick={() => toggleOngoingContest(contest, true)}
-                        className="border-lightGray hover:border-mainBlue/40 hover:bg-mainBlue/5 focus-visible:outline-mainBlue flex w-full items-center gap-4 rounded-lg border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 disabled:cursor-wait disabled:opacity-50"
+                        className="border-lightGray hover:border-mainBlue/40 hover:bg-mainBlue/5 flex w-full items-center gap-4 rounded-lg border px-4 py-3 text-left focus-visible:ring-offset-0 focus-visible:ring-inset disabled:cursor-wait disabled:opacity-50"
                       >
                         <span className="min-w-0 flex-1">
                           <span className="block text-xs leading-5 text-neutral-500">{contest.categoryName}</span>
@@ -223,7 +227,7 @@ export const ContestSlots = () => {
                             <Plus className="size-4" aria-hidden /> 추가
                           </ButtonLoadingContent>
                         </span>
-                      </button>
+                      </Button>
                     </li>
                   );
                 })}

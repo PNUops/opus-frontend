@@ -3,6 +3,7 @@ import { Search, X } from 'lucide-react';
 import Input from '@components/Input';
 import { cn } from '@utils/classname';
 import useDebouncedInput from '@hooks/useDebouncedInput';
+import { Button } from '@components/ui/button';
 
 interface AdminSearchInputProps {
   label: string;
@@ -37,7 +38,8 @@ export const AdminSearchInput = ({ label, placeholder = label, value, onChange, 
         className="pr-11 pl-10 text-sm [&::-webkit-search-cancel-button]:appearance-none"
       />
       {search && (
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           aria-label="검색어 지우기"
           onClick={handleClearSearch}
@@ -45,8 +47,7 @@ export const AdminSearchInput = ({ label, placeholder = label, value, onChange, 
             'group/clear absolute inset-y-0 right-0',
             'flex w-11 items-center justify-center rounded-md',
             'text-neutral-500 hover:text-neutral-800',
-            'transition-colors duration-300 ease-in-out motion-reduce:transition-none',
-            'focus-visible:outline-mainBlue focus-visible:outline-2 focus-visible:outline-offset-1',
+            'ease-in-out motion-reduce:transition-none',
           )}
         >
           <span
@@ -58,7 +59,7 @@ export const AdminSearchInput = ({ label, placeholder = label, value, onChange, 
           >
             <X size={14} strokeWidth={2} aria-hidden="true" />
           </span>
-        </button>
+        </Button>
       )}
     </div>
   );

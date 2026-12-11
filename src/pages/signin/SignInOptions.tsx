@@ -3,6 +3,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { Arrow as PopoverArrow } from '@radix-ui/react-popover';
 import { ReactNode, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Button } from '@components/ui/button';
 
 const SignInOptions = () => {
   return (
@@ -69,13 +70,14 @@ const OnboardingNotice = ({ children }: OnboardingNoticeProps) => {
               </Link>{' '}
               <span>해주세요</span>
             </p>
-            <button
+            <Button
+              variant="unstyled"
               onClick={handleConfirm}
               type="button"
-              className="text-mainBlue focus-visible:outline-mainBlue min-h-11 self-end rounded px-3 font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="text-mainBlue min-h-11 self-end rounded px-3 font-medium hover:underline"
             >
               확인
-            </button>
+            </Button>
           </div>
           <PopoverArrow className="fill-white" width={12} height={6} />
         </PopoverContent>
