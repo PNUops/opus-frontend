@@ -2,7 +2,7 @@ import { type ChangeEvent, type ReactNode, useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { MdEdit } from 'react-icons/md';
 import { RxCross2 } from 'react-icons/rx';
-import Spinner from '@components/Spinner';
+import { ButtonLoadingContent } from '@components/ui/ButtonLoading';
 import PasswordInput from '@components/PasswordInput';
 import Divider from '@components/ui/divider';
 import { useToast } from '@hooks/useToast';
@@ -424,8 +424,9 @@ const ProfileImageSaveActions = ({ isPending, onCancel, onSave }: ProfileImageSa
         className="bg-mainGreen/90 hover:bg-mainGreen disabled:bg-midGray flex-1 rounded-sm px-5 py-2 text-sm text-white"
         onClick={onSave}
         disabled={isPending}
+        aria-busy={isPending}
       >
-        {isPending ? <Spinner className="size-5" /> : '프로필 이미지 변경'}
+        <ButtonLoadingContent loading={isPending}>프로필 이미지 변경</ButtonLoadingContent>
       </button>
     </div>
   );
@@ -663,8 +664,9 @@ const PasswordEditSection = () => {
                 type="submit"
                 className="bg-mainBlue disabled:bg-midGray mt-2 rounded-lg px-3 py-1.5 text-white"
                 disabled={isChangingPassword}
+                aria-busy={isChangingPassword}
               >
-                {isChangingPassword ? <Spinner className="size-5" /> : '변경하기'}
+                <ButtonLoadingContent loading={isChangingPassword}>변경하기</ButtonLoadingContent>
               </button>
             </form>
           </AccountModal>
@@ -723,8 +725,9 @@ const AccountManagementSection = () => {
                 className="border-mainRed text-mainRed hover:bg-whiteGray disabled:bg-whiteGray mt-2 rounded-lg border px-3 py-1.5 font-medium"
                 onClick={() => withdrawAccount()}
                 disabled={isWithdrawing}
+                aria-busy={isWithdrawing}
               >
-                {isWithdrawing ? <Spinner className="size-5" /> : '탈퇴하기'}
+                <ButtonLoadingContent loading={isWithdrawing}>탈퇴하기</ButtonLoadingContent>
               </button>
             </div>
           </AccountModal>

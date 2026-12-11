@@ -1,3 +1,4 @@
+import { ButtonLoadingContent } from '@components/ui/ButtonLoading';
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
@@ -154,12 +155,13 @@ const FeedbackItem = ({ feedback, teamId }: FeedbackItemProps) => {
           </div>
           <div className="flex justify-end gap-2">
             <button
+              aria-busy={editMutation.isPending}
               type="button"
               onClick={handleEdit}
               disabled={editMutation.isPending}
               className="bg-mainGreen text-exsm text-whiteGray rounded-full px-5 py-1 transition hover:cursor-pointer hover:bg-emerald-600 focus:bg-emerald-600 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {editMutation.isPending ? '저장 중' : '저장'}
+              <ButtonLoadingContent loading={editMutation.isPending}>저장</ButtonLoadingContent>
             </button>
             <button
               type="button"

@@ -18,6 +18,7 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check, ChevronDown, GripVertical, LoaderCircle, RotateCcw, Settings2, X } from 'lucide-react';
+import { ButtonLoadingContent } from '@components/ui/ButtonLoading';
 
 import {
   getCategoryContestSort,
@@ -256,6 +257,7 @@ const SidebarSortEditor = ({
               type="button"
               onClick={() => saveMutation.mutate()}
               disabled={!isReady || !hasChanges || saveMutation.isPending}
+              aria-busy={saveMutation.isPending}
               className={cn(
                 'inline-flex h-11 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50',
                 tone === 'editorial'
@@ -263,12 +265,9 @@ const SidebarSortEditor = ({
                   : 'bg-mainGreen text-white hover:bg-green-700',
               )}
             >
-              {saveMutation.isPending ? (
-                <LoaderCircle className="size-3.5 animate-spin" aria-hidden />
-              ) : (
-                <Check className="size-3.5" aria-hidden />
-              )}
-              저장
+              <ButtonLoadingContent loading={saveMutation.isPending}>
+                <Check className="size-3.5" aria-hidden /> 저장
+              </ButtonLoadingContent>
             </button>
           </div>
         </div>

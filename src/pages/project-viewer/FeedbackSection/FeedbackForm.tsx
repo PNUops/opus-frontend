@@ -1,3 +1,4 @@
+import { ButtonLoadingContent } from '@components/ui/ButtonLoading';
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
@@ -53,12 +54,13 @@ const FeedbackForm = ({ teamId }: FeedbackFormProps) => {
 
       <div className="mt-2 flex justify-end">
         <button
+          aria-busy={createMutation.isPending}
           type="button"
           onClick={handleSubmit}
           disabled={createMutation.isPending}
           className="text-mainGreen text-exsm bg-subGreen w-32 rounded-full py-2 font-medium transition-colors duration-200 hover:cursor-pointer hover:bg-[#b2e8cf] focus:bg-[#b2e8cf] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
         >
-          {createMutation.isPending ? '등록 중' : '등록'}
+          <ButtonLoadingContent loading={createMutation.isPending}>등록</ButtonLoadingContent>
         </button>
       </div>
     </>

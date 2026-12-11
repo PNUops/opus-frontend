@@ -200,7 +200,6 @@ export const RoleAssignmentModal = ({ contestId, defaultRole, assignment, onClos
     ? `${assignment?.name ?? ''}님의 담당 팀을 수정할 수 있어요.`
     : `이메일로 ${roleLabel}의 담당 팀을 배정할 수 있어요.`;
   const submitButtonText = isEditMode ? '수정' : '일괄 배정';
-  const submittingButtonText = isEditMode ? '수정 중' : '배정 중';
 
   return (
     <DialogContent
@@ -390,14 +389,8 @@ export const RoleAssignmentModal = ({ contestId, defaultRole, assignment, onClos
               취소
             </AdminActionButton>
           </DialogClose>
-          <AdminActionButton
-            type="button"
-            className="min-w-[100px]"
-            onClick={handleSubmit}
-            disabled={isSubmitting}
-            aria-busy={isSubmitting}
-          >
-            {isSubmitting ? submittingButtonText : submitButtonText}
+          <AdminActionButton type="button" className="min-w-[100px]" onClick={handleSubmit} loading={isSubmitting}>
+            {submitButtonText}
           </AdminActionButton>
         </div>
       </div>

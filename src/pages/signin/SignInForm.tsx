@@ -82,8 +82,8 @@ const SignInForm = ({ invitation }: { invitation: string | null }) => {
             onChange={(e) => setPassword(e.target.value)}
           />
         </AuthField>
-        <Button type="submit" className={`${authPrimaryButtonClass} mt-1 w-full`} disabled={signInMutation.isPending}>
-          {signInMutation.isPending ? '로그인 중…' : '로그인'}
+        <Button type="submit" className={`${authPrimaryButtonClass} mt-1 w-full`} loading={signInMutation.isPending}>
+          로그인
         </Button>
       </form>
       <Divider />

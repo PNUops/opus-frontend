@@ -102,8 +102,8 @@ export const CategoryModal = ({ type, prevData, closeModal }: CategoryModalProps
         <AdminActionButton variant={'outline'} size={'lg'} onClick={handleClose} disabled={isPending}>
           {'닫기'}
         </AdminActionButton>
-        <AdminActionButton size={'lg'} onClick={handleSubmit} disabled={isPending} aria-busy={isPending}>
-          {isPending ? '저장 중…' : `${type === 'create' ? '추가' : '수정'}하기`}
+        <AdminActionButton size={'lg'} onClick={handleSubmit} loading={isPending}>
+          {`${type === 'create' ? '추가' : '수정'}하기`}
         </AdminActionButton>
       </div>
     </DialogContent>

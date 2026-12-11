@@ -127,10 +127,10 @@ export const NoticeModal = ({ type, noticeId, isOpen, closeModal }: NoticeModalP
         <AdminActionButton
           size={'lg'}
           onClick={handleSave}
-          disabled={upsertMutation.isPending || isDescriptionTooLong}
-          aria-busy={upsertMutation.isPending}
+          disabled={isDescriptionTooLong}
+          loading={upsertMutation.isPending}
         >
-          {upsertMutation.isPending ? '저장 중…' : `${type === 'create' ? '추가' : '저장'}하기`}
+          {`${type === 'create' ? '추가' : '저장'}하기`}
         </AdminActionButton>
       </div>
     </DialogContent>

@@ -80,11 +80,11 @@ const ContestCreateForm = () => {
         </AdminActionButton>
         <AdminActionButton
           size="lg"
-          disabled={!contestName || createContest.isPending}
-          aria-busy={createContest.isPending}
+          disabled={!contestName}
+          loading={createContest.isPending}
           onClick={handleCreateContest}
         >
-          {createContest.isPending ? '생성 중…' : '생성하기'}
+          생성하기
         </AdminActionButton>
       </div>
     </div>

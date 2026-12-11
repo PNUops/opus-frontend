@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
-import { Loader2, Plus, Search, X } from 'lucide-react';
+import { Plus, Search, X } from 'lucide-react';
+import { ButtonLoadingContent, ButtonLoadingIndicator } from '@components/ui/ButtonLoading';
 import { ContestResponseDto } from '@dto/contestsDto';
 import Input from '@components/Input';
 import { AdminActionButton } from '@components/admin';
@@ -90,16 +91,13 @@ export const ContestSlots = () => {
               <button
                 type="button"
                 aria-label={`${contest.contestName} 진행 중 설정 해제`}
+                aria-busy={isRemoving}
                 title="진행 중 설정 해제"
                 disabled={changeOngoingContest.isPending}
                 onClick={() => toggleOngoingContest(contest, false)}
                 className="focus-visible:outline-mainBlue flex size-11 shrink-0 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-white/70 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-50"
               >
-                {isRemoving ? (
-                  <Loader2 className="size-4 animate-spin" aria-hidden />
-                ) : (
-                  <X className="size-4" aria-hidden />
-                )}
+                {isRemoving ? <ButtonLoadingIndicator variant="spinner" /> : <X className="size-4" aria-hidden />}
               </button>
             </div>
           );
@@ -209,6 +207,7 @@ export const ContestSlots = () => {
                       <button
                         type="button"
                         aria-label={`${contest.contestName} 추가`}
+                        aria-busy={isAdding}
                         disabled={changeOngoingContest.isPending}
                         onClick={() => toggleOngoingContest(contest, true)}
                         className="border-lightGray hover:border-mainBlue/40 hover:bg-mainBlue/5 focus-visible:outline-mainBlue flex w-full items-center gap-4 rounded-lg border px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 disabled:cursor-wait disabled:opacity-50"
@@ -220,12 +219,9 @@ export const ContestSlots = () => {
                           </span>
                         </span>
                         <span className="text-mainBlue inline-flex shrink-0 items-center gap-1 text-sm font-medium">
-                          {isAdding ? (
-                            <Loader2 className="size-4 animate-spin" aria-hidden />
-                          ) : (
-                            <Plus className="size-4" aria-hidden />
-                          )}
-                          {isAdding ? '추가 중' : '추가'}
+                          <ButtonLoadingContent loading={isAdding}>
+                            <Plus className="size-4" aria-hidden /> 추가
+                          </ButtonLoadingContent>
                         </span>
                       </button>
                     </li>

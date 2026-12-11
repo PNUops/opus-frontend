@@ -215,8 +215,8 @@ export const SubmissionFormModal = ({
             취소
           </AdminActionButton>
         </DialogClose>
-        <AdminActionButton onClick={handleSubmit} disabled={isPending} aria-busy={isPending}>
-          {isPending ? '저장 중…' : mode === 'create' ? '추가' : '수정'}
+        <AdminActionButton onClick={handleSubmit} loading={isPending}>
+          {mode === 'create' ? '추가' : '수정'}
         </AdminActionButton>
       </div>
     </DialogContent>

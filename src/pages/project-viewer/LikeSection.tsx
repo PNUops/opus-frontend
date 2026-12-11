@@ -1,7 +1,8 @@
 import { ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { FaHeart, FaSpinner } from 'react-icons/fa';
+import { FaHeart } from 'react-icons/fa';
+import { ButtonLoadingIndicator } from '@components/ui/ButtonLoading';
 import { MdHowToVote } from 'react-icons/md';
 
 import { getMyContestVoteStatus } from '@apis/vote';
@@ -150,7 +151,7 @@ const LikeSection = ({ contestId, teamId, isLiked, isVoted }: LikeSectionProps) 
               } focus-visible:outline-mainGreen relative inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-wait`}
             >
               {voteMutation.isPending ? (
-                <FaSpinner aria-hidden size={18} className="animate-spin motion-reduce:animate-none" />
+                <ButtonLoadingIndicator variant="spinner" size={18} />
               ) : (
                 <MdHowToVote aria-hidden size={18} className={votedState ? 'text-mainGreen' : undefined} />
               )}
@@ -172,7 +173,7 @@ const LikeSection = ({ contestId, teamId, isLiked, isVoted }: LikeSectionProps) 
           } focus-visible:outline-mainGreen relative inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-wait`}
         >
           {likeMutation.isPending ? (
-            <FaSpinner aria-hidden size={16} className="animate-spin motion-reduce:animate-none" />
+            <ButtonLoadingIndicator variant="spinner" />
           ) : (
             <FaHeart aria-hidden size={16} className={likedState ? 'text-mainGreen' : undefined} />
           )}

@@ -135,11 +135,12 @@ const BannerUploadSection = () => {
         />
       </div>
       <AdminActionButton
-        disabled={!newBannerFile || uploadMutation.isPending}
+        disabled={!newBannerFile}
+        loading={uploadMutation.isPending}
         className="ml-auto"
         onClick={handleSubmit}
       >
-        {uploadMutation.isPending ? '등록 중...' : '등록하기'}
+        등록하기
       </AdminActionButton>
     </section>
   );

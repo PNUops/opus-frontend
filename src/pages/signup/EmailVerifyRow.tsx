@@ -88,10 +88,12 @@ const EmailVerifyRow = ({
           type="button"
           variant="outline"
           onClick={handleSendCode}
-          disabled={mutation.isPending || isEmailVerified}
+          loading={mutation.isPending}
+          loadingVariant="flashing"
+          disabled={isEmailVerified}
           className={`${authSecondaryButtonClass} shrink-0 sm:min-w-32`}
         >
-          {mutation.isPending ? '확인 중…' : isEmailVerified ? '인증 완료' : '확인'}
+          {isEmailVerified ? '인증 완료' : '확인'}
         </Button>
       </div>
     </AuthField>

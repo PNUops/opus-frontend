@@ -1,3 +1,4 @@
+import { ButtonLoadingContent } from '@components/ui/ButtonLoading';
 import { useId, useRef, type ChangeEvent } from 'react';
 import { Paperclip } from 'lucide-react';
 
@@ -97,12 +98,13 @@ export const AdvisorFeedbackEditor = ({
           참고 자료 첨부
         </button>
         <button
+          aria-busy={isSaving}
           type="button"
           onClick={onSave}
           disabled={!canSave}
           className="bg-mainBlue disabled:bg-midGray focus-visible:outline-mainBlue inline-flex min-h-11 items-center justify-center rounded-md px-4 text-sm font-medium text-white transition-colors hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed"
         >
-          {isSaving ? '저장 중...' : '저장하기'}
+          <ButtonLoadingContent loading={isSaving}>저장하기</ButtonLoadingContent>
         </button>
       </div>
     </div>

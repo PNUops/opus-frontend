@@ -3,6 +3,7 @@ import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '@components/lib/utils';
+import { ButtonLoadingContent, type ButtonLoadingProps } from './ButtonLoading';
 
 const buttonVariants = cva(
   'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
@@ -30,16 +31,37 @@ const buttonVariants = cva(
   },
 );
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
-  asChild?: boolean;
-}
+export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
+  VariantProps<typeof buttonVariants> &
+  (({ asChild?: false } & ButtonLoadingProps) | { asChild: true; loading?: never; loadingVariant?: never });
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
-    const Comp = asChild ? Slot : 'button';
-    return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />;
+  ({ className, variant, size, asChild, children, loading, loadingVariant, ...props }, ref) => {
+    const classes = cn(buttonVariants({ variant, size, className }));
+    if (asChild) {
+      return (
+        <Slot className={classes} ref={ref} {...props}>
+          {children}
+        </Slot>
+      );
+    }
+
+    return (
+      <button
+        {...props}
+        className={classes}
+        ref={ref}
+        disabled={props.disabled || loading}
+        aria-busy={loading || props['aria-busy']}
+      >
+        <ButtonLoadingContent
+          loading={loading}
+          loadingVariant={loadingVariant ?? (size === 'icon' ? 'spinner' : 'pulse')}
+        >
+          {children}
+        </ButtonLoadingContent>
+      </button>
+    );
   },
 );
 Button.displayName = 'Button';

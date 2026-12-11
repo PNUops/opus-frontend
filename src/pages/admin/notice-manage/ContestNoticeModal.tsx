@@ -128,10 +128,10 @@ export const ContestNoticeModal = ({ type, contestId, noticeId, isOpen, closeMod
         <AdminActionButton
           size={'lg'}
           onClick={handleSave}
-          disabled={upsertMutation.isPending || isDescriptionTooLong}
-          aria-busy={upsertMutation.isPending}
+          disabled={isDescriptionTooLong}
+          loading={upsertMutation.isPending}
         >
-          {upsertMutation.isPending ? '저장 중…' : type === 'create' ? '추가' : '저장'}
+          {type === 'create' ? '추가' : '저장'}
         </AdminActionButton>
       </div>
     </DialogContent>

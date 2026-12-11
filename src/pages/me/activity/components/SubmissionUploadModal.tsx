@@ -304,8 +304,9 @@ export const SubmissionUploadModal = ({
           className="bg-mainGreen hover:bg-green-700"
           onClick={handleSave}
           disabled={isSaving || isReplacementBlocked || totalCount === 0}
+          loading={isSaving}
         >
-          {isSaving ? '저장 중...' : '저장'}
+          저장
         </AdminActionButton>
       </div>
     </DialogContent>

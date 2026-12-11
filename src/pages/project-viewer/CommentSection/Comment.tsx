@@ -1,3 +1,4 @@
+import { ButtonLoadingContent } from '@components/ui/ButtonLoading';
 import { useEffect, useRef, useState } from 'react';
 import dayjs from 'dayjs';
 import ConfirmModal from '../../../components/ConfirmModal';
@@ -127,6 +128,7 @@ const Comment = ({ comment, teamId }: CommentProps) => {
 
           <div className="flex justify-end gap-2">
             <button
+              aria-busy={editMutation.isPending}
               type="button"
               className="bg-mainGreen text-exsm text-whiteGray rounded-full px-5 py-1 transition hover:cursor-pointer hover:bg-emerald-600 focus:bg-emerald-600 focus:outline-none"
               disabled={editMutation.isPending}
@@ -142,7 +144,7 @@ const Comment = ({ comment, teamId }: CommentProps) => {
                 editMutation.mutate({ commentId, description: editedDescription, teamId });
               }}
             >
-              {editMutation.isPending ? '저장 중' : '저장'}
+              <ButtonLoadingContent loading={editMutation.isPending}>저장</ButtonLoadingContent>
             </button>
             <button
               type="button"

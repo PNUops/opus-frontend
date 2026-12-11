@@ -2,6 +2,7 @@ import { ButtonHTMLAttributes, type Ref } from 'react';
 import { cn } from '@components/lib/utils';
 import { cva, VariantProps } from 'class-variance-authority';
 import { useAdminUi } from './AdminUiContext';
+import { ButtonLoadingContent, type ButtonLoadingProps } from '@components/ui/ButtonLoading';
 
 const adminButtonVariants = cva(
   'inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-mainBlue focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:border-lightGray disabled:bg-whiteGray disabled:text-neutral-500 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
@@ -51,13 +52,27 @@ export const AdminActionButton = ({
   variant,
   size,
   children,
+  loading,
+  loadingVariant,
+  disabled,
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> &
+  ButtonLoadingProps &
   VariantProps<typeof buttonVariants> & { ref?: Ref<HTMLButtonElement> }) => {
   const isAdminUi = useAdminUi();
   return (
-    <button className={cn((isAdminUi ? adminButtonVariants : buttonVariants)({ variant, size, className }))} {...props}>
-      {children}
+    <button
+      {...props}
+      className={cn((isAdminUi ? adminButtonVariants : buttonVariants)({ variant, size, className }))}
+      disabled={disabled || loading}
+      aria-busy={loading || props['aria-busy']}
+    >
+      <ButtonLoadingContent
+        loading={loading}
+        loadingVariant={loadingVariant ?? (size === 'icon' ? 'spinner' : 'pulse')}
+      >
+        {children}
+      </ButtonLoadingContent>
     </button>
   );
 };

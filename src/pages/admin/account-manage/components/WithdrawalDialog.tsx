@@ -37,7 +37,8 @@ export const WithdrawalDialog = ({ member, onClose, refreshMember }: AccountDial
       footer={
         <AdminActionButton
           variant="destructive"
-          disabled={!valid || action.pending || action.unavailable}
+          loading={action.pending}
+          disabled={!valid || action.unavailable}
           onClick={() =>
             void action.run(async () => {
               if (!valid || !reason) return false;
@@ -46,7 +47,7 @@ export const WithdrawalDialog = ({ member, onClose, refreshMember }: AccountDial
             })
           }
         >
-          {action.pending ? '처리 중…' : '탈퇴 처리'}
+          탈퇴 처리
         </AdminActionButton>
       }
     >

@@ -36,6 +36,30 @@
   --min-h-header: var(--spacing-header);
 
   --animate-fade-slide-in-out: fade-slide-in-out 2s ease-in-out forwards;
+  --animate-button-dot-pulse: button-dot-pulse 1s ease-in-out infinite;
+  --animate-button-dot-flash: button-dot-flash 1s ease-in-out infinite;
+
+  @keyframes button-dot-pulse {
+    0%,
+    60%,
+    100% {
+      transform: scale(0.7);
+    }
+    30% {
+      transform: scale(1.2);
+    }
+  }
+
+  @keyframes button-dot-flash {
+    0%,
+    60%,
+    100% {
+      opacity: 0.35;
+    }
+    30% {
+      opacity: 1;
+    }
+  }
 
   @keyframes fade-slide-in-out {
     0% {

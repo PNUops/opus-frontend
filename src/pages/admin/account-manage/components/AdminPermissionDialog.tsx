@@ -48,7 +48,8 @@ export const AdminPermissionDialog = ({ member, onClose, refreshMember }: Accoun
       footer={
         <AdminActionButton
           variant={granting ? 'default' : 'destructive'}
-          disabled={!confirmed || !!restriction || stale || action.pending || action.unavailable}
+          disabled={!confirmed || !!restriction || stale || action.unavailable}
+          loading={action.pending}
           onClick={() =>
             void action.run(async () => {
               if (!confirmed || restriction || stale) return false;
@@ -57,7 +58,7 @@ export const AdminPermissionDialog = ({ member, onClose, refreshMember }: Accoun
             })
           }
         >
-          {action.pending ? '처리 중…' : confirmText}
+          {confirmText}
         </AdminActionButton>
       }
     >

@@ -7,7 +7,6 @@ const SignInPage = () => {
   const invitation = safeInvitationPath(useLocation().state?.invitation);
   return (
     <div className="mx-auto flex w-full max-w-sm flex-col gap-8">
-      <h1 className="text-center text-3xl leading-tight font-semibold tracking-tight">로그인</h1>
       {invitation && <p>초대받은 이메일의 계정으로 로그인해 주세요.</p>}
       <SignInForm invitation={invitation} />
       {invitation ? (

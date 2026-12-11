@@ -4,7 +4,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { EmailVerificationRequestDTO } from '@dto/signUpDto';
 import { isPNUEmail } from '@utils/email';
 import { useToast } from '@hooks/useToast';
-import Spinner from '@components/Spinner';
 import { Button } from '@components/ui/button';
 import AuthField from '../auth/AuthField';
 import { authInputClass, authSecondaryButtonClass } from '../auth/styles';
@@ -119,23 +118,11 @@ const EmailRow = ({
           type="button"
           variant="outline"
           onClick={handleSendCode}
-          disabled={mutation.isPending || isEmailVerified}
+          loading={mutation.isPending}
+          disabled={isEmailVerified}
           className={`${authSecondaryButtonClass} shrink-0 sm:min-w-32`}
         >
-          {mutation.isPending ? (
-            <>
-              <span className="flex size-4 shrink-0 items-center" aria-hidden="true">
-                <Spinner className="h-4 w-4" />
-              </span>
-              <span>전송 중…</span>
-            </>
-          ) : isEmailVerified ? (
-            '인증 완료'
-          ) : isFirstSend ? (
-            '인증코드 전송'
-          ) : (
-            '재전송'
-          )}
+          {isEmailVerified ? '인증 완료' : isFirstSend ? '인증코드 전송' : '재전송'}
         </Button>
       </div>
     </AuthField>

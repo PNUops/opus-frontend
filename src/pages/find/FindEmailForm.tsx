@@ -1,6 +1,5 @@
 import Input from '@components/Input';
 import RoundedButton from '@components/RoundedButton';
-import Spinner from '@components/Spinner';
 import { useCallback } from 'react';
 
 interface Props {
@@ -29,8 +28,8 @@ const FindEmailForm = ({ studentNumber, setStudentNumber, onSubmit, isLoading }:
           }}
         />
       </div>
-      <RoundedButton onClick={onSubmit} className="mx-auto min-w-32" disabled={isLoading}>
-        {isLoading ? <Spinner className="inline-block h-5 w-5 align-middle" /> : '아이디 찾기'}
+      <RoundedButton onClick={onSubmit} className="mx-auto min-w-32" loading={isLoading}>
+        아이디 찾기
       </RoundedButton>
     </div>
   );
