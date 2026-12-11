@@ -59,35 +59,37 @@ const SignInForm = ({ invitation }: { invitation: string | null }) => {
   return (
     <div className="flex w-full flex-col gap-5">
       <form className="flex w-full flex-col gap-5" onSubmit={handleSubmit} aria-busy={signInMutation.isPending}>
-        <AuthField id="signin-email" label="이메일">
+        <AuthField id="signin-email">
           <Input
             id="signin-email"
+            aria-label="이메일"
             name="email"
             autoComplete="username"
             inputMode="email"
             className={authInputClass}
-            placeholder="example@pusan.ac.kr"
+            placeholder="이메일"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
         </AuthField>
-        <AuthField id="signin-password" label="비밀번호">
+        <AuthField id="signin-password">
           <PasswordInput
             id="signin-password"
+            aria-label="비밀번호"
             name="password"
             autoComplete="current-password"
-            className={`${authInputClass} pr-12`}
+            className={`${authInputClass}`}
             toggleClassName={authPasswordToggleClass}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
         </AuthField>
-        <Button type="submit" className={`${authPrimaryButtonClass} mt-1 w-full`} loading={signInMutation.isPending}>
+        <Button type="submit" className={`${authPrimaryButtonClass} w-full`} loading={signInMutation.isPending}>
           로그인
         </Button>
       </form>
       <Divider />
-      <div className="flex w-full justify-center">
+      <div className="flex w-full">
         <GoogleSignInButton invitation={invitation} />
       </div>
     </div>

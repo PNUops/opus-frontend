@@ -11,14 +11,15 @@ interface Props {
 
 const StudentNumberRow = ({ value, setValue, error, onBlur }: Props) => {
   return (
-    <AuthField id="signup-student-id" label="학번" error={error}>
+    <AuthField id="signup-student-id" error={error}>
       <Input
         id="signup-student-id"
         name="studentId"
-        aria-required="true"
+        required
         aria-invalid={Boolean(error)}
         aria-describedby={error ? 'signup-student-id-error' : undefined}
         className={authInputClass}
+        placeholder="학번"
         inputMode="numeric"
         value={value}
         onBlur={onBlur}

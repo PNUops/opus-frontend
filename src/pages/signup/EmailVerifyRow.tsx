@@ -6,11 +6,12 @@ import { formatToMMSS } from '@utils/time';
 import { useToast } from '@hooks/useToast';
 import { Button } from '@components/ui/button';
 import AuthField from '../auth/AuthField';
-import { authInputClass, authSecondaryButtonClass } from '../auth/styles';
+import { authInputClass, authPrimaryButtonClass, authSecondaryButtonClass } from '../auth/styles';
 import { getApiErrorMessage } from '@utils/error';
 interface Props {
   email: string;
   isEmailVerified: boolean;
+  verifyOnSubmit?: boolean;
   setIsEmailVerified: (value: boolean) => void;
   isMailSent: boolean;
   cooldown: number;
@@ -21,6 +22,7 @@ interface Props {
 const EmailVerifyRow = ({
   email,
   isEmailVerified,
+  verifyOnSubmit = false,
   setIsEmailVerified,
   isMailSent,
   cooldown,
@@ -60,40 +62,53 @@ const EmailVerifyRow = ({
       toast('인증코드를 먼저 전송해주세요.', 'info');
       return;
     }
+    if (!authCode.trim()) {
+      toast('인증코드를 입력해 주세요.', 'info');
+      return;
+    }
     requestInFlight.current = true;
     mutation.mutate({ email, authCode });
   };
+  const actionLabel = verifyOnSubmit ? '다음' : isEmailVerified ? '인증 완료' : '확인';
+
+  if (!isMailSent && !verifyOnSubmit) return null;
 
   return (
-    <AuthField id="signup-email-code" label="인증코드">
-      <div className="flex gap-2">
-        <div className="relative min-w-0 flex-1">
-          <Input
-            id="signup-email-code"
-            name="emailverify"
-            autoComplete="one-time-code"
-            disabled={isEmailVerified}
-            className={`${authInputClass} disabled:bg-whiteGray disabled:text-midGray pr-16`}
-            placeholder="인증코드 입력"
-            value={authCode}
-            onChange={(e) => setAuthCode(e.target.value)}
-          />
-          {cooldown > 0 && (
-            <span className="text-destructive absolute top-1/2 right-3 -translate-y-1/2 text-sm">
-              {formatToMMSS(cooldown)}
-            </span>
-          )}
-        </div>
+    <AuthField id="signup-email-code">
+      <div className={verifyOnSubmit ? 'flex flex-col gap-5' : 'flex gap-2'}>
+        {isMailSent && (
+          <div className="relative min-w-0 flex-1">
+            <Input
+              id="signup-email-code"
+              name="emailverify"
+              autoComplete="one-time-code"
+              disabled={isEmailVerified}
+              className={`${authInputClass} disabled:bg-whiteGray disabled:text-midGray pr-16`}
+              placeholder="인증코드"
+              value={authCode}
+              onChange={(e) => setAuthCode(e.target.value)}
+            />
+            {cooldown > 0 && (
+              <span className="text-destructive absolute top-1/2 right-3 -translate-y-1/2 text-sm">
+                {formatToMMSS(cooldown)}
+              </span>
+            )}
+          </div>
+        )}
         <Button
-          type="button"
-          variant="outline"
-          onClick={handleSendCode}
+          type={verifyOnSubmit ? 'submit' : 'button'}
+          variant={verifyOnSubmit ? 'default' : 'outline'}
+          onClick={(event) => {
+            if (verifyOnSubmit && isEmailVerified) return;
+            event.preventDefault();
+            handleSendCode();
+          }}
           loading={mutation.isPending}
           loadingVariant="flashing"
-          disabled={isEmailVerified}
-          className={`${authSecondaryButtonClass} shrink-0 sm:min-w-32`}
+          disabled={!verifyOnSubmit && isEmailVerified}
+          className={verifyOnSubmit ? authPrimaryButtonClass : `${authSecondaryButtonClass} shrink-0 sm:min-w-32`}
         >
-          {isEmailVerified ? '인증 완료' : '확인'}
+          {actionLabel}
         </Button>
       </div>
     </AuthField>

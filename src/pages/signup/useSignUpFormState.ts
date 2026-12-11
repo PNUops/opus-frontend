@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { getRequiredInputError } from '@utils/requiredInput';
 import { getPasswordFormErrors, initialPasswordFormState, type PasswordFormState } from '../auth/passwordForm';
 
-interface SignUpFormState extends PasswordFormState {
+export interface SignUpFormState extends PasswordFormState {
   name: string;
   studentNumber: string;
 }
@@ -14,6 +14,9 @@ const initialFormState: SignUpFormState = {
   studentNumber: '',
   ...initialPasswordFormState,
 };
+const signUpFields = (Object.keys(initialFormState) as (keyof SignUpFormState)[]).filter(
+  (field) => field !== 'isEmailVerified',
+);
 
 const getErrors = (formState: SignUpFormState, requireEmailVerification = true): SignUpFormError => {
   const errors: SignUpFormError = getPasswordFormErrors(formState, requireEmailVerification);
@@ -28,12 +31,12 @@ export const useSignUpFormState = () => {
   const [formState, setFormState] = useState(initialFormState);
   const [editedFields, setEditedFields] = useState<Partial<Record<SignUpField, boolean>>>({});
   const [touchedFields, setTouchedFields] = useState<Partial<Record<SignUpField, boolean>>>({});
-  const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [submittedFields, setSubmittedFields] = useState<Partial<Record<SignUpField, boolean>>>({});
 
-  const errors = getErrors(formState, hasSubmitted);
+  const errors = getErrors(formState, Boolean(submittedFields.email));
   const formError: SignUpFormError = {};
   for (const field of Object.keys(errors) as SignUpField[]) {
-    if (hasSubmitted || touchedFields[field]) formError[field] = errors[field];
+    if (submittedFields[field] || touchedFields[field]) formError[field] = errors[field];
   }
 
   const updateField = <K extends keyof SignUpFormState>(key: K, value: SignUpFormState[K]) => {
@@ -51,9 +54,10 @@ export const useSignUpFormState = () => {
     setTouchedFields((prev) => ({ ...prev, [field]: true }));
   };
 
-  const validate = () => {
-    setHasSubmitted(true);
-    return Object.keys(getErrors(formState)).length === 0;
+  const validate = (fields: readonly SignUpField[] = signUpFields) => {
+    setSubmittedFields((prev) => ({ ...prev, ...Object.fromEntries(fields.map((field) => [field, true])) }));
+    const errors = getErrors(formState);
+    return fields.every((field) => !errors[field]);
   };
 
   return {

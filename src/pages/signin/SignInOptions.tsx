@@ -10,11 +10,11 @@ const signInOptionClass =
 
 const SignInOptions = () => {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-x-3 text-sm text-neutral-600">
+    <div className="text-midGray flex flex-wrap items-center justify-center gap-x-3 text-sm">
       <Button asChild variant="unstyled" className={signInOptionClass}>
         <Link to="/find">아이디/비밀번호 찾기</Link>
       </Button>
-      <span className="bg-lightGray h-3 w-px" aria-hidden="true" />
+      <span className="bg-lightGray h-4 w-px" aria-hidden="true" />
       <OnboardingNotice>
         <Button asChild variant="unstyled" className={signInOptionClass}>
           <Link to="/signup">회원가입</Link>

@@ -42,6 +42,7 @@ const PasswordTab = () => {
 
   return (
     <form
+      noValidate
       onSubmit={handleSubmit}
       className="w-full items-center gap-x-4 gap-y-6 md:grid md:grid-cols-[max-content_1fr_max-content]"
     >

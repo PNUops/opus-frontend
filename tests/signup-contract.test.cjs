@@ -189,15 +189,7 @@ test('the student form sends its member type and entered fields through the API 
   let pendingRequest;
   const jsx = (type, props) => ({ type, props });
   const { default: SignUpForm } = loadModule('src/pages/signup/SignUpForm.tsx', {
-    ...Object.fromEntries(
-      ['./NameRow', './StudentNumberRow', './PasswordRow', './PasswordConfirmRow', './EmailBlock'].map((name) => [
-        name,
-        name,
-      ]),
-    ),
-    './useSignUpFormState': {
-      useSignUpFormState: () => ({ formState: student, formError: {}, validate: () => true }),
-    },
+    './SignUpSteps': 'SignUpSteps',
     react: { useRef: (initialValue) => ({ current: initialValue }) },
     'react/jsx-runtime': { jsx, jsxs: jsx },
     '@tanstack/react-query': {
@@ -209,22 +201,13 @@ test('the student form sends its member type and entered fields through the API 
     },
     '@apis/signUp': api,
     'react-router-dom': { useNavigate: () => () => {} },
-    '@components/RoundedButton': 'RoundedButton',
-    '@components/ui/button': { Button: 'Button' },
-    '../auth/styles': { authPrimaryButtonClass: '', authSecondaryButtonClass: '' },
     '@hooks/useToast': { useToast: () => () => {} },
     '@utils/error': {},
   });
 
-  let prevented = false;
-  SignUpForm().props.onSubmit({
-    preventDefault: () => {
-      prevented = true;
-    },
-  });
+  SignUpForm().props.onComplete(student);
   await pendingRequest;
 
-  assert.equal(prevented, true);
   assert.deepEqual(requests, [
     {
       url: '/sign-up',

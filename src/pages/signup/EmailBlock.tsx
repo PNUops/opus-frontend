@@ -7,6 +7,8 @@ interface Props {
   email: string;
   setEmail: (value: string) => void;
   isEmailVerified: boolean;
+  allowVerifiedEmailEdit?: boolean;
+  verifyOnSubmit?: boolean;
   setIsEmailVerified: (value: boolean) => void;
   error?: string;
   onBlur?: () => void;
@@ -18,6 +20,8 @@ const EmailBlock = ({
   email,
   setEmail,
   isEmailVerified,
+  allowVerifiedEmailEdit,
+  verifyOnSubmit,
   setIsEmailVerified,
   error,
   onBlur,
@@ -49,12 +53,14 @@ const EmailBlock = ({
     setIsEmailVerified(false);
     stopCooldown();
   };
+
   return (
     <div className="flex flex-col gap-4">
       <EmailRow
         email={email}
         setEmail={handleEmailChange}
         isEmailVerified={isEmailVerified}
+        allowVerifiedEmailEdit={allowVerifiedEmailEdit}
         setIsMailSent={setIsMailSent}
         startCooldown={startCooldown}
         error={isEmailVerified ? undefined : error}
@@ -64,6 +70,7 @@ const EmailBlock = ({
       <EmailVerifyRow
         email={email}
         isEmailVerified={isEmailVerified}
+        verifyOnSubmit={verifyOnSubmit}
         setIsEmailVerified={setIsEmailVerified}
         isMailSent={isMailSent}
         cooldown={cooldown}
