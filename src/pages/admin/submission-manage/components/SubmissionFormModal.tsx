@@ -35,6 +35,8 @@ interface SubmissionFormModalProps {
   onClose: () => void;
   isPending: boolean;
   isError: boolean;
+  contestName?: string;
+  onDirtyChange?: () => void;
 }
 
 const createDefaultValues = (): SubmissionFormValues => ({
@@ -72,11 +74,15 @@ export const SubmissionFormModal = ({
   onClose,
   isPending,
   isError,
+  contestName,
+  onDirtyChange,
 }: SubmissionFormModalProps) => {
   const toast = useToast();
   const [values, setValues] = useState<SubmissionFormValues>(initialValues ?? createDefaultValues());
+  const [formatOpen, setFormatOpen] = useState(false);
 
   const update = <K extends keyof SubmissionFormValues>(key: K, value: SubmissionFormValues[K]) => {
+    onDirtyChange?.();
     setValues((prev) => ({ ...prev, [key]: value }));
   };
 
@@ -98,12 +104,28 @@ export const SubmissionFormModal = ({
   };
 
   return (
-    <DialogContent appearance="admin" className="w-[600px]" closeDisabled={isPending}>
+    <DialogContent
+      appearance="admin"
+      className="w-[600px]"
+      closeDisabled={isPending}
+      onEscapeKeyDown={(event) => {
+        if (formatOpen) {
+          event.preventDefault();
+          setFormatOpen(false);
+        }
+      }}
+    >
       <div className="flex flex-col gap-1">
         <DialogTitle className="text-xl font-semibold text-gray-900">
           {mode === 'create' ? '제출 항목 추가' : '제출 항목 수정'}
         </DialogTitle>
         <p className="text-sm text-neutral-600">대회에서 제출받을 자료의 종류와 제출 정책을 설정할 수 있어요.</p>
+        {contestName && (
+          <div className="mt-2 rounded-md bg-blue-50 px-4 py-3 text-neutral-800">
+            <p className="text-xs text-neutral-600">대상 대회</p>
+            <p className="mt-1 text-sm font-semibold">{contestName}</p>
+          </div>
+        )}
       </div>
 
       <fieldset disabled={isPending} className="flex min-w-0 flex-col gap-4">
@@ -151,7 +173,13 @@ export const SubmissionFormModal = ({
         </FormRow>
 
         <FormRow label="파일 형식" align="start">
-          <FileFormatSelect value={values.fileFormats} onChange={(v) => update('fileFormats', v)} />
+          <FileFormatSelect
+            value={values.fileFormats}
+            onChange={(v) => update('fileFormats', v)}
+            dropdown={!!contestName}
+            open={formatOpen}
+            onOpenChange={setFormatOpen}
+          />
         </FormRow>
 
         <FormRow label="파일 크기">
