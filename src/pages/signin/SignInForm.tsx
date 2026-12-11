@@ -5,7 +5,7 @@ import { postSignIn } from '@apis/signIn';
 import useAuth from '@hooks/useAuth';
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { isPNUEmail } from '@utils/email';
+import { INVALID_PNU_EMAIL_MESSAGE, isPNUEmail } from '@utils/email';
 import { useToast } from '@hooks/useToast';
 
 import Divider from './SocialSignIn/Divider';
@@ -43,7 +43,7 @@ const SignInForm = ({ invitation }: { invitation: string | null }) => {
     e.preventDefault();
     if (requestInFlight.current) return;
     if (!isPNUEmail(email)) {
-      toast('부산대학교 이메일(@pusan.ac.kr)이 아닙니다.', 'info');
+      toast(INVALID_PNU_EMAIL_MESSAGE, 'info');
       return;
     }
 

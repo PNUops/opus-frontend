@@ -1,4 +1,5 @@
 import PasswordInput from '@components/PasswordInput';
+import { PASSWORD_HINT } from '@utils/password';
 import AuthField from '../auth/AuthField';
 import { authInputClass, authPasswordToggleClass } from '../auth/styles';
 
@@ -11,7 +12,7 @@ interface Props {
 
 const PasswordRow = ({ value, setValue, error, onBlur }: Props) => {
   return (
-    <AuthField id="signup-password" label="비밀번호" error={error} hint="영어, 숫자, 특수문자를 포함한 8~16자">
+    <AuthField id="signup-password" label="비밀번호" error={error} hint={PASSWORD_HINT}>
       <PasswordInput
         id="signup-password"
         name="password"

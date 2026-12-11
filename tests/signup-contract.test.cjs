@@ -19,6 +19,14 @@ function loadModule(relativePath, mocks) {
   return exports;
 }
 
+const requiredInput = loadModule('src/utils/requiredInput.ts', {});
+const password = loadModule('src/utils/password.ts', { './requiredInput': requiredInput });
+const passwordForm = loadModule('src/pages/auth/passwordForm.ts', {
+  '@utils/email': loadModule('src/utils/email.ts', {}),
+  '@utils/password': password,
+  '@utils/requiredInput': requiredInput,
+});
+
 function renderSignUpFormState() {
   const state = [];
   let cursor = 0;
@@ -30,8 +38,8 @@ function renderSignUpFormState() {
         return [state[index], (next) => (state[index] = typeof next === 'function' ? next(state[index]) : next)];
       },
     },
-    '@utils/email': loadModule('src/utils/email.ts', {}),
-    '@utils/password': loadModule('src/utils/password.ts', {}),
+    '../auth/passwordForm': passwordForm,
+    '@utils/requiredInput': requiredInput,
   });
   return () => {
     cursor = 0;
@@ -93,7 +101,7 @@ test('password rules and confirmation stay current after blur, including changes
   render().updateField('password', 'short');
   assert.deepEqual({ ...render().formError }, {});
   render().validateField('password');
-  assert.equal(render().formError.password, '8~16자, 영어, 숫자, 특수문자(@$!%*#?&~)를 포함하여야 합니다.');
+  assert.equal(render().formError.password, '비밀번호를 8자 이상 입력해 주세요.');
 
   render().updateField('password', 'Test123!');
   assert.deepEqual({ ...render().formError }, {});
@@ -108,6 +116,19 @@ test('password rules and confirmation stay current after blur, including changes
   assert.equal(render().formError.passwordConfirm, '비밀번호가 일치하지 않습니다.');
   render().updateField('passwordConfirm', 'NewTest123!');
   assert.deepEqual({ ...render().formError }, {});
+});
+
+test('password validation identifies the length, missing character groups, and unsupported characters', () => {
+  const { getPasswordErrors } = password;
+  const errorFor = (value) => getPasswordErrors(value, value).password;
+  assert.match(errorFor('Abc123!'), /8자 이상/);
+  assert.match(errorFor('Abc123!'.padEnd(17, 'a')), /16자 이하/);
+  assert.match(errorFor('1234567!'), /영문/);
+  assert.match(errorFor('abcdefgh'), /숫자, 특수문자/);
+  assert.match(errorFor('Abc1234_'), /지정된 특수문자/);
+  assert.match(errorFor('Abc 123!'), /지정된 특수문자/);
+  for (const symbol of '@$!%*#?&~') assert.equal(errorFor('Test123' + symbol), undefined);
+  assert.equal(errorFor('Test123!'.padEnd(16, 'a')), undefined);
 });
 
 test('submission validates untouched fields and requires email verification until it succeeds', () => {

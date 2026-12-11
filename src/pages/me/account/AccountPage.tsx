@@ -6,7 +6,7 @@ import PasswordInput from '@components/PasswordInput';
 import Divider from '@components/ui/divider';
 import { useToast } from '@hooks/useToast';
 import { useImageBlob, useImageObjectUrl } from '@hooks/useImageBlob';
-import { isValidPassword } from '@utils/password';
+import { getPasswordErrors } from '@utils/password';
 import { MyPageSection } from '@pages/me/mypageSection';
 import ProfileAvatar from '@components/ProfileAvatar';
 import { updateProfileVisibility, patchMyStudentId, deleteMyAccount, patchMyPassword } from '@apis/member';
@@ -29,7 +29,6 @@ const PROFILE_VISIBILITY_OPTIONS = [
 ] as const;
 
 const PASSWORD_CHANGE_ERROR_MESSAGE = '비밀번호 변경에 실패했어요. 다시 시도해주세요.';
-const PASSWORD_REQUIREMENT_MESSAGE = '8~16자, 영어, 숫자, 특수문자(@$!%*#?&~)를 포함하여야 합니다.';
 
 interface AccountModalProps {
   title: string;
@@ -559,41 +558,26 @@ const StudentIdEditSection = () => {
   );
 };
 
-interface PasswordFormValues {
-  currentPassword: string;
-  newPassword: string;
-  confirmPassword: string;
-}
-
-const getPasswordValidationError = ({ currentPassword, newPassword, confirmPassword }: PasswordFormValues) => {
-  if (!currentPassword || !newPassword || !confirmPassword) {
-    return '모든 항목을 입력해주세요.';
-  }
-
-  if (!isValidPassword(newPassword)) {
-    return PASSWORD_REQUIREMENT_MESSAGE;
-  }
-
-  if (newPassword !== confirmPassword) {
-    return '비밀번호가 일치하지 않습니다.';
-  }
-
-  return '';
-};
-
 const PasswordEditSection = () => {
   const toast = useToast();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [error, setError] = useState('');
+  const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [serverError, setServerError] = useState('');
+  const errors = getPasswordErrors(newPassword, confirmPassword);
+  const validationError = currentPassword
+    ? (errors.password ?? errors.passwordConfirm)
+    : '현재 비밀번호를 입력해 주세요.';
+  const error = serverError || (hasSubmitted && validationError);
 
   const resetPasswordForm = () => {
     setCurrentPassword('');
     setNewPassword('');
     setConfirmPassword('');
-    setError('');
+    setHasSubmitted(false);
+    setServerError('');
   };
 
   const closeModal = () => {
@@ -611,7 +595,7 @@ const PasswordEditSection = () => {
     },
     onError: (err) => {
       const message = getApiErrorMessage(err, PASSWORD_CHANGE_ERROR_MESSAGE);
-      setError(message);
+      setServerError(message);
       toast(message, 'error');
     },
   });
@@ -622,13 +606,9 @@ const PasswordEditSection = () => {
   };
 
   const handleSubmit = () => {
-    const validationError = getPasswordValidationError({ currentPassword, newPassword, confirmPassword });
-    if (validationError) {
-      setError(validationError);
-      return;
-    }
-
-    setError('');
+    setHasSubmitted(true);
+    setServerError('');
+    if (validationError) return;
     changePassword({ password: currentPassword, newPassword });
   };
 
@@ -646,8 +626,10 @@ const PasswordEditSection = () => {
         {isModalOpen && (
           <AccountModal title="비밀번호 변경" onClose={closeModal}>
             <form
+              noValidate
               className="flex flex-col gap-3"
               autoComplete="off"
+              onChange={() => setServerError('')}
               onSubmit={(e) => {
                 e.preventDefault();
                 handleSubmit();
@@ -656,6 +638,7 @@ const PasswordEditSection = () => {
               <PasswordInput
                 color="mainGreen"
                 name="account-current-password"
+                required
                 autoComplete="new-password"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
@@ -664,6 +647,7 @@ const PasswordEditSection = () => {
               <PasswordInput
                 color="mainGreen"
                 name="account-new-password"
+                required
                 autoComplete="new-password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
@@ -672,6 +656,7 @@ const PasswordEditSection = () => {
               <PasswordInput
                 color="mainGreen"
                 name="account-new-password-confirm"
+                required
                 autoComplete="new-password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}

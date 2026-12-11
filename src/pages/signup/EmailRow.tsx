@@ -2,7 +2,7 @@ import Input from '@components/Input';
 import { useMutation } from '@tanstack/react-query';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { EmailVerificationRequestDTO } from '@dto/signUpDto';
-import { isPNUEmail } from '@utils/email';
+import { INVALID_PNU_EMAIL_MESSAGE, isPNUEmail } from '@utils/email';
 import { useToast } from '@hooks/useToast';
 import { Button } from '@components/ui/button';
 import AuthField from '../auth/AuthField';
@@ -78,7 +78,7 @@ const EmailRow = ({
   const handleSendCode = () => {
     if (requestInFlight.current || isEmailVerified) return;
     if (!isPNUEmail(email)) {
-      toast('부산대학교 이메일(@pusan.ac.kr)이 아닙니다.', 'info');
+      toast(INVALID_PNU_EMAIL_MESSAGE, 'info');
       return;
     }
     if (!isSendable) {
