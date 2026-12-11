@@ -118,7 +118,6 @@ export const ContestSlots = () => {
             <span className="group-hover:bg-mainBlue/10 flex size-8 shrink-0 items-center justify-center rounded-full bg-neutral-100 transition-colors">
               <Plus className="size-4" aria-hidden />
             </span>
-            <span className="text-sm font-medium">대회 추가</span>
           </Button>
         ))}
       </div>
