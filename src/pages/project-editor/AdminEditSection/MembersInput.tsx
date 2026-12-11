@@ -128,7 +128,7 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
                 id="team-member-name-input"
                 type="text"
                 placeholder="팀장 또는 팀원의 이름을 입력해주세요."
-                className="placeholder-lightGray truncate rounded px-4 py-2.5 text-black"
+                className="truncate rounded px-4 py-2.5 text-black"
                 value={newteamMemberName}
                 onChange={(e) => {
                   if (e.target.value.length <= 20) setNewteamMemberName(e.target.value);
