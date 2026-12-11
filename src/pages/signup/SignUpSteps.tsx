@@ -110,7 +110,7 @@ const SignUpSteps = ({ onComplete, sendEmailCode, verifyEmailCode, isSubmitting 
       <fieldset
         disabled={isSubmitting}
         hidden={!visibleFields.includes('name') && !showSummary('name')}
-        className={stepClass}
+        className="flex min-w-0 flex-col gap-5"
       >
         <legend className="sr-only">이름</legend>
         {showSummary('name') ? (

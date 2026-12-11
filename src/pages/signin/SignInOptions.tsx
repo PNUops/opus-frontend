@@ -39,7 +39,13 @@ const OnboardingNotice = ({ children }: OnboardingNoticeProps) => {
   };
   return (
     <>
-      <Popover open={isOpen} onOpenChange={setIsOpen} modal>
+      <Popover
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) setIsOpen(false);
+        }}
+        modal
+      >
         <PopoverTrigger
           asChild
           className="data-[state=open]:pointer-events-auto data-[state=open]:relative data-[state=open]:z-50 data-[state=open]:bg-white"
