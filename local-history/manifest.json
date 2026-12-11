@@ -1,0 +1,1392 @@
+{
+  "working_base": "29ad18de664e87e3654d9178611ff8330776c784",
+  "branches": {
+    "backup/admin-before-merge": "b1dd224b902b47007fc60c2b23b206148f9de60e",
+    "backup/admin-recovered": "b1dd224b902b47007fc60c2b23b206148f9de60e",
+    "config/tailwind": "6b516ac72397866829fcbdf886564410f04f1bf5",
+    "config/tailwind-theme": "963b6a5f6b8abd627cecaef0ee793cbb8d2b331b",
+    "design/admin-button": "517d17fb8b601f603e3fc55184a1e263edc25665",
+    "design/admin-contest-list": "626b64fd342e849bf7b112f78dff87402f9ad1ca",
+    "design/admin-dashboard": "71ddd7f3187a782454394368e742b05f4c596627",
+    "design/create-project-btn": "91f8a4a78dc5ed08419288ec5960abfc071303b5",
+    "design/header": "8cab1f2abf5811f584ae430397d40c88e6acd114",
+    "design/header-margin": "f7e7c9bf9403d1924598a888554084b266a106fd",
+    "design/header-mobile": "b2a5bf701a047981635be86e4afda1fb99f81947",
+    "design/mainpage": "aa4fe58e46b0f06cb625bcc057a6ed006ca4c601",
+    "design/table": "c3b0b25b2b0984b09be2628a56c707d1cb0f779e",
+    "feat/adin-page": "e8a61e90338b334b5555765d598e6cb21674f204",
+    "feat/admin": "4696a40f31e65a2645f368ca01afe5f60ce9779f",
+    "feat/admin-contest-list": "65889060d8169d240644c98532ca9bc0272e414c",
+    "feat/admin-contestName": "29ad18de664e87e3654d9178611ff8330776c784",
+    "feat/admin-delete-modal": "4bedbc5a68f4a25c5a37b61c6dc854d47a742b77",
+    "feat/admin-edit": "26594eab8d85101a329f94524c4ae8e63851eccb",
+    "feat/admin-page": "e8a61e90338b334b5555765d598e6cb21674f204",
+    "feat/admin-table-click": "d47b1c3bc62dfb3d4ae9bc03235ad8d1713eb66d",
+    "feat/adminpage": "e8a61e90338b334b5555765d598e6cb21674f204",
+    "feat/contest-api": "791c1aaee1abd1fadccbf42ab3fa4b4b690229ce",
+    "feat/github-card": "7ec57b31433253d2b34c73bed42942fac539ec78",
+    "feat/header": "c59e601ea692b41ecc0b1e6d471da7e2332ba959",
+    "feature/adminpage": "4696a40f31e65a2645f368ca01afe5f60ce9779f",
+    "fix/admin": "b29f563210e71886c8af217c76b6846931321d2b",
+    "fix/alert": "02762209c5d986345c02a7675d0744483c999992",
+    "fix/comments": "fcf7f67e19bfeded87ea19dbdbe340a9dfea9d61",
+    "fix/contests-history": "5f76ccb3675fccb3fae36157eda01c8b262de5aa",
+    "fix/memberinput-css": "ffd0f25abb6ce55be0a0d648b4fc295aa9aaa4ac",
+    "fix/viteconfig": "481df6095fb450492ef50acc959c4669d482bc3d",
+    "fix/viteconfig-m3": "2f2da055241ef4af03a324978144572007265a83",
+    "hotfix/layout": "4b6490a1ab1b9601d43f7eea513635b4126482f0",
+    "hotfix/toast": "fd2254a6e7813ac8a7bef7f0269ec4fcb6851a55",
+    "hotfixheaderLink": "05abcb6bd6eee0e49ae961311a8ef07900083298",
+    "main": "4bedbc5a68f4a25c5a37b61c6dc854d47a742b77",
+    "origin/main": "bee5d085c13956075c4bad091933327a81e2e966",
+    "project-btn": "91f8a4a78dc5ed08419288ec5960abfc071303b5",
+    "refactor/table": "aa1ede8a3e02fcebbbe9c9d9ec338f87e1feecdf"
+  },
+  "commit_trees": {
+    "7ec57b31433253d2b34c73bed42942fac539ec78": "59204e8ffb4e5ec022f51ec441a2241f93d78f7d",
+    "d47b1c3bc62dfb3d4ae9bc03235ad8d1713eb66d": "e2df086900e9cfc961f434d93916ee3a9571a4b9",
+    "91f8a4a78dc5ed08419288ec5960abfc071303b5": "d154b9101d154363f1b14d1f360a35c8395af410",
+    "e8a61e90338b334b5555765d598e6cb21674f204": "31937fd9c383c1a4c26764ff0410288f54e6d891",
+    "f709d1eec663eb0e8bc57de0e8ab05fdc0e7dc4e": "92d4a460a167639b85fafe864e458af83a0882c0",
+    "4696a40f31e65a2645f368ca01afe5f60ce9779f": "7c91d724bd9904aca11bc1e89c72e678374cc6b1",
+    "6b516ac72397866829fcbdf886564410f04f1bf5": "7487ec7c05b506b0fa692b232a27ec121807fff4"
+  },
+  "tree_entries": {
+    "59204e8ffb4e5ec022f51ec441a2241f93d78f7d": [
+      [
+        "040000 tree 6acfb714e7e96859f3522a38477ca716462d1258",
+        ".github"
+      ],
+      [
+        "100644 blob cea8a0ba349c264b6418ce57a85a6479b6734b5b",
+        ".gitignore"
+      ],
+      [
+        "100644 blob 074a3eec3bcd8f6035a7be229e908717e1b8b258",
+        "Dockerfile"
+      ],
+      [
+        "100644 blob 3af5a4c4b6a24eeafb0dce6ac34a77648c76aa06",
+        "components.json"
+      ],
+      [
+        "100644 blob aadbbb72738da630e6e30d35f47f21cd99c3a57a",
+        "eslint.config.cjs"
+      ],
+      [
+        "100644 blob d217a56f740781eed04fc4581c5379fc97be0aaf",
+        "index.html"
+      ],
+      [
+        "100644 blob 3bfe327285c9bb06e073c44f0743a91b47ebd2a9",
+        "nginx.conf"
+      ],
+      [
+        "100644 blob 6630474e5864e62e11a10b645e87adc9e26d7954",
+        "package-lock.json"
+      ],
+      [
+        "100644 blob fa23c22e91bf67f561f1fbe5f1f63e94c27886f0",
+        "package.json"
+      ],
+      [
+        "100644 blob b4bee663546e3639a9b32e3887d4688556f48ae8",
+        "postcss.config.cjs"
+      ],
+      [
+        "100644 blob 9792ed925ac6848515d3c04f8937e128e63c6fee",
+        "prettier.config.cjs"
+      ],
+      [
+        "040000 tree e8ed6c2ce627268a1acb1cd043e6b17c61627506",
+        "public"
+      ],
+      [
+        "040000 tree 224b9f717db57a4dcbd496380598f19e97ba74ea",
+        "src"
+      ],
+      [
+        "100644 blob ce626b52c0a05aee8c3e22ea8f8fb73a1ccdb73c",
+        "tailwind.config.cjs"
+      ],
+      [
+        "100644 blob f14018c0c79b0cb7478a345dc3011d89c0f70aab",
+        "tsconfig.app.json"
+      ],
+      [
+        "100644 blob c121d422d333a07e1858d1d3582d658a1d1ca75a",
+        "tsconfig.json"
+      ],
+      [
+        "100644 blob 80b642c975979244d00f11063232e9a791d3e17c",
+        "tsconfig.node.json"
+      ],
+      [
+        "100644 blob 014f7215dee3bb49498961aaa74ab3fa5c8a23e0",
+        "vite.config.ts"
+      ]
+    ],
+    "224b9f717db57a4dcbd496380598f19e97ba74ea": [
+      [
+        "100644 blob 013f01336b2196f96f232b6e89dfe1b9dd89cec9",
+        "App.tsx"
+      ],
+      [
+        "040000 tree 175111b28823d401a8672a870d963825bbc594b4",
+        "apis"
+      ],
+      [
+        "040000 tree 31dd7db38db1e6e6ae979759895c87ff3f36a38c",
+        "assets"
+      ],
+      [
+        "040000 tree ec7ef3f646afdfe95e375d9f5d27b7cce31ea54b",
+        "components"
+      ],
+      [
+        "040000 tree 46812ae89cc32c51177fdebd6c7824f6de7419dc",
+        "hooks"
+      ],
+      [
+        "100644 blob 0e2b282e20339789c64b91f53cf4a8b2e6c5d473",
+        "index.css"
+      ],
+      [
+        "040000 tree a6d2584ab221f8585868d3afcc5625e05946be61",
+        "layout"
+      ],
+      [
+        "100644 blob c46e64b338ee09bc1e1a9225fb940b67e0175406",
+        "main.tsx"
+      ],
+      [
+        "040000 tree 99b19aa60248bb11b1159351bd31203f89812c8e",
+        "mocks"
+      ],
+      [
+        "040000 tree 93d89982780e2423367fd390435e6d5ebf6cc95a",
+        "pages"
+      ],
+      [
+        "040000 tree 7a5e7609d90bb4fd2d215426fc2c9468b7c118a0",
+        "route"
+      ],
+      [
+        "040000 tree 775565d10c5e31c869616209c23a7c9397146433",
+        "stores"
+      ],
+      [
+        "040000 tree f6324e1e45f6254e1754917f0365f24162b675f2",
+        "styles"
+      ],
+      [
+        "040000 tree 16d455407d979b9cfc1ccf8429342ebe16c50a79",
+        "types"
+      ],
+      [
+        "040000 tree d4fb32698ddd4d995a3b4b28a7914e7d6d25d433",
+        "utils"
+      ],
+      [
+        "100644 blob 11f02fe2a0061d6e6e1f271b21da95423b448b32",
+        "vite-env.d.ts"
+      ]
+    ],
+    "93d89982780e2423367fd390435e6d5ebf6cc95a": [
+      [
+        "040000 tree dbe8baf942a8ec57dcc1f9f44a83b86da29986e5",
+        "admin"
+      ],
+      [
+        "040000 tree 49cc6de770a00414ca9d5a644aa56658e9a79c5d",
+        "common"
+      ],
+      [
+        "040000 tree 08081c9d00d0d30617962992dc6b83a36a7f03bd",
+        "contest"
+      ],
+      [
+        "040000 tree 411ce591651b90f747644cadf8f3687a12f32472",
+        "find"
+      ],
+      [
+        "040000 tree 86b2848daf87d456c004d84c4b764bcb5830e733",
+        "main"
+      ],
+      [
+        "040000 tree 7885e252cd69f791a53eb5704a84513d633672a6",
+        "notice"
+      ],
+      [
+        "040000 tree f657b959737e9d942e16de8fa10034d1ab0c2f77",
+        "project-editor"
+      ],
+      [
+        "040000 tree 4dd25fad389dca37d906907d00a3cb08764625a4",
+        "project-viewer"
+      ],
+      [
+        "040000 tree d3c1ec3adae29b11d84169e7cc6dc07cf589c5fe",
+        "signin"
+      ],
+      [
+        "040000 tree 96ca1d27b8d5923fc250cef86b819bfe2df680c5",
+        "signup"
+      ]
+    ],
+    "e2df086900e9cfc961f434d93916ee3a9571a4b9": [
+      [
+        "040000 tree 6acfb714e7e96859f3522a38477ca716462d1258",
+        ".github"
+      ],
+      [
+        "100644 blob cea8a0ba349c264b6418ce57a85a6479b6734b5b",
+        ".gitignore"
+      ],
+      [
+        "100644 blob afb90d7983dd5ae552782a8fc56282ecfbd69b1f",
+        "Dockerfile"
+      ],
+      [
+        "100644 blob 3af5a4c4b6a24eeafb0dce6ac34a77648c76aa06",
+        "components.json"
+      ],
+      [
+        "100644 blob aadbbb72738da630e6e30d35f47f21cd99c3a57a",
+        "eslint.config.cjs"
+      ],
+      [
+        "100644 blob d217a56f740781eed04fc4581c5379fc97be0aaf",
+        "index.html"
+      ],
+      [
+        "100644 blob 3bfe327285c9bb06e073c44f0743a91b47ebd2a9",
+        "nginx.conf"
+      ],
+      [
+        "100644 blob 66b7d3272fc147fc832ff236e7898dae48d991d0",
+        "package-lock.json"
+      ],
+      [
+        "100644 blob 0c63c69f4f9067e99f0b965694178866b7d1356c",
+        "package.json"
+      ],
+      [
+        "100644 blob b4bee663546e3639a9b32e3887d4688556f48ae8",
+        "postcss.config.cjs"
+      ],
+      [
+        "100644 blob 9792ed925ac6848515d3c04f8937e128e63c6fee",
+        "prettier.config.cjs"
+      ],
+      [
+        "040000 tree e8ed6c2ce627268a1acb1cd043e6b17c61627506",
+        "public"
+      ],
+      [
+        "040000 tree feb4f3c4e256020d5597ca20dddcae8300ca99ad",
+        "src"
+      ],
+      [
+        "100644 blob ce626b52c0a05aee8c3e22ea8f8fb73a1ccdb73c",
+        "tailwind.config.cjs"
+      ],
+      [
+        "100644 blob f14018c0c79b0cb7478a345dc3011d89c0f70aab",
+        "tsconfig.app.json"
+      ],
+      [
+        "100644 blob c121d422d333a07e1858d1d3582d658a1d1ca75a",
+        "tsconfig.json"
+      ],
+      [
+        "100644 blob 80b642c975979244d00f11063232e9a791d3e17c",
+        "tsconfig.node.json"
+      ],
+      [
+        "100644 blob 014f7215dee3bb49498961aaa74ab3fa5c8a23e0",
+        "vite.config.ts"
+      ]
+    ],
+    "feb4f3c4e256020d5597ca20dddcae8300ca99ad": [
+      [
+        "100644 blob 013f01336b2196f96f232b6e89dfe1b9dd89cec9",
+        "App.tsx"
+      ],
+      [
+        "040000 tree b846692b102f955e7251fe64ea56f0234de6d4a4",
+        "apis"
+      ],
+      [
+        "040000 tree 1c4f74177b32af9d905a56b9bc7b4cf48bce5f70",
+        "assets"
+      ],
+      [
+        "040000 tree 0ef2a252bb1688e2403bfd1a93f27e16fcc3a9e1",
+        "components"
+      ],
+      [
+        "040000 tree 85a540cd3c0f032e4c5ce709166e2df1a6b2520a",
+        "hooks"
+      ],
+      [
+        "100644 blob 0e2b282e20339789c64b91f53cf4a8b2e6c5d473",
+        "index.css"
+      ],
+      [
+        "040000 tree c5dc1a00d5e52f4aad84d4c89df61d0a63668407",
+        "layout"
+      ],
+      [
+        "100644 blob c46e64b338ee09bc1e1a9225fb940b67e0175406",
+        "main.tsx"
+      ],
+      [
+        "040000 tree 99b19aa60248bb11b1159351bd31203f89812c8e",
+        "mocks"
+      ],
+      [
+        "040000 tree 1df6fff5144eeb469ec6f5b1b2f5954a238e8481",
+        "pages"
+      ],
+      [
+        "040000 tree 7a5e7609d90bb4fd2d215426fc2c9468b7c118a0",
+        "route"
+      ],
+      [
+        "040000 tree 775565d10c5e31c869616209c23a7c9397146433",
+        "stores"
+      ],
+      [
+        "040000 tree f6324e1e45f6254e1754917f0365f24162b675f2",
+        "styles"
+      ],
+      [
+        "040000 tree f6064043747daf949b59aa876311acfc4f93359a",
+        "types"
+      ],
+      [
+        "040000 tree 75da04dde70a8ee65948f228a1258908b1f9d5d3",
+        "utils"
+      ],
+      [
+        "100644 blob 11f02fe2a0061d6e6e1f271b21da95423b448b32",
+        "vite-env.d.ts"
+      ]
+    ],
+    "1df6fff5144eeb469ec6f5b1b2f5954a238e8481": [
+      [
+        "040000 tree e8f448b346b576f371c4c52e4379d7f3279cdf61",
+        "admin"
+      ],
+      [
+        "040000 tree 49cc6de770a00414ca9d5a644aa56658e9a79c5d",
+        "common"
+      ],
+      [
+        "040000 tree 08081c9d00d0d30617962992dc6b83a36a7f03bd",
+        "contest"
+      ],
+      [
+        "040000 tree 411ce591651b90f747644cadf8f3687a12f32472",
+        "find"
+      ],
+      [
+        "040000 tree 4a529ee29d2830fc2fc00246a2e7714d07d96b55",
+        "main"
+      ],
+      [
+        "040000 tree bee7b54f9088855f0403f89bde52d945050da13a",
+        "notice"
+      ],
+      [
+        "040000 tree 28e94e3e52796a40c0eda42396d321f9f8bf7c22",
+        "project-creator"
+      ],
+      [
+        "040000 tree d2417b53db6b3bcd7bdb0fb6c7f7a1925ea1b289",
+        "project-editor"
+      ],
+      [
+        "040000 tree 3770f5bd33c57ae95c6bdb7c6fc8dda87c8be19b",
+        "project-viewer"
+      ],
+      [
+        "040000 tree d3c1ec3adae29b11d84169e7cc6dc07cf589c5fe",
+        "signin"
+      ],
+      [
+        "040000 tree 96ca1d27b8d5923fc250cef86b819bfe2df680c5",
+        "signup"
+      ]
+    ],
+    "e8f448b346b576f371c4c52e4379d7f3279cdf61": [
+      [
+        "100644 blob 543632f5532728116791a0a582e009558c962d89",
+        "AdminPage.tsx"
+      ],
+      [
+        "040000 tree 9c041d0bd6ae1fb1b8353cd639e7a0254c940a06",
+        "ContestsTab"
+      ],
+      [
+        "040000 tree 312d6a4ba41ac02ba849549388208f717a5dd267",
+        "NoticeManageTab"
+      ],
+      [
+        "100644 blob e8a2aa7eda3a7db54b44ecdef316e388a445ccfe",
+        "OngoingContestsTab.tsx"
+      ],
+      [
+        "100644 blob 5481e38025ed63e51d73cef68b552a1a4b069c2a",
+        "ProjectSubmissionTable.tsx"
+      ],
+      [
+        "100644 blob 64075e86f95908921b7f3f11ef2172f725274d34",
+        "VoteRate.tsx"
+      ]
+    ],
+    "9c041d0bd6ae1fb1b8353cd639e7a0254c940a06": [
+      [
+        "100644 blob 68507f16919165612763a903429ee59c0fc845d2",
+        "ContestAdminTab.tsx"
+      ],
+      [
+        "100644 blob 5d1363b286ad2dbaa154d2dfcdc368afc8dad538",
+        "EditModal.tsx"
+      ]
+    ],
+    "d154b9101d154363f1b14d1f360a35c8395af410": [
+      [
+        "040000 tree 6acfb714e7e96859f3522a38477ca716462d1258",
+        ".github"
+      ],
+      [
+        "100644 blob cea8a0ba349c264b6418ce57a85a6479b6734b5b",
+        ".gitignore"
+      ],
+      [
+        "100644 blob afb90d7983dd5ae552782a8fc56282ecfbd69b1f",
+        "Dockerfile"
+      ],
+      [
+        "100644 blob aadbbb72738da630e6e30d35f47f21cd99c3a57a",
+        "eslint.config.cjs"
+      ],
+      [
+        "100644 blob d217a56f740781eed04fc4581c5379fc97be0aaf",
+        "index.html"
+      ],
+      [
+        "100644 blob 3bfe327285c9bb06e073c44f0743a91b47ebd2a9",
+        "nginx.conf"
+      ],
+      [
+        "100644 blob 9653e35889b2a9ce0cd0dde268c09681945ad9be",
+        "package-lock.json"
+      ],
+      [
+        "100644 blob 939646b8760a2f141d683cbace20141318227ed9",
+        "package.json"
+      ],
+      [
+        "100644 blob b4bee663546e3639a9b32e3887d4688556f48ae8",
+        "postcss.config.cjs"
+      ],
+      [
+        "100644 blob 9792ed925ac6848515d3c04f8937e128e63c6fee",
+        "prettier.config.cjs"
+      ],
+      [
+        "040000 tree e8ed6c2ce627268a1acb1cd043e6b17c61627506",
+        "public"
+      ],
+      [
+        "040000 tree b588a77b020f435e4fa9b1cec6eaafb403263a52",
+        "src"
+      ],
+      [
+        "100644 blob ce626b52c0a05aee8c3e22ea8f8fb73a1ccdb73c",
+        "tailwind.config.cjs"
+      ],
+      [
+        "100644 blob f14018c0c79b0cb7478a345dc3011d89c0f70aab",
+        "tsconfig.app.json"
+      ],
+      [
+        "100644 blob c121d422d333a07e1858d1d3582d658a1d1ca75a",
+        "tsconfig.json"
+      ],
+      [
+        "100644 blob 80b642c975979244d00f11063232e9a791d3e17c",
+        "tsconfig.node.json"
+      ],
+      [
+        "100644 blob 014f7215dee3bb49498961aaa74ab3fa5c8a23e0",
+        "vite.config.ts"
+      ]
+    ],
+    "b588a77b020f435e4fa9b1cec6eaafb403263a52": [
+      [
+        "100644 blob 013f01336b2196f96f232b6e89dfe1b9dd89cec9",
+        "App.tsx"
+      ],
+      [
+        "040000 tree 3f4e9cb1cea7134147d2951a297d5795a290e725",
+        "apis"
+      ],
+      [
+        "040000 tree 1c4f74177b32af9d905a56b9bc7b4cf48bce5f70",
+        "assets"
+      ],
+      [
+        "040000 tree ab022461e90132cdb905479f3fb8eebf0e89c800",
+        "components"
+      ],
+      [
+        "040000 tree a169809130aa341fa83fc7f470ea664118a6b90c",
+        "hooks"
+      ],
+      [
+        "100644 blob bb7bc96b2d65e1d1961f91cc30c1512963164947",
+        "index.css"
+      ],
+      [
+        "040000 tree b21c752b0a6eb01028f71855e4132cdcf3f2089c",
+        "layout"
+      ],
+      [
+        "100644 blob c46e64b338ee09bc1e1a9225fb940b67e0175406",
+        "main.tsx"
+      ],
+      [
+        "040000 tree 99b19aa60248bb11b1159351bd31203f89812c8e",
+        "mocks"
+      ],
+      [
+        "040000 tree 839e850bdd97b45ce0f748272eb45b835ec5d194",
+        "pages"
+      ],
+      [
+        "040000 tree 85e4f28e788785e63a0e87898574345c284fec68",
+        "route"
+      ],
+      [
+        "040000 tree 7bd31ff159bb337d70693f7bebec2d4b8c675a2b",
+        "stores"
+      ],
+      [
+        "040000 tree f6324e1e45f6254e1754917f0365f24162b675f2",
+        "styles"
+      ],
+      [
+        "040000 tree 007ee827c7d99ecb10679dfad868a5c1820d911f",
+        "types"
+      ],
+      [
+        "040000 tree 14d800792fd495ca18c3c365bfc9fbfe4aadc28e",
+        "utils"
+      ],
+      [
+        "100644 blob 11f02fe2a0061d6e6e1f271b21da95423b448b32",
+        "vite-env.d.ts"
+      ]
+    ],
+    "839e850bdd97b45ce0f748272eb45b835ec5d194": [
+      [
+        "040000 tree 9216ea86a91ee50a891186b7769c664b62308397",
+        "admin"
+      ],
+      [
+        "040000 tree 49cc6de770a00414ca9d5a644aa56658e9a79c5d",
+        "common"
+      ],
+      [
+        "040000 tree 08081c9d00d0d30617962992dc6b83a36a7f03bd",
+        "contest"
+      ],
+      [
+        "040000 tree 23f4d802d76760b760f4015aabe3108e7aa84e1f",
+        "find"
+      ],
+      [
+        "040000 tree 933b4028bc60c41a2f225f604b26eb90f6231844",
+        "main"
+      ],
+      [
+        "040000 tree bee7b54f9088855f0403f89bde52d945050da13a",
+        "notice"
+      ],
+      [
+        "040000 tree 15b06adc0f2e9df15e0e4ec06a8f9752169e6e7d",
+        "project-editor"
+      ],
+      [
+        "040000 tree 10bcaa0f0d5569840259e5aba90970a56dd13799",
+        "project-viewer"
+      ],
+      [
+        "040000 tree 708e1af22f66db8e7c84e4b34d8fafb890aab532",
+        "signin"
+      ],
+      [
+        "040000 tree dc46d5e1c93dca9720cbf41fc589c31098c08f91",
+        "signup"
+      ]
+    ],
+    "9216ea86a91ee50a891186b7769c664b62308397": [
+      [
+        "100644 blob 543632f5532728116791a0a582e009558c962d89",
+        "AdminPage.tsx"
+      ],
+      [
+        "100644 blob dc3d1d653de33be5b22fdae0eb76731220139cd6",
+        "ContestAdminTab.tsx"
+      ],
+      [
+        "100644 blob d7ca967f346dca829298e2b25f21ca52cd946002",
+        "DeleteInfoModal.tsx"
+      ],
+      [
+        "100644 blob a02d1b26dca1a34bd02ab222abd06c355d071ff2",
+        "EditModal.tsx"
+      ],
+      [
+        "040000 tree 744c3f7738ee4681f844ffa8e30dafcb3adaa7e5",
+        "NoticeManageTab"
+      ],
+      [
+        "100644 blob e8a2aa7eda3a7db54b44ecdef316e388a445ccfe",
+        "OngoingContestsTab.tsx"
+      ],
+      [
+        "100644 blob 5481e38025ed63e51d73cef68b552a1a4b069c2a",
+        "ProjectSubmissionTable.tsx"
+      ],
+      [
+        "100644 blob 64075e86f95908921b7f3f11ef2172f725274d34",
+        "VoteRate.tsx"
+      ]
+    ],
+    "31937fd9c383c1a4c26764ff0410288f54e6d891": [
+      [
+        "100644 blob a547bf36d8d11a4f89c59c144f24795749086dd1",
+        ".gitignore"
+      ],
+      [
+        "100644 blob aadbbb72738da630e6e30d35f47f21cd99c3a57a",
+        "eslint.config.cjs"
+      ],
+      [
+        "100644 blob e4b78eae12304a075fa19675c4047061d6ab920d",
+        "index.html"
+      ],
+      [
+        "100644 blob ba4606a6020b049081012d4f48780b622e1854f7",
+        "package-lock.json"
+      ],
+      [
+        "100644 blob 5b2a413f83f11444eb106673596b0cea15366392",
+        "package.json"
+      ],
+      [
+        "100644 blob b4bee663546e3639a9b32e3887d4688556f48ae8",
+        "postcss.config.cjs"
+      ],
+      [
+        "100644 blob 9792ed925ac6848515d3c04f8937e128e63c6fee",
+        "prettier.config.cjs"
+      ],
+      [
+        "040000 tree 2a36cc22cb33ccb574bb4e9576804e7964005720",
+        "public"
+      ],
+      [
+        "040000 tree 37d450f0970adf0bf7ed2deb5078c48e16479322",
+        "src"
+      ],
+      [
+        "100644 blob 88097c03cc82618d0a83e17286d9710417fb4a3e",
+        "tailwind.config.cjs"
+      ],
+      [
+        "100644 blob f14018c0c79b0cb7478a345dc3011d89c0f70aab",
+        "tsconfig.app.json"
+      ],
+      [
+        "100644 blob 46ef8fc90b62ab00c069a33c917fc5aa0971875b",
+        "tsconfig.json"
+      ],
+      [
+        "100644 blob 80b642c975979244d00f11063232e9a791d3e17c",
+        "tsconfig.node.json"
+      ],
+      [
+        "100644 blob 53a2a1f8e4f767095acf4323251c6d2868863167",
+        "vite.config.ts"
+      ]
+    ],
+    "37d450f0970adf0bf7ed2deb5078c48e16479322": [
+      [
+        "100644 blob c812173df8c1e3515a2941fb3be08ec61b92371f",
+        "App.tsx"
+      ],
+      [
+        "040000 tree aa375c86aa780d4d366064c79f1aef09e11834ff",
+        "apis"
+      ],
+      [
+        "040000 tree a9a67f3826101b6ba3c96ee680ff40d0994753bd",
+        "assets"
+      ],
+      [
+        "100644 blob e87124e47c1822e45161976540f48fb76d783cb3",
+        "index.css"
+      ],
+      [
+        "040000 tree 53b977d5bf2331bd89acd0927e39e8fcccefe365",
+        "layout"
+      ],
+      [
+        "100644 blob ac0ce81093abd80d3105b299f0ca4192c476c9c8",
+        "main.tsx"
+      ],
+      [
+        "040000 tree fb1eaee5f8f9f871b582962f5647dd68bccee82c",
+        "mocks"
+      ],
+      [
+        "040000 tree d84d5ee8a48cff169786584c1a2eb452bc5b369c",
+        "pages"
+      ],
+      [
+        "040000 tree aece620bf1c0c6dc953fc55d5ea6c2e27e7ec9c4",
+        "route"
+      ],
+      [
+        "040000 tree f6324e1e45f6254e1754917f0365f24162b675f2",
+        "styles"
+      ],
+      [
+        "100644 blob 11f02fe2a0061d6e6e1f271b21da95423b448b32",
+        "vite-env.d.ts"
+      ]
+    ],
+    "aa375c86aa780d4d366064c79f1aef09e11834ff": [
+      [
+        "100644 blob d252eb273f142f05e3bd151bc5ec0149b0c1cbe3",
+        "admin.ts"
+      ]
+    ],
+    "fb1eaee5f8f9f871b582962f5647dd68bccee82c": [
+      [
+        "100644 blob 0a56427880537703be7a467937611e1468782431",
+        "browsers.ts"
+      ],
+      [
+        "040000 tree 5fcf798a351a81d2b7c650a6190c05f6a9ecea53",
+        "data"
+      ],
+      [
+        "040000 tree b06c09bd686e90173e9d938cec4527d494d36382",
+        "handlers"
+      ]
+    ],
+    "5fcf798a351a81d2b7c650a6190c05f6a9ecea53": [
+      [
+        "100644 blob d2aa8f4f88947f0dc130b83a6297317414f49178",
+        "dashboard.ts"
+      ],
+      [
+        "100644 blob 11d7c215a099e6d08b5db8367d3f742840468fa9",
+        "teams.ts"
+      ],
+      [
+        "100644 blob c37a957a5e3e89dc103690c56ba70be3254701aa",
+        "teamslike.ts"
+      ],
+      [
+        "100644 blob c9cf49952135b363b92378ac82331a3bc3fe66a4",
+        "voterate.ts"
+      ]
+    ],
+    "b06c09bd686e90173e9d938cec4527d494d36382": [
+      [
+        "100644 blob 4d4928bfd2204ba87b8c62ad1f2031743b57e007",
+        "dashboard.ts"
+      ],
+      [
+        "100644 blob a4379c4dfa3744380da995514858bb9ff1e57011",
+        "index.ts"
+      ],
+      [
+        "100644 blob b301c40b3fcd88e650d3b77a0c4bc076469cef14",
+        "teams.ts"
+      ]
+    ],
+    "d84d5ee8a48cff169786584c1a2eb452bc5b369c": [
+      [
+        "040000 tree ddc9713264a4594c5888292e77ee42b141f626e0",
+        "admin"
+      ],
+      [
+        "040000 tree 8f1f4fae30a247a90bee9dabdbe3602d92cbbd91",
+        "auth"
+      ],
+      [
+        "040000 tree 49cc6de770a00414ca9d5a644aa56658e9a79c5d",
+        "common"
+      ],
+      [
+        "040000 tree 5e94e9884152a4d88fa47982a981122dab1a3386",
+        "main"
+      ],
+      [
+        "040000 tree 93d6ecb149bf93f83b2e541d6b171c4dff77b482",
+        "project-editor"
+      ],
+      [
+        "040000 tree 2a680ec76e0708f236ba1b02cefd80b22ada2399",
+        "project-viewer"
+      ]
+    ],
+    "ddc9713264a4594c5888292e77ee42b141f626e0": [
+      [
+        "100644 blob 2eabe0719ec4c316be533fe99c98698840c5dcf7",
+        "AdminPage.tsx"
+      ],
+      [
+        "100644 blob 1ab05f960cbe99d8617d5182ec576bfb5eed1916",
+        "ProjectSubmissionTable.tsx"
+      ],
+      [
+        "100644 blob e8467708dbd20b58782ff6936bc67eeac7848a5e",
+        "VoteRate.tsx"
+      ]
+    ],
+    "92d4a460a167639b85fafe864e458af83a0882c0": [
+      [
+        "100644 blob a547bf36d8d11a4f89c59c144f24795749086dd1",
+        ".gitignore"
+      ],
+      [
+        "100644 blob aadbbb72738da630e6e30d35f47f21cd99c3a57a",
+        "eslint.config.cjs"
+      ],
+      [
+        "100644 blob e4b78eae12304a075fa19675c4047061d6ab920d",
+        "index.html"
+      ],
+      [
+        "100644 blob ba4606a6020b049081012d4f48780b622e1854f7",
+        "package-lock.json"
+      ],
+      [
+        "100644 blob 5b2a413f83f11444eb106673596b0cea15366392",
+        "package.json"
+      ],
+      [
+        "100644 blob b4bee663546e3639a9b32e3887d4688556f48ae8",
+        "postcss.config.cjs"
+      ],
+      [
+        "100644 blob 9792ed925ac6848515d3c04f8937e128e63c6fee",
+        "prettier.config.cjs"
+      ],
+      [
+        "040000 tree 2a36cc22cb33ccb574bb4e9576804e7964005720",
+        "public"
+      ],
+      [
+        "040000 tree 729806f09d9d07f766ebb31f74501921a27e9b48",
+        "src"
+      ],
+      [
+        "100644 blob 88097c03cc82618d0a83e17286d9710417fb4a3e",
+        "tailwind.config.cjs"
+      ],
+      [
+        "100644 blob f14018c0c79b0cb7478a345dc3011d89c0f70aab",
+        "tsconfig.app.json"
+      ],
+      [
+        "100644 blob 46ef8fc90b62ab00c069a33c917fc5aa0971875b",
+        "tsconfig.json"
+      ],
+      [
+        "100644 blob 80b642c975979244d00f11063232e9a791d3e17c",
+        "tsconfig.node.json"
+      ],
+      [
+        "100644 blob 53a2a1f8e4f767095acf4323251c6d2868863167",
+        "vite.config.ts"
+      ]
+    ],
+    "729806f09d9d07f766ebb31f74501921a27e9b48": [
+      [
+        "100644 blob c812173df8c1e3515a2941fb3be08ec61b92371f",
+        "App.tsx"
+      ],
+      [
+        "040000 tree aa375c86aa780d4d366064c79f1aef09e11834ff",
+        "apis"
+      ],
+      [
+        "040000 tree a9a67f3826101b6ba3c96ee680ff40d0994753bd",
+        "assets"
+      ],
+      [
+        "100644 blob e87124e47c1822e45161976540f48fb76d783cb3",
+        "index.css"
+      ],
+      [
+        "040000 tree 53b977d5bf2331bd89acd0927e39e8fcccefe365",
+        "layout"
+      ],
+      [
+        "100644 blob ac0ce81093abd80d3105b299f0ca4192c476c9c8",
+        "main.tsx"
+      ],
+      [
+        "040000 tree fb1eaee5f8f9f871b582962f5647dd68bccee82c",
+        "mocks"
+      ],
+      [
+        "040000 tree e588d628da7543cdd723a803b2fb85009bd23d87",
+        "pages"
+      ],
+      [
+        "040000 tree aece620bf1c0c6dc953fc55d5ea6c2e27e7ec9c4",
+        "route"
+      ],
+      [
+        "040000 tree f6324e1e45f6254e1754917f0365f24162b675f2",
+        "styles"
+      ],
+      [
+        "100644 blob 11f02fe2a0061d6e6e1f271b21da95423b448b32",
+        "vite-env.d.ts"
+      ]
+    ],
+    "e588d628da7543cdd723a803b2fb85009bd23d87": [
+      [
+        "040000 tree 9fd0110968e3a352c8c564af3b053a85fc695703",
+        "admin"
+      ],
+      [
+        "040000 tree 8f1f4fae30a247a90bee9dabdbe3602d92cbbd91",
+        "auth"
+      ],
+      [
+        "040000 tree 49cc6de770a00414ca9d5a644aa56658e9a79c5d",
+        "common"
+      ],
+      [
+        "040000 tree 5e94e9884152a4d88fa47982a981122dab1a3386",
+        "main"
+      ],
+      [
+        "040000 tree 93d6ecb149bf93f83b2e541d6b171c4dff77b482",
+        "project-editor"
+      ],
+      [
+        "040000 tree 2a680ec76e0708f236ba1b02cefd80b22ada2399",
+        "project-viewer"
+      ]
+    ],
+    "9fd0110968e3a352c8c564af3b053a85fc695703": [
+      [
+        "100644 blob 9680bbe110e8ae5fc77372c5afc6b3d3d50a188b",
+        "AdminPage.tsx"
+      ],
+      [
+        "100644 blob 1ab05f960cbe99d8617d5182ec576bfb5eed1916",
+        "ProjectSubmissionTable.tsx"
+      ],
+      [
+        "100644 blob e8467708dbd20b58782ff6936bc67eeac7848a5e",
+        "VoteRate.tsx"
+      ]
+    ],
+    "7c91d724bd9904aca11bc1e89c72e678374cc6b1": [
+      [
+        "100644 blob a547bf36d8d11a4f89c59c144f24795749086dd1",
+        ".gitignore"
+      ],
+      [
+        "100644 blob aadbbb72738da630e6e30d35f47f21cd99c3a57a",
+        "eslint.config.cjs"
+      ],
+      [
+        "100644 blob e4b78eae12304a075fa19675c4047061d6ab920d",
+        "index.html"
+      ],
+      [
+        "100644 blob ba4606a6020b049081012d4f48780b622e1854f7",
+        "package-lock.json"
+      ],
+      [
+        "100644 blob 5b2a413f83f11444eb106673596b0cea15366392",
+        "package.json"
+      ],
+      [
+        "100644 blob b4bee663546e3639a9b32e3887d4688556f48ae8",
+        "postcss.config.cjs"
+      ],
+      [
+        "100644 blob 9792ed925ac6848515d3c04f8937e128e63c6fee",
+        "prettier.config.cjs"
+      ],
+      [
+        "040000 tree 2a36cc22cb33ccb574bb4e9576804e7964005720",
+        "public"
+      ],
+      [
+        "040000 tree 4d400acb93b911e6ead89f59f9de4766878f0228",
+        "src"
+      ],
+      [
+        "100644 blob 88097c03cc82618d0a83e17286d9710417fb4a3e",
+        "tailwind.config.cjs"
+      ],
+      [
+        "100644 blob f14018c0c79b0cb7478a345dc3011d89c0f70aab",
+        "tsconfig.app.json"
+      ],
+      [
+        "100644 blob 46ef8fc90b62ab00c069a33c917fc5aa0971875b",
+        "tsconfig.json"
+      ],
+      [
+        "100644 blob 80b642c975979244d00f11063232e9a791d3e17c",
+        "tsconfig.node.json"
+      ],
+      [
+        "100644 blob 53a2a1f8e4f767095acf4323251c6d2868863167",
+        "vite.config.ts"
+      ]
+    ],
+    "4d400acb93b911e6ead89f59f9de4766878f0228": [
+      [
+        "100644 blob c812173df8c1e3515a2941fb3be08ec61b92371f",
+        "App.tsx"
+      ],
+      [
+        "040000 tree a9a67f3826101b6ba3c96ee680ff40d0994753bd",
+        "assets"
+      ],
+      [
+        "100644 blob e87124e47c1822e45161976540f48fb76d783cb3",
+        "index.css"
+      ],
+      [
+        "040000 tree 53b977d5bf2331bd89acd0927e39e8fcccefe365",
+        "layout"
+      ],
+      [
+        "100644 blob ac0ce81093abd80d3105b299f0ca4192c476c9c8",
+        "main.tsx"
+      ],
+      [
+        "040000 tree 79723aa1074ce1b4e92e32cdedbd7083c99b8206",
+        "mocks"
+      ],
+      [
+        "040000 tree c7144be8c362c26322b3ae0c17ad59ae53b24004",
+        "pages"
+      ],
+      [
+        "040000 tree aece620bf1c0c6dc953fc55d5ea6c2e27e7ec9c4",
+        "route"
+      ],
+      [
+        "040000 tree f6324e1e45f6254e1754917f0365f24162b675f2",
+        "styles"
+      ],
+      [
+        "100644 blob 11f02fe2a0061d6e6e1f271b21da95423b448b32",
+        "vite-env.d.ts"
+      ]
+    ],
+    "79723aa1074ce1b4e92e32cdedbd7083c99b8206": [
+      [
+        "100644 blob 0a56427880537703be7a467937611e1468782431",
+        "browsers.ts"
+      ],
+      [
+        "040000 tree b1f93ee3fd55a6269dc7ecfed75664416012df57",
+        "data"
+      ],
+      [
+        "040000 tree 11f6c73f1df4eaf203e0d9d17e3af6e391a8943f",
+        "handlers"
+      ]
+    ],
+    "b1f93ee3fd55a6269dc7ecfed75664416012df57": [
+      [
+        "100644 blob bc96c241ce1f22a21ff46b71fdcfefc61ccab2c6",
+        "dashboard.ts"
+      ],
+      [
+        "100644 blob 11d7c215a099e6d08b5db8367d3f742840468fa9",
+        "teams.ts"
+      ],
+      [
+        "100644 blob 99e982cf4e71a14cd031daff911518a4e1a0bcf7",
+        "teamslike.ts"
+      ],
+      [
+        "100644 blob eb31bb5291bc67bfcc49b2f8ef03038291b86c3d",
+        "voterate.ts"
+      ]
+    ],
+    "11f6c73f1df4eaf203e0d9d17e3af6e391a8943f": [
+      [
+        "100644 blob 4d4928bfd2204ba87b8c62ad1f2031743b57e007",
+        "dashboard.ts"
+      ],
+      [
+        "100644 blob eeef51d160b8363005dc0012af8eee6345a13e78",
+        "index.ts"
+      ],
+      [
+        "100644 blob b301c40b3fcd88e650d3b77a0c4bc076469cef14",
+        "teams.ts"
+      ]
+    ],
+    "c7144be8c362c26322b3ae0c17ad59ae53b24004": [
+      [
+        "040000 tree 4d738d888b088f6e58fd33d92523f3a871e88fcb",
+        "admin"
+      ],
+      [
+        "040000 tree 8f1f4fae30a247a90bee9dabdbe3602d92cbbd91",
+        "auth"
+      ],
+      [
+        "040000 tree 49cc6de770a00414ca9d5a644aa56658e9a79c5d",
+        "common"
+      ],
+      [
+        "040000 tree 5e94e9884152a4d88fa47982a981122dab1a3386",
+        "main"
+      ],
+      [
+        "040000 tree 93d6ecb149bf93f83b2e541d6b171c4dff77b482",
+        "project-editor"
+      ],
+      [
+        "040000 tree 2a680ec76e0708f236ba1b02cefd80b22ada2399",
+        "project-viewer"
+      ]
+    ],
+    "4d738d888b088f6e58fd33d92523f3a871e88fcb": [
+      [
+        "100644 blob 4e2e2d721889b9c17af90544bd8f02926a4dcb68",
+        "AdminPage.tsx"
+      ],
+      [
+        "100644 blob f58c158b4764c2599c2d6c2de27e808a0d5e65ba",
+        "ProjectSubmissionTable.tsx"
+      ],
+      [
+        "100644 blob 5f184190a82a4f8ef70c3f550417e8d160964bde",
+        "VoteRate.tsx"
+      ]
+    ],
+    "7487ec7c05b506b0fa692b232a27ec121807fff4": [
+      [
+        "100644 blob a547bf36d8d11a4f89c59c144f24795749086dd1",
+        ".gitignore"
+      ],
+      [
+        "100644 blob aadbbb72738da630e6e30d35f47f21cd99c3a57a",
+        "eslint.config.cjs"
+      ],
+      [
+        "100644 blob e4b78eae12304a075fa19675c4047061d6ab920d",
+        "index.html"
+      ],
+      [
+        "100644 blob ba4606a6020b049081012d4f48780b622e1854f7",
+        "package-lock.json"
+      ],
+      [
+        "100644 blob 5b2a413f83f11444eb106673596b0cea15366392",
+        "package.json"
+      ],
+      [
+        "100644 blob b4bee663546e3639a9b32e3887d4688556f48ae8",
+        "postcss.config.cjs"
+      ],
+      [
+        "100644 blob 9792ed925ac6848515d3c04f8937e128e63c6fee",
+        "prettier.config.cjs"
+      ],
+      [
+        "040000 tree 2a36cc22cb33ccb574bb4e9576804e7964005720",
+        "public"
+      ],
+      [
+        "040000 tree de33029210d5440cdf04b19a5f81c6b4e1f77f41",
+        "src"
+      ],
+      [
+        "100644 blob 88097c03cc82618d0a83e17286d9710417fb4a3e",
+        "tailwind.config.cjs"
+      ],
+      [
+        "100644 blob f14018c0c79b0cb7478a345dc3011d89c0f70aab",
+        "tsconfig.app.json"
+      ],
+      [
+        "100644 blob 46ef8fc90b62ab00c069a33c917fc5aa0971875b",
+        "tsconfig.json"
+      ],
+      [
+        "100644 blob 80b642c975979244d00f11063232e9a791d3e17c",
+        "tsconfig.node.json"
+      ],
+      [
+        "100644 blob 53a2a1f8e4f767095acf4323251c6d2868863167",
+        "vite.config.ts"
+      ]
+    ],
+    "de33029210d5440cdf04b19a5f81c6b4e1f77f41": [
+      [
+        "100644 blob c812173df8c1e3515a2941fb3be08ec61b92371f",
+        "App.tsx"
+      ],
+      [
+        "040000 tree 94c0b2fc152a086447a04f62793957235d2475be",
+        "assets"
+      ],
+      [
+        "100644 blob e87124e47c1822e45161976540f48fb76d783cb3",
+        "index.css"
+      ],
+      [
+        "040000 tree 53b977d5bf2331bd89acd0927e39e8fcccefe365",
+        "layout"
+      ],
+      [
+        "100644 blob ac0ce81093abd80d3105b299f0ca4192c476c9c8",
+        "main.tsx"
+      ],
+      [
+        "040000 tree f5dff090e1712c6346019570f10f02644544d5a0",
+        "mocks"
+      ],
+      [
+        "040000 tree 9c04af804760f27ba5475b4739ecfee061067cea",
+        "pages"
+      ],
+      [
+        "040000 tree 7b977f17064fa022502da3a6a726f1efef27eb5c",
+        "route"
+      ],
+      [
+        "040000 tree f6324e1e45f6254e1754917f0365f24162b675f2",
+        "styles"
+      ],
+      [
+        "100644 blob 11f02fe2a0061d6e6e1f271b21da95423b448b32",
+        "vite-env.d.ts"
+      ]
+    ],
+    "9c04af804760f27ba5475b4739ecfee061067cea": [
+      [
+        "040000 tree 82e8a81af57c6d3bb570cace5accff0f8f08b829",
+        "admin"
+      ],
+      [
+        "040000 tree 8f1f4fae30a247a90bee9dabdbe3602d92cbbd91",
+        "auth"
+      ],
+      [
+        "040000 tree 49cc6de770a00414ca9d5a644aa56658e9a79c5d",
+        "common"
+      ],
+      [
+        "040000 tree 07326e44aa88aa6c47386c4878845194c169e9cf",
+        "main"
+      ],
+      [
+        "040000 tree 93d6ecb149bf93f83b2e541d6b171c4dff77b482",
+        "project-editor"
+      ],
+      [
+        "040000 tree 2a680ec76e0708f236ba1b02cefd80b22ada2399",
+        "project-viewer"
+      ]
+    ],
+    "7b977f17064fa022502da3a6a726f1efef27eb5c": [
+      [
+        "100644 blob 076f7e0f9d66e8838005fc18639c251d173a3cdc",
+        "AppRoutes.tsx"
+      ]
+    ]
+  },
+  "blobs": {
+    "68507f16919165612763a903429ee59c0fc845d2": {
+      "file": "local-history/changes/68507f16/src/pages/admin/ContestsTab/ContestAdminTab.tsx"
+    },
+    "dc3d1d653de33be5b22fdae0eb76731220139cd6": {
+      "file": "local-history/changes/dc3d1d65/src/pages/admin/ContestAdminTab.tsx"
+    },
+    "d252eb273f142f05e3bd151bc5ec0149b0c1cbe3": {
+      "file": "local-history/changes/d252eb27/src/apis/admin.ts"
+    },
+    "d2aa8f4f88947f0dc130b83a6297317414f49178": {
+      "file": "local-history/changes/d2aa8f4f/src/mocks/data/dashboard.ts"
+    },
+    "c37a957a5e3e89dc103690c56ba70be3254701aa": {
+      "file": "local-history/changes/c37a957a/src/mocks/data/teamslike.ts"
+    },
+    "c9cf49952135b363b92378ac82331a3bc3fe66a4": {
+      "file": "local-history/changes/c9cf4995/src/mocks/data/voterate.ts"
+    },
+    "4d4928bfd2204ba87b8c62ad1f2031743b57e007": {
+      "file": "local-history/changes/4d4928bf/src/mocks/handlers/dashboard.ts"
+    },
+    "a4379c4dfa3744380da995514858bb9ff1e57011": {
+      "file": "local-history/changes/a4379c4d/src/mocks/handlers/index.ts"
+    },
+    "2eabe0719ec4c316be533fe99c98698840c5dcf7": {
+      "file": "local-history/changes/2eabe071/src/pages/admin/AdminPage.tsx"
+    },
+    "1ab05f960cbe99d8617d5182ec576bfb5eed1916": {
+      "file": "local-history/changes/1ab05f96/src/pages/admin/ProjectSubmissionTable.tsx"
+    },
+    "e8467708dbd20b58782ff6936bc67eeac7848a5e": {
+      "file": "local-history/changes/e8467708/src/pages/admin/VoteRate.tsx"
+    },
+    "9680bbe110e8ae5fc77372c5afc6b3d3d50a188b": {
+      "file": "local-history/changes/9680bbe1/src/pages/admin/AdminPage.tsx"
+    },
+    "bc96c241ce1f22a21ff46b71fdcfefc61ccab2c6": {
+      "file": "local-history/changes/bc96c241/src/mocks/data/dashboard.ts"
+    },
+    "99e982cf4e71a14cd031daff911518a4e1a0bcf7": {
+      "file": "local-history/changes/99e982cf/src/mocks/data/teamslike.ts"
+    },
+    "eb31bb5291bc67bfcc49b2f8ef03038291b86c3d": {
+      "file": "local-history/changes/eb31bb52/src/mocks/data/voterate.ts"
+    },
+    "eeef51d160b8363005dc0012af8eee6345a13e78": {
+      "file": "local-history/changes/eeef51d1/src/mocks/handlers/index.ts"
+    },
+    "4e2e2d721889b9c17af90544bd8f02926a4dcb68": {
+      "file": "local-history/changes/4e2e2d72/src/pages/admin/AdminPage.tsx"
+    },
+    "f58c158b4764c2599c2d6c2de27e808a0d5e65ba": {
+      "file": "local-history/changes/f58c158b/src/pages/admin/ProjectSubmissionTable.tsx"
+    },
+    "5f184190a82a4f8ef70c3f550417e8d160964bde": {
+      "file": "local-history/changes/5f184190/src/pages/admin/VoteRate.tsx"
+    },
+    "076f7e0f9d66e8838005fc18639c251d173a3cdc": {
+      "file": "local-history/changes/076f7e0f/src/route/AppRoutes.tsx"
+    }
+  }
+}
