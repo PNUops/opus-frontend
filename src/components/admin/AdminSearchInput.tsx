@@ -28,13 +28,13 @@ export const AdminSearchInput = ({ label, placeholder = label, value, onChange, 
       />
       <Input
         ref={searchInputRef}
-        appearance="admin"
+        compact
         type="search"
         aria-label={label}
         placeholder={placeholder}
         value={search}
         onChange={(event) => setSearch(event.target.value)}
-        className="hover:border-mainBlue/40 focus:ring-mainBlue/20 w-full pr-11 pl-10 text-sm transition-[border-color,box-shadow] duration-300 ease-in-out focus:ring-2 focus:outline-none motion-reduce:transition-none [&::-webkit-search-cancel-button]:appearance-none"
+        className="pr-11 pl-10 text-sm [&::-webkit-search-cancel-button]:appearance-none"
       />
       {search && (
         <button

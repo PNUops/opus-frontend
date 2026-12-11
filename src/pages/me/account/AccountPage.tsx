@@ -635,6 +635,7 @@ const PasswordEditSection = () => {
               }}
             >
               <PasswordInput
+                color="mainGreen"
                 name="account-current-password"
                 autoComplete="new-password"
                 value={currentPassword}
@@ -642,6 +643,7 @@ const PasswordEditSection = () => {
                 placeholder="현재 비밀번호"
               />
               <PasswordInput
+                color="mainGreen"
                 name="account-new-password"
                 autoComplete="new-password"
                 value={newPassword}
@@ -649,6 +651,7 @@ const PasswordEditSection = () => {
                 placeholder="새 비밀번호"
               />
               <PasswordInput
+                color="mainGreen"
                 name="account-new-password-confirm"
                 autoComplete="new-password"
                 value={confirmPassword}

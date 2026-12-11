@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import Input from '@components/Input';
 import { useProjectForm } from '@hooks/useProjectForm';
 
 import ContestMenu from './AdminEditSection/ContestMenu';
@@ -232,12 +233,13 @@ const TextInputRow = ({ label, value, onChange, placeholder, required }: TextInp
       <span className="w-full text-nowrap">{label}</span>
     </div>
     <div className="flex flex-1 flex-col">
-      <input
+      <Input
+        color="mainGreen"
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="placeholder-lightGray border-lightGray focus:border-mainGreen w-full truncate rounded border px-5 py-3 text-black duration-300 ease-in-out focus:outline-none"
+        className="placeholder-lightGray truncate rounded px-5 py-3 text-black"
       />
     </div>
   </div>

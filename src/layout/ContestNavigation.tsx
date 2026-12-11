@@ -3,6 +3,7 @@ import { NavLink, useLocation, useMatch } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronDown, ListRestart, Search, X } from 'lucide-react';
 import { getGroupedContests } from '@apis/contest';
+import Input from '@components/Input';
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@components/ui/popover';
 import { type GroupedContestResponseDto } from '@dto/contestsDto';
 import useAuth from '@hooks/useAuth';
@@ -279,16 +280,17 @@ const ContestNavigation = ({
           <div className="flex shrink-0 flex-wrap items-center gap-3 px-6 pt-5 pb-3 lg:px-12">
             <h2 className="text-lg font-semibold tracking-tight">대회 둘러보기</h2>
             {!isSorting && (
-              <label className="order-3 flex min-h-11 flex-1 basis-full items-center gap-2.5 rounded-md bg-(--contest-surface-muted) px-3.5 text-(--contest-ink) focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--contest-accent) sm:order-none sm:ml-auto sm:max-w-[340px] sm:basis-[0%]">
-                <Search size={17} aria-hidden />
+              <label className="relative order-3 flex flex-1 basis-full items-center text-(--contest-ink) sm:order-none sm:ml-auto sm:max-w-[340px] sm:basis-[0%]">
+                <Search size={17} aria-hidden className="pointer-events-none absolute left-3.5" />
                 <span className="sr-only">대회 검색</span>
-                <input
+                <Input
+                  color="var(--contest-accent)"
                   type="search"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="대회 이름, 카테고리 검색"
                   autoComplete="off"
-                  className="w-full min-w-0 bg-transparent py-2.5 text-sm outline-none focus-visible:outline-none"
+                  className="min-h-11 min-w-0 rounded-md border-transparent bg-(--contest-surface-muted) py-2.5 pr-3.5 pl-10 text-sm"
                 />
               </label>
             )}

@@ -21,6 +21,7 @@ const FindEmailForm = ({ studentNumber, setStudentNumber, onSubmit, isLoading }:
           <span className="text-midGray">학번</span>
         </label>
         <Input
+          color="mainGreen"
           value={studentNumber}
           onChange={(e) => {
             const input = e.target.value;

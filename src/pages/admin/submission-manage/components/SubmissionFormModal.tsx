@@ -109,13 +109,12 @@ export const SubmissionFormModal = ({
       <fieldset disabled={isPending} className="flex min-w-0 flex-col gap-4">
         <FormRow label="제출 항목 이름">
           <Input
-            appearance="admin"
+            compact
             aria-label="제출 항목 이름"
             type="text"
             value={values.name}
             onChange={(e) => update('name', e.target.value)}
             placeholder="제출 항목 이름"
-            className="w-full text-base sm:text-sm"
           />
         </FormRow>
 

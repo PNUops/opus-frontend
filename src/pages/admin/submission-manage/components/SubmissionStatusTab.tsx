@@ -223,7 +223,7 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
         <div className="relative min-w-0 flex-1">
           <Search size={16} className="text-midGray absolute top-1/2 left-3 -translate-y-1/2" />
           <Input
-            appearance="admin"
+            compact
             type="text"
             value={search}
             onChange={(e) => {

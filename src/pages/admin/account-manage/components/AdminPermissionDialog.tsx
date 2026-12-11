@@ -98,7 +98,7 @@ export const AdminPermissionDialog = ({ member, onClose, refreshMember }: Accoun
           </p>
           <Input
             id="admin-permission-confirmation"
-            appearance="admin"
+            compact
             placeholder={confirmText}
             aria-describedby="admin-permission-confirmation-help"
             value={confirmation}

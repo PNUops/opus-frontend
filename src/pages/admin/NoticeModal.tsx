@@ -82,7 +82,7 @@ export const NoticeModal = ({ type, noticeId, isOpen, closeModal }: NoticeModalP
           제목
         </label>
         <Input
-          appearance="admin"
+          compact
           disabled={upsertMutation.isPending}
           id="title"
           placeholder="제목을 입력해주세요"

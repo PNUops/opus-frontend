@@ -77,7 +77,7 @@ export const CategoryModal = ({ type, prevData, closeModal }: CategoryModalProps
     <DialogContent appearance="admin" className="w-[440px]" closeDisabled={isPending}>
       <DialogTitle>{`카테고리 ${type === 'create' ? '추가' : '수정'}`}</DialogTitle>
       <Input
-        appearance="admin"
+        compact
         aria-label="카테고리 이름"
         type="text"
         disabled={isPending}

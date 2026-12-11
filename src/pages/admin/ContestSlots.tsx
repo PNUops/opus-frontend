@@ -166,7 +166,7 @@ export const ContestSlots = () => {
                 aria-hidden
               />
               <Input
-                appearance="admin"
+                compact
                 type="search"
                 aria-label="대회 검색"
                 placeholder="대회명 또는 카테고리 검색"

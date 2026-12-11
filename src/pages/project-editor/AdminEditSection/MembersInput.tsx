@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Input from '@components/Input';
 import { IoPerson } from 'react-icons/io5';
 import { AiOutlineUserDelete } from 'react-icons/ai';
 
@@ -118,12 +119,13 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
         <div className="flex flex-1 flex-col">
           {(canAddLeader || canAddTeamMember) && (
             <div className="border-lightGray flex w-full flex-col gap-2 rounded border p-3">
-              <input
+              <Input
+                color="mainGreen"
                 ref={memberFormRef}
                 id="team-member-name-input"
                 type="text"
                 placeholder="팀장 또는 팀원의 이름을 입력해주세요."
-                className="placeholder-lightGray border-lightGray focus:border-mainGreen w-full truncate rounded border px-4 py-2.5 text-black duration-300 ease-in-out focus:outline-none"
+                className="placeholder-lightGray truncate rounded px-4 py-2.5 text-black"
                 value={newteamMemberName}
                 onChange={(e) => {
                   if (e.target.value.length <= 20) setNewteamMemberName(e.target.value);
@@ -132,10 +134,11 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
                   if (e.key === 'Enter') handleAddMember();
                 }}
               />
-              <input
+              <Input
+                color="mainGreen"
                 type="text"
                 placeholder="학번을 입력해주세요."
-                className="placeholder-lightGray border-lightGray focus:border-mainGreen w-full truncate rounded border px-4 py-2.5 text-black duration-300 ease-in-out focus:outline-none"
+                className="placeholder-lightGray truncate rounded px-4 py-2.5 text-black"
                 value={newteamMemberStudentId}
                 onChange={(e) => {
                   if (/^\d{0,9}$/.test(e.target.value)) setNewteamMemberStudentId(e.target.value);

@@ -35,7 +35,7 @@ export const TrackModal = ({ type, prevName, onSubmit, onClose, isPending, isErr
     <DialogContent appearance="admin" className="w-[440px]" closeDisabled={isPending}>
       <DialogTitle>{`분과 ${type === 'create' ? '추가' : '수정'}`}</DialogTitle>
       <Input
-        appearance="admin"
+        compact
         aria-label="분과 이름"
         type="text"
         disabled={isPending}

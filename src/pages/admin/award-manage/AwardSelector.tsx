@@ -155,7 +155,7 @@ const AwardSelector = ({ contestId, teamId, awards }: AwardSelectorProps) => {
             )}
             <div className="min-w-0 flex-1 basis-full">
               <Input
-                appearance="admin"
+                compact
                 aria-label="새 상훈 이름"
                 className="w-full min-w-0 text-sm"
                 value={newAwardName}

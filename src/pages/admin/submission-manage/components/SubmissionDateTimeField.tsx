@@ -52,7 +52,7 @@ export const SubmissionDateTimeField = ({ value, onChange }: SubmissionDateTimeF
         <div className="flex items-center gap-2 border-t p-3">
           <span className="text-sm text-neutral-600">시간</span>
           <Input
-            appearance="admin"
+            compact
             aria-label="시간"
             type="time"
             value={current.format('HH:mm')}
