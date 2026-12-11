@@ -5,11 +5,11 @@ import { AiOutlineUserDelete } from 'react-icons/ai';
 import Menu, { MenuOption } from '@components/Menu';
 import { RequiredFieldsDto } from '@dto/requiredFieldsDto';
 import type { FormTeamMember } from '@hooks/useProjectForm';
-import type { TeamMemberType } from 'types/MemberType';
+import type { TeamMemberRoleType } from 'types/MemberRoleType';
 
 interface MembersInputProps {
   teamMembers: FormTeamMember[];
-  onMemberAdd: (member: { teamMemberName: string; teamMemberStudentId: string; roleType: TeamMemberType }) => void;
+  onMemberAdd: (member: { teamMemberName: string; teamMemberStudentId: string; roleType: TeamMemberRoleType }) => void;
   onMemberRemove: (clientId: string) => void;
   requiredFields: RequiredFieldsDto;
 }
@@ -20,7 +20,7 @@ const MAX_TEAMMEMBERS = 6;
 const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields }: MembersInputProps) => {
   const [newteamMemberName, setNewteamMemberName] = useState('');
   const [newteamMemberStudentId, setNewteamMemberStudentId] = useState('');
-  const [newMemberRole, setNewMemberRole] = useState<TeamMemberType>('ROLE_팀원');
+  const [newMemberRole, setNewMemberRole] = useState<TeamMemberRoleType>('ROLE_팀원');
 
   const teamLeaders = teamMembers.filter((member) => member.roleType === 'ROLE_팀장');
   const teamMembersOnly = teamMembers.filter((member) => member.roleType === 'ROLE_팀원');
@@ -35,7 +35,7 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
   const canAddLeader = totalTeamLeadersCount < MAX_LEADER;
   const canAddTeamMember = totalTeamMembersCount < MAX_TEAMMEMBERS;
 
-  const roleOptions: MenuOption<TeamMemberType>[] = [];
+  const roleOptions: MenuOption<TeamMemberRoleType>[] = [];
   if (canAddTeamMember) roleOptions.push({ label: '팀원', value: 'ROLE_팀원' });
   if (canAddLeader) roleOptions.push({ label: '팀장', value: 'ROLE_팀장' });
 
@@ -141,7 +141,7 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
                   if (/^\d{0,9}$/.test(e.target.value)) setNewteamMemberStudentId(e.target.value);
                 }}
               />
-              <Menu<TeamMemberType>
+              <Menu<TeamMemberRoleType>
                 options={roleOptions}
                 value={newMemberRole}
                 onChange={(value) => setNewMemberRole(value)}

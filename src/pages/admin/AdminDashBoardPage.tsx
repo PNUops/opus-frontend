@@ -5,17 +5,8 @@ import OngoingContestSetting from './OngoingContestSetting';
 import ServiceInfoSection from './ServiceInfoSection';
 import RecentAdminActivities from './RecentAdminActivities';
 import QuickActions from './QuickActions';
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 
 const DashBoardPage = () => {
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
-    else window.scrollTo(0, 0);
-  }, [hash]);
-
   return (
     <div className="flex flex-col gap-10">
       <OngoingContestSetting />
@@ -23,8 +14,8 @@ const DashBoardPage = () => {
         <QuickActions />
         <RecentAdminActivities />
       </div>
-      <ContentListSection />
       <ContestCategorySection />
+      <ContentListSection />
       <AllNoticeListSection />
       <ServiceInfoSection />
     </div>

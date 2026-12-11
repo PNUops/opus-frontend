@@ -11,6 +11,7 @@ interface QueryWrapperProps {
   errorStyle?: string;
   loadingFallback?: ReactNode;
   errorFallback?: (props: FallbackProps) => ReactNode;
+  resetKeys?: unknown[];
 }
 
 /**
@@ -29,6 +30,7 @@ interface QueryWrapperProps {
  * @param {string} [errorStyle] - 기본 에러 UI 컨테이너에 적용할 Tailwind CSS 클래스
  * @param {ReactNode} [loadingFallback] - 기본 로딩 UI 대신 사용할 커스텀 로딩 컴포넌트
  * @param {(props: FallbackProps) => ReactNode} [errorFallback] - 기본 에러 UI 대신 사용할 커스텀 에러 컴포넌트
+ * @param {unknown[]} [resetKeys] - 검색 조건 등이 바뀌면 오류 경계를 초기화할 값
  */
 
 const QueryWrapper = ({
@@ -37,11 +39,12 @@ const QueryWrapper = ({
   errorStyle,
   loadingFallback = <LoadingFallback className={loadingStyle} />,
   errorFallback = (props) => <ErrorFallback {...props} className={errorStyle} />,
+  resetKeys,
 }: QueryWrapperProps) => {
   return (
     <QueryErrorResetBoundary>
       {({ reset }) => (
-        <ErrorBoundary onReset={reset} fallbackRender={errorFallback}>
+        <ErrorBoundary onReset={reset} fallbackRender={errorFallback} resetKeys={resetKeys}>
           <Suspense fallback={loadingFallback}>{children}</Suspense>
         </ErrorBoundary>
       )}

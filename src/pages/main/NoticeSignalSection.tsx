@@ -51,7 +51,7 @@ const NoticeSignalHeader = ({ titleId, showMore = false }: NoticeSignalHeaderPro
         viewTransition
         className="inline-flex items-center border-b border-[var(--opus-home-cyan)] py-1 text-[0.72rem] font-[780] text-[var(--opus-home-ink)] no-underline transition-colors hover:text-[var(--opus-home-cyan)] focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[var(--opus-home-cyan)]"
       >
-        전체 공지 보기
+        전체 보기
       </Link>
     )}
   </header>

@@ -14,16 +14,13 @@ const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & {
     iconClassName?: string;
-    appearance?: 'default' | 'admin';
   }
->(({ className, iconClassName, children, appearance = 'default', ...props }, ref) => (
+>(({ className, iconClassName, children, ...props }, ref) => (
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      'border-input ring-offset-background data-[placeholder]:text-muted-foreground focus:ring-ring flex h-9 w-full items-center justify-between rounded-md border bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-sm focus:ring-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1',
+      'border-lightGray hover:border-mainBlue/40 focus:border-mainBlue focus:outline-mainBlue disabled:bg-whiteGray aria-invalid:border-destructive flex h-11 min-h-11 w-full min-w-0 items-center justify-between rounded-md border bg-white px-3 py-2 text-base leading-6 whitespace-nowrap text-neutral-900 shadow-none transition-[border-color,box-shadow] duration-300 ease-in-out focus:ring-0 focus:ring-offset-0 focus:outline-2 focus:outline-offset-1 disabled:cursor-not-allowed disabled:text-neutral-500 disabled:opacity-100 data-[placeholder]:text-neutral-500 motion-reduce:transition-none sm:text-sm [&>span]:line-clamp-1',
       className,
-      appearance === 'admin' &&
-        'border-lightGray focus:ring-mainBlue h-11 rounded-md border bg-white px-3 text-sm text-neutral-900 shadow-none focus:ring-2 focus:ring-offset-1',
     )}
     {...props}
   >

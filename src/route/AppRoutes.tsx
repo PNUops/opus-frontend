@@ -18,6 +18,9 @@ import AdminLayout from '@layout/admin/AdminLayout';
 import AdminContestLayout from '@layout/admin/contest/AdminContestLayout';
 import FullContainer from '@layout/FullContainer';
 import AdminDashBoardPage from '@pages/admin/AdminDashBoardPage';
+import AccountManagePage from '@pages/admin/account-manage/AccountManagePage';
+import InvitationManagePage from '@pages/admin/invitations/InvitationManagePage';
+import InvitationPage from '@pages/invitations/InvitationPage';
 import ProjectManagePage from '@pages/admin/project-manage/ProjectManagePage';
 import SortManagePage from '@pages/admin/sort/SortManagePage';
 import RequiredFieldsPage from '@pages/admin/required-field/RequiredFieldsPage';
@@ -41,6 +44,7 @@ import SubmissionManagePage from '@pages/admin/submission-manage/SubmissionManag
 import TeamDashboardPage from '@pages/me/team/TeamDashboardPage';
 import RoleAssignmentPage from '@pages/admin/role-assignment/RoleAssignmentPage';
 import AdvisorActivityPage from '@pages/me/advisor-activity/AdvisorActivityPage';
+import type { AppRouteObject } from './layout';
 
 const AppRoutes = () =>
   createBrowserRouter([
@@ -48,13 +52,14 @@ const AppRoutes = () =>
       path: '/',
       element: <MainLayout />,
       children: [
-        { index: true, element: <MainPage /> },
+        { index: true, element: <MainPage />, handle: { layout: { background: 'dark' } } },
         {
           element: <FullContainerLayout />,
           children: [{ path: 'contest/:contestId', element: <ContestPage /> }],
         },
         {
           element: <AuthLayout />,
+          handle: { layout: { showFooter: false } },
           children: [
             { path: 'signin', element: <SignInPage /> },
             { path: 'signup', element: <SignUpPage /> },
@@ -66,6 +71,11 @@ const AppRoutes = () =>
             { path: 'contest/:contestId/teams/edit/:teamId', element: <ProjectEditPage /> },
             { path: 'find', element: <FindPage /> },
             { path: 'oauth/callback', element: <OAuthCallback /> },
+            {
+              path: 'invitations/:token',
+              element: <InvitationPage />,
+              handle: { layout: { showHeader: false, showFooter: false } },
+            },
             { path: 'notices', element: <NoticeListPage /> },
             { path: 'notices/:noticeId', element: <NoticeDetailPage /> },
             { path: 'notices/:contestId/:noticeId', element: <NoticeDetailPage /> },
@@ -74,7 +84,7 @@ const AppRoutes = () =>
         {
           path: 'contest/:contestId/teams/view/:teamId',
           element: (
-            <FullContainer fillViewport={false}>
+            <FullContainer>
               <ProjectDetailPage />
             </FullContainer>
           ),
@@ -102,19 +112,36 @@ const AppRoutes = () =>
         {
           path: 'admin',
           element: <AdminLayout />,
+          handle: { layout: { showHeader: false, showFooter: false } },
           children: [
             {
               index: true,
               element: (
-                <FullContainer>
+                <FullContainer className="my-0 py-10">
                   <AdminDashBoardPage />
+                </FullContainer>
+              ),
+            },
+            {
+              path: 'invitations',
+              element: (
+                <FullContainer className="my-0 py-10">
+                  <InvitationManagePage />
+                </FullContainer>
+              ),
+            },
+            {
+              path: 'accounts',
+              element: (
+                <FullContainer className="my-0 py-10">
+                  <AccountManagePage />
                 </FullContainer>
               ),
             },
             {
               path: 'contest/create',
               element: (
-                <FullContainer>
+                <FullContainer className="my-0 py-10">
                   <ContestCreatePage />
                 </FullContainer>
               ),
@@ -122,6 +149,7 @@ const AppRoutes = () =>
             {
               path: 'contest/:contestId',
               element: <AdminContestLayout />,
+              handle: { adminSidebar: 'contest' },
               children: [
                 { index: true, element: <Navigate to="projects" replace /> },
                 // 프로젝트
@@ -150,6 +178,6 @@ const AppRoutes = () =>
         { path: '*', element: <NotFoundPage /> },
       ],
     },
-  ]);
+  ] satisfies AppRouteObject[]);
 
 export default AppRoutes;

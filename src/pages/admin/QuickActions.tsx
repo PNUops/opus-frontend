@@ -202,7 +202,10 @@ const QuickActions = () => {
                     setContest(contests.data.find((item) => String(item.contestId) === value) ?? null)
                   }
                 >
-                  <SelectTrigger id="quick-team-contest" appearance="admin">
+                  <SelectTrigger
+                    id="quick-team-contest"
+                    className="border-lightGray focus:ring-mainBlue h-11 rounded-md border bg-white px-3 text-sm text-neutral-900 shadow-none focus:ring-2 focus:ring-offset-1"
+                  >
                     <SelectValue placeholder="대회를 선택해 주세요" />
                   </SelectTrigger>
                   <SelectContent>
