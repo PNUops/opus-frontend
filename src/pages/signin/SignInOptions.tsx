@@ -5,23 +5,20 @@ import { ReactNode, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@components/ui/button';
 
+const signInOptionClass =
+  'flex min-h-11 items-center rounded px-1 hover:text-neutral-900 [--button-accent:var(--color-mainBlue)]';
+
 const SignInOptions = () => {
   return (
     <div className="flex flex-wrap items-center justify-center gap-x-3 text-sm text-neutral-600">
-      <Link
-        className="focus-visible:outline-mainBlue flex min-h-11 items-center rounded px-1 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2"
-        to="/find"
-      >
-        아이디/비밀번호 찾기
-      </Link>
+      <Button asChild variant="unstyled" className={signInOptionClass}>
+        <Link to="/find">아이디/비밀번호 찾기</Link>
+      </Button>
       <span className="bg-lightGray h-3 w-px" aria-hidden="true" />
       <OnboardingNotice>
-        <Link
-          className="text-mainBlue focus-visible:outline-mainBlue flex min-h-11 items-center rounded px-1 font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
-          to="/signup"
-        >
-          회원가입
-        </Link>
+        <Button asChild variant="unstyled" className={signInOptionClass}>
+          <Link to="/signup">회원가입</Link>
+        </Button>
       </OnboardingNotice>
     </div>
   );
@@ -43,7 +40,11 @@ const OnboardingNotice = ({ children }: OnboardingNoticeProps) => {
   return (
     <>
       <Popover open={isOpen} onOpenChange={setIsOpen} modal>
-        <PopoverTrigger asChild className="pointer-events-auto relative z-50 bg-white" onClick={handleConfirm}>
+        <PopoverTrigger
+          asChild
+          className="data-[state=open]:pointer-events-auto data-[state=open]:relative data-[state=open]:z-50 data-[state=open]:bg-white"
+          onClick={handleConfirm}
+        >
           {children}
         </PopoverTrigger>
         <PopoverContent

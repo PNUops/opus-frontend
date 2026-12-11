@@ -1,5 +1,5 @@
-import { MdOutlineVisibility, MdOutlineVisibilityOff } from 'react-icons/md';
-import { InputHTMLAttributes, useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
+import { InputHTMLAttributes, useRef, useState } from 'react';
 import Input from './Input';
 import { cn } from '@utils/classname';
 import { Button } from '@components/ui/button';
@@ -10,11 +10,25 @@ interface Props extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 const PasswordInput = ({ value, toggleClassName, ...rest }: Props) => {
+  const inputRef = useRef<HTMLInputElement>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const VisibilityIcon = showPassword ? EyeOff : Eye;
+
+  const toggleVisibility = () => {
+    setShowPassword((visible) => !visible);
+
+    const input = inputRef.current;
+    if (!input?.value || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    input.animate([{ color: 'transparent', offset: 0 }], {
+      duration: 180,
+      easing: 'ease-out',
+    });
+  };
 
   return (
     <div className="relative w-full">
-      <Input type={showPassword ? 'text' : 'password'} placeholder="비밀번호" value={value} {...rest} />
+      <Input ref={inputRef} type={showPassword ? 'text' : 'password'} placeholder="비밀번호" value={value} {...rest} />
       <Button
         variant="unstyled"
         type="button"
@@ -22,10 +36,19 @@ const PasswordInput = ({ value, toggleClassName, ...rest }: Props) => {
         aria-pressed={showPassword}
         aria-controls={rest.id}
         disabled={rest.disabled}
-        onClick={() => setShowPassword(!showPassword)}
-        className={cn('text-midGray absolute top-1/2 right-3 -translate-y-1/2', toggleClassName)}
+        onClick={toggleVisibility}
+        className={cn(
+          'text-midGray absolute top-1/2 right-3 -translate-y-1/2 focus-visible:ring-0',
+          '[&:enabled:is(:hover,:focus-visible)]:text-mainBlue',
+          toggleClassName,
+        )}
       >
-        {showPassword ? <MdOutlineVisibilityOff className="text-xl" /> : <MdOutlineVisibility className="text-xl" />}
+        <VisibilityIcon
+          aria-hidden="true"
+          size="1em"
+          strokeWidth={1.5}
+          className="text-xl transition-[filter] duration-300 ease-in-out motion-reduce:transition-none"
+        />
       </Button>
     </div>
   );

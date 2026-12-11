@@ -14,7 +14,8 @@ export const buttonOutlineClass =
 const buttonVariants = cva(
   [
     buttonFocusClass,
-    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+    'text-(length:--button-font-size)/5 [--button-font-size:var(--text-base)] sm:[--button-font-size:var(--text-sm)]',
   ],
   {
     variants: {

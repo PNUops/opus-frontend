@@ -1,4 +1,4 @@
-export const authInputClass = 'focus:outline-mainBlue h-12 rounded-lg px-3 py-2.5';
+export const authInputClass = 'focus:outline-mainBlue h-12 rounded-lg px-3 py-2.5 text-xl sm:text-lg';
 
 export const authPasswordToggleClass = 'right-0.5 flex size-11 items-center justify-center rounded-md';
 
