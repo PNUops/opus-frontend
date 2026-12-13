@@ -10,22 +10,14 @@ import PasswordRow from './PasswordRow';
 import StudentNumberRow from './StudentNumberRow';
 import { useSignUpFormState, type SignUpFormState } from './useSignUpFormState';
 
-const STEP_FIELDS = {
-  name: ['name'],
-  studentNumber: ['studentNumber'],
-  email: ['email'],
-  password: ['password', 'passwordConfirm'],
-} as const;
-
-type Step = keyof typeof STEP_FIELDS;
-type Field = (typeof STEP_FIELDS)[Step][number];
-type EditableField = 'name' | 'studentNumber' | 'email';
+const STEPS = ['name', 'studentNumber', 'email', 'password'] as const;
+type Step = (typeof STEPS)[number];
+type EditableField = Exclude<Step, 'password'>;
 interface Position {
   step: Step;
   editingField: EditableField | null;
 }
 
-const STEPS: readonly Step[] = ['name', 'studentNumber', 'email', 'password'];
 const inputIds = {
   name: 'signup-name',
   studentNumber: 'signup-student-id',
@@ -61,16 +53,15 @@ const SignUpSteps = ({ onComplete, sendEmailCode, verifyEmailCode, isSubmitting 
   const { step, editingField } = position;
   const index = STEPS.indexOf(step);
   const nextStep = STEPS[index + 1];
-  const visibleFields: readonly Field[] = editingField ? [editingField] : STEP_FIELDS[step];
-  const activeField = editingField ?? STEP_FIELDS[step][0];
-  const completedFields = STEPS.slice(0, index).flatMap<Field>((id) => STEP_FIELDS[id]);
-  const showSummary = (field: EditableField) => completedFields.includes(field) && editingField !== field;
-  const verifyOnSubmit = visibleFields.includes('email');
-  const submitLabel = !nextStep && !editingField ? '회원가입' : '다음';
+  const activeStep = editingField ?? step;
+  const completedSteps = STEPS.slice(0, index);
+  const showSummary = (field: EditableField) => completedSteps.includes(field) && editingField !== field;
+  const verifyOnSubmit = activeStep === 'email';
+  const submitLabel = activeStep === 'password' ? '회원가입' : '다음';
 
   useEffect(() => {
-    formRef.current?.querySelector<HTMLInputElement>(`#${inputIds[activeField]}`)?.focus();
-  }, [activeField]);
+    formRef.current?.querySelector<HTMLInputElement>(`#${inputIds[activeStep]}`)?.focus();
+  }, [activeStep]);
 
   const startEditing = (field: EditableField) => {
     if (editingField && !validate([editingField])) return;
@@ -92,8 +83,8 @@ const SignUpSteps = ({ onComplete, sendEmailCode, verifyEmailCode, isSubmitting 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isSubmitting) return;
-    if (editingField || nextStep) {
-      if (validate(visibleFields)) advance();
+    if (activeStep !== 'password') {
+      if (validate([activeStep])) advance();
     } else if (validate()) {
       onComplete(formState);
     }
@@ -107,11 +98,7 @@ const SignUpSteps = ({ onComplete, sendEmailCode, verifyEmailCode, isSubmitting 
       onSubmit={handleSubmit}
       className="flex w-full flex-col gap-5"
     >
-      <fieldset
-        disabled={isSubmitting}
-        hidden={!visibleFields.includes('name') && !showSummary('name')}
-        className="flex min-w-0 flex-col gap-5"
-      >
+      <fieldset disabled={isSubmitting} className="flex min-w-0 flex-col gap-5">
         <legend className="sr-only">이름</legend>
         {showSummary('name') ? (
           <CompletedFieldButton label="이름" value={formState.name} onEdit={() => startEditing('name')} />
@@ -126,7 +113,7 @@ const SignUpSteps = ({ onComplete, sendEmailCode, verifyEmailCode, isSubmitting 
       </fieldset>
       <fieldset
         disabled={isSubmitting}
-        hidden={!visibleFields.includes('studentNumber') && !showSummary('studentNumber')}
+        hidden={activeStep !== 'studentNumber' && !showSummary('studentNumber')}
         className={stepClass}
       >
         <legend className="sr-only">학번</legend>
@@ -145,11 +132,7 @@ const SignUpSteps = ({ onComplete, sendEmailCode, verifyEmailCode, isSubmitting 
           />
         )}
       </fieldset>
-      <fieldset
-        disabled={isSubmitting}
-        hidden={!visibleFields.includes('email') && !showSummary('email')}
-        className={stepClass}
-      >
+      <fieldset disabled={isSubmitting} hidden={!verifyOnSubmit && !showSummary('email')} className={stepClass}>
         <legend className="sr-only">이메일 인증</legend>
         <div hidden={showSummary('email')} className="flex flex-col gap-5">
           <EmailBlock
@@ -169,7 +152,7 @@ const SignUpSteps = ({ onComplete, sendEmailCode, verifyEmailCode, isSubmitting 
           <CompletedFieldButton label="이메일" value={formState.email} onEdit={() => startEditing('email')} />
         )}
       </fieldset>
-      <fieldset disabled={isSubmitting} hidden={!visibleFields.includes('password')} className={stepClass}>
+      <fieldset disabled={isSubmitting} hidden={activeStep !== 'password'} className={stepClass}>
         <legend className="sr-only">비밀번호</legend>
         <PasswordRow
           value={formState.password}

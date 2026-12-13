@@ -6,7 +6,8 @@ export interface SignUpFormState extends PasswordFormState {
   name: string;
   studentNumber: string;
 }
-type SignUpField = Exclude<keyof SignUpFormState, 'isEmailVerified'>;
+const SIGN_UP_FIELDS = ['name', 'studentNumber', 'email', 'password', 'passwordConfirm'] as const;
+type SignUpField = (typeof SIGN_UP_FIELDS)[number];
 type SignUpFormError = Partial<Record<SignUpField, string>>;
 
 const initialFormState: SignUpFormState = {
@@ -14,9 +15,6 @@ const initialFormState: SignUpFormState = {
   studentNumber: '',
   ...initialPasswordFormState,
 };
-const signUpFields = (Object.keys(initialFormState) as (keyof SignUpFormState)[]).filter(
-  (field) => field !== 'isEmailVerified',
-);
 
 const getErrors = (formState: SignUpFormState, requireEmailVerification = true): SignUpFormError => {
   const errors: SignUpFormError = getPasswordFormErrors(formState, requireEmailVerification);
@@ -35,8 +33,8 @@ export const useSignUpFormState = () => {
 
   const errors = getErrors(formState, Boolean(submittedFields.email));
   const formError: SignUpFormError = {};
-  for (const field of Object.keys(errors) as SignUpField[]) {
-    if (submittedFields[field] || touchedFields[field]) formError[field] = errors[field];
+  for (const field of SIGN_UP_FIELDS) {
+    if (errors[field] && (submittedFields[field] || touchedFields[field])) formError[field] = errors[field];
   }
 
   const updateField = <K extends keyof SignUpFormState>(key: K, value: SignUpFormState[K]) => {
@@ -54,7 +52,7 @@ export const useSignUpFormState = () => {
     setTouchedFields((prev) => ({ ...prev, [field]: true }));
   };
 
-  const validate = (fields: readonly SignUpField[] = signUpFields) => {
+  const validate = (fields: readonly SignUpField[] = SIGN_UP_FIELDS) => {
     setSubmittedFields((prev) => ({ ...prev, ...Object.fromEntries(fields.map((field) => [field, true])) }));
     const errors = getErrors(formState);
     return fields.every((field) => !errors[field]);
