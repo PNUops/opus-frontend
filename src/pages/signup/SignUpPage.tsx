@@ -2,7 +2,7 @@ import SignUpForm from './SignUpForm';
 
 const SignUpPage = () => {
   return (
-    <div className="m-auto flex w-full max-w-sm flex-col gap-8">
+    <div className="@container m-auto w-full">
       <SignUpForm />
     </div>
   );

@@ -1,9 +1,11 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
+import { studentMascot, professorMascot, staffMascot } from '@assets/mascots';
 import { Button } from '@components/ui/button';
 import type { EmailVerificationCodeRequestDTO, EmailVerificationRequestDTO, SignUpRequestDto } from '@dto/signUpDto';
 import { authInputClass, authPrimaryButtonClass } from '../auth/styles';
 import EmailBlock from './EmailBlock';
+import MemberTypeCard, { type MemberTypeCardContent } from './MemberTypeCard';
 import NameRow from './NameRow';
 import PasswordConfirmRow from './PasswordConfirmRow';
 import PasswordRow from './PasswordRow';
@@ -14,9 +16,9 @@ type MemberType = SignUpRequestDto['memberType'];
 export type SignUpValues = SignUpFormState & { memberType: MemberType };
 
 const MEMBER_TYPE_CONFIG = {
-  STUDENT: { label: '학생', numberLabel: '학번' },
-  STAFF: { label: '교직원', numberLabel: '교번' },
-} satisfies Record<MemberType, { label: string; numberLabel: string }>;
+  STUDENT: { label: '학생', numberLabel: '학번', mascots: [studentMascot], color: 'mainGreen' },
+  STAFF: { label: '교직원', numberLabel: '교번', mascots: [professorMascot, staffMascot], color: 'mainBlue' },
+} satisfies Record<MemberType, MemberTypeCardContent & { numberLabel: string }>;
 const memberTypes = Object.keys(MEMBER_TYPE_CONFIG) as MemberType[];
 
 const STEPS = ['name', 'studentNumber', 'email', 'password'] as const;
@@ -61,20 +63,18 @@ const SignUpSteps = (props: Props) => {
   if (memberType) return <SignUpFields {...props} memberType={memberType} />;
 
   return (
-    <fieldset disabled={props.isSubmitting}>
-      <legend className="sr-only">회원가입 유형</legend>
-      <div className="bg-whiteGray grid grid-cols-2 gap-1 rounded-lg p-1">
+    <fieldset disabled={props.isSubmitting} className="mx-auto w-fit min-w-0">
+      <legend className="mb-8 text-left text-2xl font-light">가입 유형을 선택해 주세요</legend>
+      <div className="grid auto-cols-[18.75rem] gap-5 @min-[38.75rem]:grid-flow-col">
         {memberTypes.map((type, index) => (
-          <Button
+          <MemberTypeCard
             key={type}
-            type="button"
-            variant="outline"
+            label={MEMBER_TYPE_CONFIG[type].label}
+            mascots={MEMBER_TYPE_CONFIG[type].mascots}
+            color={MEMBER_TYPE_CONFIG[type].color}
             autoFocus={index === 0}
-            className="min-h-11 bg-white [--button-accent:var(--color-mainBlue)]"
             onClick={() => setMemberType(type)}
-          >
-            {MEMBER_TYPE_CONFIG[type].label}
-          </Button>
+          />
         ))}
       </div>
     </fieldset>
@@ -138,7 +138,7 @@ const SignUpFields = ({
       aria-busy={isSubmitting}
       noValidate
       onSubmit={handleSubmit}
-      className="flex w-full flex-col gap-5"
+      className="mx-auto flex w-full max-w-sm flex-col gap-5"
     >
       <fieldset disabled={isSubmitting} className="flex min-w-0 flex-col gap-5">
         <legend className="sr-only">이름</legend>
