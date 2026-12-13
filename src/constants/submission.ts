@@ -28,12 +28,18 @@ export const SUBMISSION_STATUS_META: Record<SubmissionStatus, { label: string; c
   NOT_SUBMITTED_AFTER_DEADLINE: { label: '마감 후 미제출', className: 'bg-red-50 text-mainRed' },
 };
 
-/** 제출 상태 필터 옵션 */
-export const SUBMISSION_STATUS_FILTER_OPTIONS: { label: string; value: SubmissionStatus | '' }[] = [
+/** MISSING은 마감 전·후 미제출을 함께 조회하는 화면 전용 필터 */
+export type SubmissionStatusFilter = SubmissionStatus | 'MISSING' | '';
+
+export const isMissingSubmission = (status: SubmissionStatusFilter) =>
+  status === 'NOT_SUBMITTED' || status === 'NOT_SUBMITTED_AFTER_DEADLINE';
+
+export const SUBMISSION_STATUS_FILTER_OPTIONS: { label: string; value: SubmissionStatusFilter }[] = [
   { label: '제출 상태', value: '' },
-  { label: '제출 완료', value: 'SUBMITTED' },
+  { label: '정시 제출', value: 'SUBMITTED' },
   { label: '지각 제출', value: 'LATE' },
-  { label: '미제출', value: 'NOT_SUBMITTED' },
+  { label: '미제출', value: 'MISSING' },
+  { label: '마감 전 미제출', value: 'NOT_SUBMITTED' },
   { label: '마감 후 미제출', value: 'NOT_SUBMITTED_AFTER_DEADLINE' },
 ];
 
