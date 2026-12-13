@@ -2,7 +2,7 @@ import { test, expect } from '../fixtures/test';
 import { expectMswReady } from '../support/ready';
 import { mockSignInResponsesByEmail } from '../../../src/mocks/data/sign-in';
 
-test.use({ mockModules: ['admin/sidebar'] });
+test.use({ mockModules: ['admin/sidebar', 'admin/recent-activities'] });
 
 test.beforeEach(async ({ context, baseURL }) => {
   await context.addCookies([
