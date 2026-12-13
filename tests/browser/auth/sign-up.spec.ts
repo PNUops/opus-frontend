@@ -31,10 +31,12 @@ test('학생으로 선택한 뒤 완료한 정보를 수정하고 변경된 이�
     }
   });
 
+  const typeSelection = page.getByRole('group', { name: '가입 유형을 선택해 주세요', exact: true });
+  await expect(typeSelection).toBeVisible();
   await expect(name).toBeHidden();
   await page.getByRole('button', { name: '학생', exact: true }).click();
   await expect(name).toBeFocused();
-  await expect(page.getByRole('group', { name: '회원가입 유형' })).toBeHidden();
+  await expect(typeSelection).toBeHidden();
   await name.fill('테스트');
   await name.press('Enter');
   const studentNumber = page.getByRole('textbox', { name: '학번' });
