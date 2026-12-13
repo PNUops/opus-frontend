@@ -3,9 +3,9 @@ import {
   mockContestsResponse,
   mockGroupedContestsResponse,
   mockContestBulkAddTeamsError,
-  mockProjectsAdminResponse,
   mockCurrentContestsResponse,
 } from '../data/contest';
+import { getMockSubmissionStatuses } from '../data/submission';
 import { mockTeams } from '../data/teams';
 import { http, HttpResponse } from 'msw';
 
@@ -28,7 +28,7 @@ export const contestsHandler = [
   http.post(`${API_BASE_URL}/api/contests/:contestId/teams/bulk`, () => {
     return HttpResponse.json(mockContestBulkAddTeamsError, { status: 400 });
   }),
-  http.get(`${API_BASE_URL}/api/admin/contests/:contestId/submissions`, () => {
-    return HttpResponse.json(mockProjectsAdminResponse);
+  http.get(`${API_BASE_URL}/api/admin/contests/:contestId/submissions`, ({ params }) => {
+    return HttpResponse.json(getMockSubmissionStatuses(Number(params.contestId)));
   }),
 ];
