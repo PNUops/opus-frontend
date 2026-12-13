@@ -170,6 +170,7 @@ test('submission validates untouched fields and requires email verification unti
 });
 
 const student = {
+  memberType: 'STUDENT',
   name: '테스트 학생',
   studentNumber: '202600001',
   email: 'signup-test@pusan.ac.kr',

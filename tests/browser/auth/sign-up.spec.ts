@@ -19,6 +19,10 @@ test('완료한 정보를 수정하고 변경된 이메일을 인증한 뒤 회�
     }
   });
 
+  await expect(name).toBeHidden();
+  await page.getByRole('button', { name: '학생', exact: true }).click();
+  await expect(name).toBeFocused();
+  await expect(page.getByRole('group', { name: '회원가입 유형' })).toBeHidden();
   await name.fill('테스트');
   await name.press('Enter');
   const studentNumber = page.getByPlaceholder('학번');

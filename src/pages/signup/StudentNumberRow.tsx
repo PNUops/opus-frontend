@@ -3,13 +3,14 @@ import AuthField from '../auth/AuthField';
 import { authInputClass } from '../auth/styles';
 
 interface Props {
+  placeholder: string;
   value: string;
   setValue: (value: string) => void;
   error?: string;
   onBlur?: () => void;
 }
 
-const StudentNumberRow = ({ value, setValue, error, onBlur }: Props) => {
+const StudentNumberRow = ({ placeholder, value, setValue, error, onBlur }: Props) => {
   return (
     <AuthField id="signup-student-id" error={error}>
       <Input
@@ -19,7 +20,8 @@ const StudentNumberRow = ({ value, setValue, error, onBlur }: Props) => {
         aria-invalid={Boolean(error)}
         aria-describedby={error ? 'signup-student-id-error' : undefined}
         className={authInputClass}
-        placeholder="학번"
+        aria-label={placeholder}
+        placeholder={placeholder}
         inputMode="numeric"
         value={value}
         onBlur={onBlur}

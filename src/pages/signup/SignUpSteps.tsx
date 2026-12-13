@@ -1,7 +1,7 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import { Button } from '@components/ui/button';
-import type { EmailVerificationCodeRequestDTO, EmailVerificationRequestDTO } from '@dto/signUpDto';
+import type { EmailVerificationCodeRequestDTO, EmailVerificationRequestDTO, SignUpRequestDto } from '@dto/signUpDto';
 import { authInputClass, authPrimaryButtonClass } from '../auth/styles';
 import EmailBlock from './EmailBlock';
 import NameRow from './NameRow';
@@ -9,6 +9,15 @@ import PasswordConfirmRow from './PasswordConfirmRow';
 import PasswordRow from './PasswordRow';
 import StudentNumberRow from './StudentNumberRow';
 import { useSignUpFormState, type SignUpFormState } from './useSignUpFormState';
+
+type MemberType = SignUpRequestDto['memberType'];
+export type SignUpValues = SignUpFormState & { memberType: MemberType };
+
+const MEMBER_TYPE_CONFIG = {
+  STUDENT: { label: '학생', numberLabel: '학번' },
+  STAFF: { label: '교직원', numberLabel: '교번' },
+} satisfies Record<MemberType, { label: string; numberLabel: string }>;
+const memberTypes = Object.keys(MEMBER_TYPE_CONFIG) as MemberType[];
 
 const STEPS = ['name', 'studentNumber', 'email', 'password'] as const;
 type Step = (typeof STEPS)[number];
@@ -40,13 +49,46 @@ const CompletedFieldButton = ({ label, value, onEdit }: { label: string; value: 
 );
 
 interface Props {
-  onComplete: (values: SignUpFormState) => void;
+  onComplete: (values: SignUpValues) => void;
   sendEmailCode: (request: EmailVerificationRequestDTO) => Promise<unknown>;
   verifyEmailCode: (request: EmailVerificationCodeRequestDTO) => Promise<unknown>;
   isSubmitting?: boolean;
 }
 
-const SignUpSteps = ({ onComplete, sendEmailCode, verifyEmailCode, isSubmitting = false }: Props) => {
+const SignUpSteps = (props: Props) => {
+  const [memberType, setMemberType] = useState<MemberType | null>(null);
+
+  if (memberType) return <SignUpFields {...props} memberType={memberType} />;
+
+  return (
+    <fieldset disabled={props.isSubmitting}>
+      <legend className="sr-only">회원가입 유형</legend>
+      <div className="bg-whiteGray grid grid-cols-2 gap-1 rounded-lg p-1">
+        {memberTypes.map((type, index) => (
+          <Button
+            key={type}
+            type="button"
+            variant="outline"
+            autoFocus={index === 0}
+            className="min-h-11 bg-white [--button-accent:var(--color-mainBlue)]"
+            onClick={() => setMemberType(type)}
+          >
+            {MEMBER_TYPE_CONFIG[type].label}
+          </Button>
+        ))}
+      </div>
+    </fieldset>
+  );
+};
+
+const SignUpFields = ({
+  memberType,
+  onComplete,
+  sendEmailCode,
+  verifyEmailCode,
+  isSubmitting = false,
+}: Props & { memberType: MemberType }) => {
+  const { numberLabel } = MEMBER_TYPE_CONFIG[memberType];
   const { formState, updateField, formError, validateField, validate } = useSignUpFormState();
   const [position, setPosition] = useState<Position>({ step: STEPS[0], editingField: null });
   const formRef = useRef<HTMLFormElement>(null);
@@ -86,7 +128,7 @@ const SignUpSteps = ({ onComplete, sendEmailCode, verifyEmailCode, isSubmitting 
     if (activeStep !== 'password') {
       if (validate([activeStep])) advance();
     } else if (validate()) {
-      onComplete(formState);
+      onComplete({ ...formState, memberType });
     }
   };
 
@@ -116,15 +158,16 @@ const SignUpSteps = ({ onComplete, sendEmailCode, verifyEmailCode, isSubmitting 
         hidden={activeStep !== 'studentNumber' && !showSummary('studentNumber')}
         className={stepClass}
       >
-        <legend className="sr-only">학번</legend>
+        <legend className="sr-only">{numberLabel}</legend>
         {showSummary('studentNumber') ? (
           <CompletedFieldButton
-            label="학번"
+            label={numberLabel}
             value={formState.studentNumber}
             onEdit={() => startEditing('studentNumber')}
           />
         ) : (
           <StudentNumberRow
+            placeholder={numberLabel}
             value={formState.studentNumber}
             setValue={(value) => updateField('studentNumber', value)}
             error={formError.studentNumber}

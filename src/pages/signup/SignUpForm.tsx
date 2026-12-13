@@ -1,11 +1,10 @@
+import { useRef } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { patchEmailVerificationCode, postEmailVerification, postSignUp } from '@apis/signUp';
 import { useNavigate } from 'react-router-dom';
+import { patchEmailVerificationCode, postEmailVerification, postSignUp } from '@apis/signUp';
 import { useToast } from '@hooks/useToast';
 import { getApiErrorMessage } from '@utils/error';
-import SignUpSteps from './SignUpSteps';
-import type { SignUpFormState } from './useSignUpFormState';
-import { useRef } from 'react';
+import SignUpSteps, { type SignUpValues } from './SignUpSteps';
 
 const SignUpForm = () => {
   const navigate = useNavigate();
@@ -26,7 +25,7 @@ const SignUpForm = () => {
     },
   });
 
-  const handleComplete = (values: SignUpFormState) => {
+  const handleComplete = (values: SignUpValues) => {
     if (requestInFlight.current) return;
     requestInFlight.current = true;
     mutation.mutate({
@@ -34,7 +33,7 @@ const SignUpForm = () => {
       studentId: values.studentNumber,
       email: values.email,
       password: values.password,
-      memberType: 'STUDENT',
+      memberType: values.memberType,
     });
   };
 
