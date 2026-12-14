@@ -14,6 +14,7 @@ import { FaSadTear } from 'react-icons/fa';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa6';
 import { CgSandClock } from 'react-icons/cg';
 import { CiNoWaitingSign } from 'react-icons/ci';
+import { Button } from '@components/ui/button';
 
 interface CarouselSectionProps {
   teamId: number;
@@ -61,14 +62,15 @@ const ArrowButton = ({
   const Icon = direction === 'left' ? FaChevronLeft : FaChevronRight;
 
   return (
-    <button
+    <Button
+      variant="unstyled"
       type="button"
       aria-label={direction === 'left' ? '이전 프로젝트 자료' : '다음 프로젝트 자료'}
       onClick={onClick}
-      className={`${className} hover:text-mainGreen hover:bg-subGreen/20 focus-visible:outline-mainGreen flex min-h-11 min-w-11 items-center justify-center text-gray-500 focus-visible:outline-2 focus-visible:outline-offset-2`}
+      className={`${className} hover:text-mainGreen hover:bg-subGreen/20 flex min-h-11 min-w-11 items-center justify-center text-gray-500 [--button-accent:var(--color-mainGreen)]`}
     >
       <Icon aria-hidden size={size} className="p-2 transition-colors duration-200 ease-in-out" />
-    </button>
+    </Button>
   );
 };
 
@@ -83,19 +85,20 @@ const IndicatorDots = ({
 }) => (
   <>
     {Array.from({ length: count }).map((_, index) => (
-      <button
+      <Button
+        variant="unstyled"
         key={index}
         type="button"
         aria-label={`${index + 1}번째 프로젝트 자료`}
         aria-current={currentIndex === index ? 'true' : undefined}
         onClick={() => onClick(index)}
-        className="focus-visible:outline-mainGreen flex h-11 w-8 items-center justify-center rounded-full focus-visible:outline-2"
+        className="flex h-11 w-8 items-center justify-center rounded-full [--button-accent:var(--color-mainGreen)]"
       >
         <span
           aria-hidden
           className={`h-2 w-2 rounded-full ${currentIndex === index ? 'bg-mainGreen' : 'bg-lightGray'}`}
         />
-      </button>
+      </Button>
     ))}
   </>
 );

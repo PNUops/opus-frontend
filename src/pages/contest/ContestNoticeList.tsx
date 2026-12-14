@@ -9,6 +9,7 @@ import { contestNoticeOption } from '@queries/notices';
 import type { NoticeListDto } from '@dto/noticeDto';
 import { NoticeNewIndicator } from '@components/notice';
 import { getNoticePath, isRecentNotice } from '@utils/notice';
+import { Button } from '@components/ui/button';
 
 const ContestNoticeList = () => {
   const contestId = useContestIdOrRedirect();
@@ -55,12 +56,13 @@ const ContestNoticeList = () => {
               </div>
             </div>
 
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               aria-expanded={isExpanded}
               aria-controls="contest-additional-notices"
               onClick={() => setIsExpanded((expanded) => !expanded)}
-              className="text-midGray hover:text-mainBlue focus-visible:ring-mainBlue mt-1 inline-flex items-center gap-1 rounded-sm px-1.5 py-1.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className="text-midGray hover:text-mainBlue mt-1 inline-flex items-center gap-1 rounded-sm px-1.5 py-1.5 text-xs font-semibold"
             >
               {isExpanded ? '접기' : `공지 ${hiddenNoticeCount}개 더보기`}
               {!isExpanded && hasHiddenNewNotice && (
@@ -72,7 +74,7 @@ const ContestNoticeList = () => {
                   isExpanded ? 'rotate-180' : ''
                 }`}
               />
-            </button>
+            </Button>
           </>
         )}
       </div>
@@ -156,14 +158,15 @@ export const ContestNoticeListError = ({ resetErrorBoundary }: FallbackProps) =>
     </header>
     <div className="flex min-h-11 items-center justify-between gap-3 px-1 py-2 sm:px-2">
       <p className="text-midGray text-xs">공지사항을 불러오지 못했습니다.</p>
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         onClick={resetErrorBoundary}
-        className="text-midGray hover:text-mainBlue focus-visible:ring-mainBlue inline-flex shrink-0 items-center gap-1 rounded-sm px-1.5 py-1 text-xs font-semibold focus-visible:ring-2 focus-visible:outline-none"
+        className="text-midGray hover:text-mainBlue inline-flex shrink-0 items-center gap-1 rounded-sm px-1.5 py-1 text-xs font-semibold"
       >
         <RotateCcw aria-hidden="true" className="size-3" />
         다시 시도
-      </button>
+      </Button>
     </div>
   </section>
 );

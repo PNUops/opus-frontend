@@ -315,6 +315,7 @@ function createAdvisor() {
   const load = createLoader({
     react,
     'react/jsx-runtime': { jsx, jsxs: jsx },
+    '@components/ui/button': { Button: 'button' },
     'react-router-dom': {
       useParams: () => ({ contestId: ctx.contest }),
       useSearchParams: () => [new URLSearchParams(ctx.search)],

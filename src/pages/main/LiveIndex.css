@@ -21,7 +21,6 @@
   border: 1px solid rgba(229, 240, 252, 0.48);
   border-radius: 999px;
   background: #06172f;
-  box-shadow: 0 8px 24px rgba(0, 10, 31, 0.24);
   color: var(--opus-home-ink);
   cursor: pointer;
   font-size: 0.76rem;
@@ -29,6 +28,7 @@
   transition:
     border-color 180ms ease,
     color 180ms ease,
+    box-shadow 300ms ease-in-out,
     transform 180ms ease;
 }
 
@@ -37,14 +37,6 @@
   border-color: var(--opus-home-cyan);
   color: var(--opus-home-cyan);
   transform: translateY(-2px);
-}
-
-.opus-live-index-trigger:focus-visible,
-.opus-live-index__back:focus-visible,
-.opus-live-metric:focus-visible,
-.opus-live-index--error button:focus-visible {
-  outline: 2px solid var(--opus-home-cyan);
-  outline-offset: 3px;
 }
 
 .opus-live-index-trigger:disabled,
@@ -82,7 +74,8 @@
   font-weight: 720;
   transition:
     border-color 180ms ease,
-    color 180ms ease;
+    color 180ms ease,
+    box-shadow 300ms ease-in-out;
 }
 
 .opus-live-index__back:hover,
@@ -259,6 +252,7 @@
   transition:
     border-color 180ms ease,
     background-color 180ms ease,
+    box-shadow 300ms ease-in-out,
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 

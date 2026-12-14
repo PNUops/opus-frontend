@@ -1,41 +1,27 @@
 import { useState } from 'react';
-import { isPNUEmail } from '@utils/email';
-import { isValidPassword } from '@utils/password';
+import { getRequiredInputError } from '@utils/requiredInput';
+import { getPasswordFormErrors, initialPasswordFormState, type PasswordFormState } from '../auth/passwordForm';
 
-interface SignUpFormState {
+export interface SignUpFormState extends PasswordFormState {
   name: string;
   studentNumber: string;
-  email: string;
-  isEmailVerified: boolean;
-  password: string;
-  passwordConfirm: string;
 }
-type SignUpField = Exclude<keyof SignUpFormState, 'isEmailVerified'>;
+const SIGN_UP_FIELDS = ['name', 'studentNumber', 'email', 'password', 'passwordConfirm'] as const;
+type SignUpField = (typeof SIGN_UP_FIELDS)[number];
 type SignUpFormError = Partial<Record<SignUpField, string>>;
 
 const initialFormState: SignUpFormState = {
   name: '',
   studentNumber: '',
-  email: '',
-  isEmailVerified: false,
-  password: '',
-  passwordConfirm: '',
+  ...initialPasswordFormState,
 };
 
-const REQUIRED_FIELD_MESSAGE = '필수 입력 항목입니다.';
-
 const getErrors = (formState: SignUpFormState, requireEmailVerification = true): SignUpFormError => {
-  const errors: SignUpFormError = {};
-  if (!formState.name.trim()) errors.name = REQUIRED_FIELD_MESSAGE;
-  if (!formState.studentNumber.trim()) errors.studentNumber = REQUIRED_FIELD_MESSAGE;
-  if (!formState.email.trim()) errors.email = REQUIRED_FIELD_MESSAGE;
-  else if (!isPNUEmail(formState.email)) errors.email = '부산대학교 이메일(@pusan.ac.kr)이 아닙니다.';
-  else if (requireEmailVerification && !formState.isEmailVerified) errors.email = '이메일 인증이 필요합니다.';
-  if (!formState.password.trim()) errors.password = REQUIRED_FIELD_MESSAGE;
-  else if (!isValidPassword(formState.password))
-    errors.password = '8~16자, 영어, 숫자, 특수문자(@$!%*#?&~)를 포함하여야 합니다.';
-  if (!formState.passwordConfirm.trim()) errors.passwordConfirm = REQUIRED_FIELD_MESSAGE;
-  else if (formState.password !== formState.passwordConfirm) errors.passwordConfirm = '비밀번호가 일치하지 않습니다.';
+  const errors: SignUpFormError = getPasswordFormErrors(formState, requireEmailVerification);
+  for (const field of ['name', 'studentNumber'] as const) {
+    const requiredError = getRequiredInputError(formState[field]);
+    if (requiredError) errors[field] = requiredError;
+  }
   return errors;
 };
 
@@ -43,12 +29,12 @@ export const useSignUpFormState = () => {
   const [formState, setFormState] = useState(initialFormState);
   const [editedFields, setEditedFields] = useState<Partial<Record<SignUpField, boolean>>>({});
   const [touchedFields, setTouchedFields] = useState<Partial<Record<SignUpField, boolean>>>({});
-  const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [submittedFields, setSubmittedFields] = useState<Partial<Record<SignUpField, boolean>>>({});
 
-  const errors = getErrors(formState, hasSubmitted);
+  const errors = getErrors(formState, Boolean(submittedFields.email));
   const formError: SignUpFormError = {};
-  for (const field of Object.keys(errors) as SignUpField[]) {
-    if (hasSubmitted || touchedFields[field]) formError[field] = errors[field];
+  for (const field of SIGN_UP_FIELDS) {
+    if (errors[field] && (submittedFields[field] || touchedFields[field])) formError[field] = errors[field];
   }
 
   const updateField = <K extends keyof SignUpFormState>(key: K, value: SignUpFormState[K]) => {
@@ -66,9 +52,10 @@ export const useSignUpFormState = () => {
     setTouchedFields((prev) => ({ ...prev, [field]: true }));
   };
 
-  const validate = () => {
-    setHasSubmitted(true);
-    return Object.keys(getErrors(formState)).length === 0;
+  const validate = (fields: readonly SignUpField[] = SIGN_UP_FIELDS) => {
+    setSubmittedFields((prev) => ({ ...prev, ...Object.fromEntries(fields.map((field) => [field, true])) }));
+    const errors = getErrors(formState);
+    return fields.every((field) => !errors[field]);
   };
 
   return {

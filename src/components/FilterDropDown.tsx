@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FaChevronDown, FaCheck } from 'react-icons/fa6';
 import { cn } from '@utils/classname';
+import { Button } from '@components/ui/button';
 
 type Option<T extends string = string> = {
   label: string;
@@ -36,22 +37,24 @@ const FilterDropDown = <T extends string = string>({
 
   const triggerClass = isSelect
     ? cn(
-        'flex h-9 w-fit min-w-[140px] items-center justify-between gap-2 rounded-md border px-3 text-sm font-medium transition-colors',
+        'flex h-9 w-fit min-w-[140px] items-center justify-between gap-2 rounded-md border px-3 text-sm font-medium',
         isActive ? 'border-mainBlue text-mainBlue' : 'border-lightGray text-darkGray hover:bg-gray-50',
         className,
       )
     : cn(
-        'flex w-fit items-center gap-1 rounded-sm px-2 py-1 text-sm font-medium transition-colors',
-        isActive ? 'bg-mainBlue text-white hover:bg-sky-800' : 'bg-whiteGray hover:bg-lightGray text-black',
+        'flex w-fit items-center gap-1 rounded-sm px-2 py-1 text-sm font-medium',
+        isActive
+          ? 'bg-mainBlue text-white hover:bg-sky-800 [--button-accent:var(--color-mainBlue)]'
+          : 'bg-whiteGray hover:bg-lightGray text-black',
         className,
       );
 
   return (
     <div className="relative flex w-fit flex-col">
-      <button className={triggerClass} onClick={() => setIsOpen(!isOpen)}>
+      <Button variant="unstyled" className={triggerClass} onClick={() => setIsOpen(!isOpen)}>
         <p className="max-w-40 overflow-hidden text-ellipsis whitespace-nowrap">{label}</p>
         <FaChevronDown className="size-3 shrink-0" />
-      </button>
+      </Button>
       {isOpen && (
         <div className={cn('absolute top-full left-0 z-10 mt-1', isSelect && 'w-full min-w-[140px]')}>
           {isSelect ? (
@@ -59,7 +62,8 @@ const FilterDropDown = <T extends string = string>({
               {safeOptions.map((opt, idx) => {
                 const isChecked = (safeValue === '' && opt.value === '' && idx === 0) || opt.value === safeValue;
                 return (
-                  <button
+                  <Button
+                    variant="unstyled"
                     key={opt.value}
                     className="hover:bg-whiteGray flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left text-sm whitespace-nowrap"
                     onClick={() => {
@@ -69,7 +73,7 @@ const FilterDropDown = <T extends string = string>({
                   >
                     <FaCheck className={cn('text-mainBlue size-3 shrink-0', !isChecked && 'invisible')} />
                     <span className="flex-1">{opt.label}</span>
-                  </button>
+                  </Button>
                 );
               })}
             </div>
@@ -78,7 +82,8 @@ const FilterDropDown = <T extends string = string>({
               {safeOptions.map((opt, idx) => {
                 const isChecked = (safeValue === '' && opt.value === '' && idx === 0) || opt.value === safeValue;
                 return (
-                  <button
+                  <Button
+                    variant="unstyled"
                     key={opt.value}
                     className="hover:bg-lightGray flex w-full items-center gap-2 rounded-sm px-2 py-1 text-left text-sm whitespace-nowrap"
                     onClick={() => {
@@ -88,7 +93,7 @@ const FilterDropDown = <T extends string = string>({
                   >
                     {isChecked && <FaCheck className="size-3" />}
                     <p className="w-full text-right">{opt.label}</p>
-                  </button>
+                  </Button>
                 );
               })}
             </div>

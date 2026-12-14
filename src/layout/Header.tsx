@@ -10,7 +10,7 @@ import { PiChalkboardTeacher } from 'react-icons/pi';
 import ContestNavigation from './ContestNavigation';
 import ProfileButton from './ProfileButton';
 import NotificationOverlay from './NotificationOverlay';
-import Button from '@components/Button';
+import { Button } from '@components/ui/button';
 import ProfileAvatar from '@components/ProfileAvatar';
 import { myProfileImageOption } from '@queries/me';
 import { notificationOption } from '@queries/notification';
@@ -46,11 +46,11 @@ interface ProfileMenuButtonProps {
 
 const ProfileMenuButton = ({ icon, children, onClick, rightContent }: ProfileMenuButtonProps) => {
   return (
-    <button type="button" role="menuitem" className={profileMenuItemClass} onClick={onClick}>
+    <Button variant="unstyled" type="button" role="menuitem" className={profileMenuItemClass} onClick={onClick}>
       {icon}
       <span>{children}</span>
       {rightContent && <span className="ml-auto shrink-0">{rightContent}</span>}
-    </button>
+    </Button>
   );
 };
 
@@ -283,11 +283,13 @@ const Header = () => {
             </NotificationOverlay>
           ) : (
             <Button
+              type="button"
+              variant="outline"
               onClick={isSignedIn ? handleSignout : () => navigate('/signin', { viewTransition: isHomeRoute })}
-              className={`rounded-full border text-sm text-nowrap hover:cursor-pointer ${
+              className={`h-auto cursor-pointer rounded-full bg-transparent font-normal shadow-none ${
                 isHomeRoute
-                  ? 'border-white/45 text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#45d6ec] focus-visible:outline-none'
-                  : 'border-lightGray text-black'
+                  ? 'border-white/45 text-white [--button-accent:#45d6ec] hover:bg-white/10 hover:text-white focus-visible:ring-offset-0'
+                  : 'text-black hover:bg-gray-50 hover:text-black'
               }`}
             >
               로그인 / 회원가입

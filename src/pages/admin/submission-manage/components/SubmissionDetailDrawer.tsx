@@ -5,6 +5,7 @@ import type { SubmissionDetailResponseDto, SubmissionFileResponseDto } from '@dt
 
 import { formatFileSize } from '../utils/format';
 import { SubmissionTeamSummary } from './SubmissionTeamSummary';
+import { Button } from '@components/ui/button';
 
 interface SubmissionDetailDrawerProps {
   detail: SubmissionDetailResponseDto;
@@ -18,13 +19,14 @@ export const SubmissionDetailDrawer = ({ detail, onViewFeedbacks, onDownloadFile
       {/* 헤더 */}
       <div className="border-lightGray flex items-center gap-2 border-b px-5 py-4">
         <SheetClose asChild>
-          <button
+          <Button
+            variant="unstyled"
             type="button"
             aria-label="닫기"
-            className="hover:bg-whiteGray focus-visible:outline-mainBlue flex size-11 shrink-0 items-center justify-center rounded-md text-neutral-600 focus-visible:outline-2"
+            className="hover:bg-whiteGray flex size-11 shrink-0 items-center justify-center rounded-md text-neutral-600"
           >
             <PanelRightClose size={20} />
-          </button>
+          </Button>
         </SheetClose>
         <SheetTitle className="text-base font-semibold">제출 상세보기</SheetTitle>
       </div>
@@ -41,16 +43,17 @@ export const SubmissionDetailDrawer = ({ detail, onViewFeedbacks, onDownloadFile
           </h4>
           <div className="flex flex-col">
             {detail.files.map((file) => (
-              <button
+              <Button
+                variant="unstyled"
                 key={file.fileId}
                 type="button"
                 onClick={() => onDownloadFile(file)}
-                className="hover:bg-whiteGray flex items-center gap-3 rounded-md py-2 text-left transition-colors"
+                className="hover:bg-whiteGray flex items-center gap-3 rounded-md py-2 text-left"
               >
                 <FileText size={18} className="shrink-0 text-neutral-600" />
                 <span className="text-darkGray min-w-0 flex-1 text-sm break-words">{file.fileName}</span>
                 <span className="shrink-0 text-xs text-neutral-600">{formatFileSize(file.fileSize)}</span>
-              </button>
+              </Button>
             ))}
           </div>
         </section>
@@ -61,13 +64,14 @@ export const SubmissionDetailDrawer = ({ detail, onViewFeedbacks, onDownloadFile
             피드백
             <span className="text-mainBlue">{detail.feedbackCount}</span>
           </h4>
-          <button
+          <Button
+            variant="unstyled"
             type="button"
             onClick={onViewFeedbacks}
-            className="border-mainBlue text-mainBlue rounded-md border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-blue-50"
+            className="border-mainBlue text-mainBlue rounded-md border px-3 py-1.5 text-sm font-medium hover:bg-blue-50"
           >
             피드백 보기
-          </button>
+          </Button>
         </section>
       </div>
     </div>

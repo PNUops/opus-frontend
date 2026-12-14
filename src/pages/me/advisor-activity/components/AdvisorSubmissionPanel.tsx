@@ -9,6 +9,7 @@ import { getFeedbackStatusLabel } from '../utils/format';
 import { AdvisorFeedbackEditor } from './AdvisorFeedbackEditor';
 import { AdvisorFileList } from './AdvisorFileList';
 import { AdvisorStatusBadge } from './AdvisorStatusBadge';
+import { Button } from '@components/ui/button';
 
 interface AdvisorSubmissionPanelProps {
   isLoading?: boolean;
@@ -71,14 +72,15 @@ export const AdvisorSubmissionPanel = ({
             const selected = submission.submissionId === selectedSubmissionId;
             return (
               <li key={submission.submissionId}>
-                <button
+                <Button
+                  variant="unstyled"
                   type="button"
                   onClick={() => onSelectSubmission(submission.submissionId)}
                   aria-label={`${submission.submissionItemName} 선택`}
                   aria-pressed={selected}
                   aria-controls={detailsId}
                   className={cn(
-                    'focus-visible:outline-mainBlue flex min-h-20 w-full items-center gap-2 rounded-md px-3 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2',
+                    'flex min-h-20 w-full items-center gap-2 rounded-md px-3 py-3 text-left focus-visible:ring-offset-0 focus-visible:ring-inset',
                     selected ? 'bg-whiteGray text-mainBlue' : 'hover:bg-whiteGray text-neutral-800',
                   )}
                 >
@@ -89,7 +91,7 @@ export const AdvisorSubmissionPanel = ({
                     <AdvisorStatusBadge status={submission.feedbackStatus} />
                   </span>
                   <ChevronRight size={16} aria-hidden className={cn('shrink-0', !selected && 'invisible')} />
-                </button>
+                </Button>
               </li>
             );
           })}

@@ -10,7 +10,7 @@ const Select = ({
     <div className="relative inline-block">
       <select
         className={cn(
-          'border-subGreen cursor-pointer appearance-none rounded border-b-2 bg-white px-4 py-2 pr-10 text-nowrap focus:outline-none',
+          'border-subGreen focus-visible:outline-mainGreen cursor-pointer appearance-none rounded border-b-2 bg-white px-4 py-2 pr-10 text-nowrap outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-solid',
           className,
         )}
         {...rest}

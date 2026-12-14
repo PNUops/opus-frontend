@@ -14,6 +14,7 @@ import { submissionDownloadsOption } from '@queries/submission';
 import { downloadFromResponse } from '@utils/download';
 import { getApiErrorMessage } from '@utils/error';
 import type { SubmissionArchiveResponseDto, SubmissionDownloadTargetDto } from '@dto/submissionDto';
+import { Button } from '@components/ui/button';
 
 const rowKey = (archive: SubmissionArchiveResponseDto) => `${archive.submissionTypeId}-${archive.trackId}`;
 
@@ -151,14 +152,15 @@ export const SubmissionDownloadTab = () => {
               options={trackOptions}
               onChange={setTrackFilter}
             />
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               onClick={handleReset}
               aria-label="필터 초기화"
-              className="border-lightGray hover:bg-whiteGray focus-visible:outline-mainBlue flex size-11 items-center justify-center rounded-md border text-neutral-600 transition-colors focus-visible:outline-2"
+              className="border-lightGray hover:bg-whiteGray flex size-11 items-center justify-center rounded-md border text-neutral-600"
             >
               <RefreshCw size={16} />
-            </button>
+            </Button>
           </AdminMobileFilters>
         </div>
         <AdminActionButton

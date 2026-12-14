@@ -7,6 +7,7 @@ import { PosterResult } from '@apis/projectEditor';
 import { useImageObjectUrl } from '@hooks/useImageBlob';
 import { useToast } from '@hooks/useToast';
 import { imageValidator } from '@utils/image';
+import { Button } from '@components/ui/button';
 
 interface PosterUploaderSectionProps {
   poster: PosterResult | File | undefined;
@@ -115,13 +116,14 @@ const PosterUploaderSection = ({
         <div className="border-lightGray relative h-[260px] w-[160px] overflow-hidden rounded border bg-white">
           {renderContent()}
           {poster && (
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               onClick={handleRemove}
               className="border-lightGray bg-whiteGray absolute top-2 right-2 rounded-full border p-1"
             >
               <FiX size={13} className="text-midGray" />
-            </button>
+            </Button>
           )}
         </div>
         <label className="text-mainGreen bg-subGreen inline-flex w-fit cursor-pointer rounded-full px-4 py-2 text-xs font-bold hover:bg-emerald-100">

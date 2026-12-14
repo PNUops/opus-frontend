@@ -29,6 +29,7 @@ import type {
 import type { SubmissionFormValues } from '../types/submission';
 import { AllowLateBadge, OperationStatusBadge } from './SubmissionBadges';
 import { SubmissionFormModal } from './SubmissionFormModal';
+import { Button } from '@components/ui/button';
 
 type ModalState = { mode: 'create' } | { mode: 'edit'; item: SubmissionItemResponseDto } | null;
 
@@ -193,13 +194,14 @@ export const SubmissionSettingTab = ({ onViewStatus }: SubmissionSettingTabProps
         ]}
         actions={(submission) => (
           <>
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               onClick={() => onViewStatus(submission.name)}
-              className="border-mainBlue text-mainBlue min-h-11 rounded-md border px-3 py-2 text-xs font-medium whitespace-nowrap hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="border-mainBlue text-mainBlue min-h-11 rounded-md border px-3 py-2 text-xs font-medium whitespace-nowrap hover:bg-blue-50"
             >
               제출 현황 보기
-            </button>
+            </Button>
             <AdminPopoverMenu>
               <AdminPopoverEditButton onEdit={() => handleEdit(submission)} />
               <AdminPopoverDeleteButton

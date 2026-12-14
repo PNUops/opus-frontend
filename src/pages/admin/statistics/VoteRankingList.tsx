@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import type { VoteReportRankingDto } from '@dto/voteReportDto';
 import { cn } from '@utils/classname';
+import { Button } from '@components/ui/button';
 
 const RankingItem = ({ item }: { item: VoteReportRankingDto }) => {
   const [expanded, setExpanded] = useState(false);
@@ -39,15 +40,16 @@ const RankingItem = ({ item }: { item: VoteReportRankingDto }) => {
         {item.voteCount.toLocaleString('ko-KR')}표
       </p>
       {hasLongName && (
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           aria-expanded={expanded}
           aria-controls={`${namesId} ${trackId}`}
           onClick={() => setExpanded((value) => !value)}
-          className="text-mainBlue focus-visible:outline-mainBlue col-start-2 row-start-3 min-h-11 justify-self-start text-left text-xs underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 sm:row-start-2"
+          className="text-mainBlue col-start-2 row-start-3 min-h-11 justify-self-start text-left text-xs underline underline-offset-4 sm:row-start-2"
         >
           {expanded ? '이름 접기' : '전체 이름 보기'}
-        </button>
+        </Button>
       )}
     </li>
   );

@@ -7,6 +7,7 @@ import { adminContestSidebarSections, type AdminContestSidebarSection } from '@c
 import { cn } from '@utils/classname';
 import { contestsOption } from '@queries/contest';
 import AdminContestSelect from './AdminContestSelect';
+import { Button } from '@components/ui/button';
 
 interface AdminContestSidebarProps {
   contestId: number;
@@ -89,10 +90,11 @@ const AdminContestSidebarSection = ({
   section,
 }: AdminContestSidebarSectionProps) => (
   <section onMouseEnter={onOpen} onMouseLeave={onClose}>
-    <button
+    <Button
+      variant="unstyled"
       type="button"
       className={cn(
-        'flex min-h-11 w-full items-center justify-between px-5 text-left text-[13px] transition-colors lg:min-h-10',
+        'flex min-h-11 w-full items-center justify-between px-5 text-left text-[13px] lg:min-h-10',
         isActive ? 'text-mainBlue' : 'hover:bg-mainBlue/5 hover:text-gray-700',
       )}
       aria-expanded={isOpen}
@@ -103,7 +105,7 @@ const AdminContestSidebarSection = ({
         className={cn('h-4 w-4 transition-transform duration-200', isOpen && 'rotate-180')}
         strokeWidth={1.8}
       />
-    </button>
+    </Button>
 
     <div
       className={cn(

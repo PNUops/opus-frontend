@@ -1,4 +1,5 @@
 import React from 'react';
+import { Button } from '@components/ui/button';
 
 export const EditorDetailSkeleton = () => {
   return (
@@ -50,9 +51,12 @@ export const EditorDetailSkeleton = () => {
 export const EditorMenuSkeleton = () => {
   return (
     <div className="relative w-full max-w-sm text-sm">
-      <button className="border-subGreen flex w-full animate-pulse items-center justify-between border-b-2 bg-gray-200 p-4 text-left">
+      <Button
+        variant="unstyled"
+        className="border-subGreen flex w-full animate-pulse items-center justify-between border-b-2 bg-gray-200 p-4 text-left"
+      >
         <div className="h-4 w-32 rounded bg-gray-300"></div>
-      </button>
+      </Button>
     </div>
   );
 };

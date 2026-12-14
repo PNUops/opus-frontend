@@ -443,13 +443,10 @@ html {
   cursor: pointer;
   transform: perspective(800px) rotateX(var(--mascot-tilt-x)) rotateY(var(--mascot-tilt-y));
   transform-style: preserve-3d;
-  transition: transform 140ms ease-out;
+  transition:
+    transform 140ms ease-out,
+    box-shadow 300ms ease-in-out;
   -webkit-tap-highlight-color: transparent;
-}
-
-.opus-mascot:focus-visible {
-  outline: 2px solid var(--opus-home-cyan);
-  outline-offset: 5px;
 }
 
 .opus-mascot__entrance,

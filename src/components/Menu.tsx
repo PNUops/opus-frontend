@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { FaChevronDown } from 'react-icons/fa';
 
 import { useOutsideClick } from '@hooks/useOutsideClick';
+import { Button } from '@components/ui/button';
 
 export type MenuValue = number | string;
 
@@ -54,14 +55,15 @@ const Menu = <T extends MenuValue>({
 
   return (
     <div className="text-exsm relative w-full max-w-sm sm:text-sm">
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         className="border-lightGray focus:ring-subGreen focus:border-mainGreen flex w-full items-center justify-between rounded border px-5 py-3 text-left duration-150 hover:cursor-pointer focus:outline-none"
         onClick={() => setIsOpen((prev) => !prev)}
       >
         <span className={selected ? '' : 'text-midGray'}>{selected?.label ?? placeholder}</span>
         <FaChevronDown className={`${isOpen ? 'text-mainGreen' : 'text-lightGray'}`} />
-      </button>
+      </Button>
 
       {isOpen && (
         <ul

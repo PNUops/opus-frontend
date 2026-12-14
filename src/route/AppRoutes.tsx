@@ -53,6 +53,15 @@ const AppRoutes = () =>
       element: <MainLayout />,
       children: [
         { index: true, element: <MainPage />, handle: { layout: { background: 'dark' } } },
+        ...(import.meta.env.DEV
+          ? [
+              {
+                path: 'dev/buttons',
+                lazy: async () => ({ Component: (await import('@pages/dev/ButtonPreviewPage')).default }),
+                handle: { layout: { showHeader: false, showFooter: false } },
+              },
+            ]
+          : []),
         {
           element: <FullContainerLayout />,
           children: [{ path: 'contest/:contestId', element: <ContestPage /> }],
@@ -63,13 +72,14 @@ const AppRoutes = () =>
           children: [
             { path: 'signin', element: <SignInPage /> },
             { path: 'signup', element: <SignUpPage /> },
+            { path: 'find', element: <FindPage /> },
           ],
         },
         {
           element: <FullContainerLayout />,
           children: [
             { path: 'contest/:contestId/teams/edit/:teamId', element: <ProjectEditPage /> },
-            { path: 'find', element: <FindPage /> },
+
             { path: 'oauth/callback', element: <OAuthCallback /> },
             {
               path: 'invitations/:token',

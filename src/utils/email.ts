@@ -1,3 +1,5 @@
+export const INVALID_PNU_EMAIL_MESSAGE = '부산대학교 이메일(@pusan.ac.kr)이 아닙니다.';
+
 /**
  * 입력 문자열이 부산대 이메일 형식인지 검사하는 함수
  * 부산대 이메일 형식은 @pusan.ac.kr로 끝나야 하며,

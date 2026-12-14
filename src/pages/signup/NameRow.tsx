@@ -11,15 +11,16 @@ interface Props {
 
 const NameRow = ({ value, setValue, error, onBlur }: Props) => {
   return (
-    <AuthField id="signup-name" label="이름" error={error}>
+    <AuthField id="signup-name" error={error}>
       <Input
         id="signup-name"
         name="name"
         autoComplete="name"
-        aria-required="true"
+        required
         aria-invalid={Boolean(error)}
         aria-describedby={error ? 'signup-name-error' : undefined}
         className={authInputClass}
+        placeholder="이름"
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onBlur={onBlur}

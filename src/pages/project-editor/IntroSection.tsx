@@ -1,4 +1,5 @@
 import React from 'react';
+import Input from '@components/Input';
 
 import { TeamMember } from '@dto/projectViewerDto';
 
@@ -47,12 +48,13 @@ const IntroSection = ({
           <span className="w-full text-nowrap">프로젝트명</span>
         </div>
         <div className="flex flex-1 flex-col">
-          <input
+          <Input
+            color="mainGreen"
             type="text"
             value={projectName}
             onChange={(e) => setProjectName(e.target.value)}
             placeholder="프로젝트 이름을 입력해주세요."
-            className="placeholder-lightGray border-lightGray focus:border-mainGreen w-full truncate rounded border px-5 py-3 text-black duration-300 ease-in-out focus:outline-none"
+            className="placeholder-lightGray truncate rounded px-5 py-3 text-black"
           />
         </div>
       </div>
@@ -63,12 +65,13 @@ const IntroSection = ({
           <span className="w-full">지도교수명</span>
         </div>
         <div className="flex flex-1 flex-col">
-          <input
+          <Input
+            color="mainGreen"
             type="text"
             value={professorName}
             onChange={(e) => setProfessorName(e.target.value)}
             placeholder="지도교수 이름을 입력해주세요."
-            className="placeholder-lightGray border-lightGray focus:border-mainGreen w-full truncate rounded border px-5 py-3 text-black duration-300 ease-in-out focus:outline-none"
+            className="placeholder-lightGray truncate rounded px-5 py-3 text-black"
           />
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { FaAward } from 'react-icons/fa6';
 import { FiX } from 'react-icons/fi';
 import { useAdminUi } from '@components/admin/AdminUiContext';
+import { Button } from '@components/ui/button';
 
 interface AwardTagProps {
   awardName: string;
@@ -24,25 +25,27 @@ const AwardTag = ({ awardName, awardColor, onClick, onRemove }: AwardTagProps) =
         style={{ borderLeftColor: awardColor }}
       >
         {onClick ? (
-          <button
+          <Button
+            variant="unstyled"
             type="button"
             onClick={onClick}
-            className="hover:bg-whiteGray focus-visible:outline-mainBlue inline-flex min-h-9 min-w-0 items-center gap-1.5 rounded-sm px-2 py-1 focus-visible:outline-2"
+            className="hover:bg-whiteGray inline-flex min-h-9 min-w-0 items-center gap-1.5 rounded-sm px-2 py-1"
           >
             {label}
-          </button>
+          </Button>
         ) : (
           <span className="inline-flex min-w-0 items-center gap-1.5 px-2 py-1">{label}</span>
         )}
         {onRemove && (
-          <button
+          <Button
+            variant="unstyled"
             type="button"
             aria-label={`${awardName} 삭제`}
             onClick={onRemove}
-            className="hover:bg-whiteGray focus-visible:outline-mainBlue flex size-8 shrink-0 items-center justify-center rounded-sm text-neutral-600 focus-visible:outline-2"
+            className="hover:bg-whiteGray flex size-8 shrink-0 items-center justify-center rounded-sm text-neutral-600"
           >
             <FiX size={16} aria-hidden />
-          </button>
+          </Button>
         )}
       </span>
     );
@@ -65,7 +68,8 @@ const AwardTag = ({ awardName, awardColor, onClick, onRemove }: AwardTagProps) =
         {awardName}
       </span>
       {onRemove && (
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           onClick={(e) => {
             e.stopPropagation();
@@ -76,7 +80,7 @@ const AwardTag = ({ awardName, awardColor, onClick, onRemove }: AwardTagProps) =
           className="ml-2 shrink-0 rounded-full bg-white/40 p-1 text-white outline-none hover:bg-white/70"
         >
           <FiX size={15} className="hover:cursor-pointer" />
-        </button>
+        </Button>
       )}
     </span>
   );
