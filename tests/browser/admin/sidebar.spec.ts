@@ -122,7 +122,7 @@ for (const width of [350, 1023]) {
     await trigger.click();
     const navigation = page.getByRole('dialog', { name: '관리자 메뉴' });
     await expect(page.getByRole('combobox', { name: '관리할 대회' })).toBeVisible();
-    await expect(navigation.getByRole('link', { name: '계정 관리' })).toBeVisible();
+    await expect(navigation.getByRole('link', { name: '계정 관리' })).toHaveCount(0);
     await expect(navigation.getByRole('link', { name: '외부멘토 초대', exact: true })).toBeVisible();
     await expect(navigation.getByRole('link', { name: '프로젝트 관리', exact: true })).toHaveAttribute(
       'aria-current',
@@ -157,14 +157,19 @@ test('모바일 관리자 화면에는 로고와 관리 메뉴 진입점이 한 
   await expect(page.getByRole('button', { name: '관리자 메뉴 열기' })).toHaveCount(1);
 });
 
-test('대회 내부의 데스크톱 사이드바에서도 전역 계정 관리로 이동할 수 있다', async ({ page }) => {
+test('대회 내부에서는 대시보드와 외부멘토 초대만 전역 메뉴에 남긴다', async ({ page }) => {
   await page.goto('/admin/contest/1/projects');
   await expectMswReady(page);
   const sidebar = page.getByRole('complementary', { name: '관리자 사이드 내비게이션' });
   await expect(sidebar.getByRole('link', { name: '외부멘토 초대', exact: true })).toBeVisible();
-  await sidebar.getByRole('link', { name: '계정 관리' }).click();
-  await expect(page).toHaveURL('/admin/accounts');
-  await expect(page.getByRole('heading', { name: '계정 관리', exact: true })).toBeVisible();
+  await expect(sidebar.getByRole('link', { name: '대시보드', exact: true })).toBeVisible();
+  await expect(sidebar.getByRole('combobox', { name: '관리할 대회' })).toBeVisible();
+  for (const name of ['대회 카테고리', '대회 목록', '계정 관리', '대표 공지사항', '서비스 정보']) {
+    await expect(sidebar.getByRole('link', { name, exact: true })).toHaveCount(0);
+  }
+  await sidebar.getByRole('link', { name: '외부멘토 초대', exact: true }).click();
+  await expect(page).toHaveURL('/admin/invitations');
+  await expect(sidebar.getByRole('link', { name: '계정 관리' })).toBeVisible();
 });
 
 test('대회 선택은 열린 관리 메뉴와 분리되어 Escape 취소와 키보드 전환을 처리한다', async ({ page }) => {
@@ -322,7 +327,7 @@ test.describe('대회 조회 중', () => {
 });
 
 test.describe('대회가 없는 경우', () => {
-  test.use({ mockModules: ['admin/sidebar', 'admin/sidebar-empty'] });
+  test.use({ mockModules: ['admin/sidebar', 'admin/sidebar-empty', 'admin/recent-activities-empty'] });
 
   test('대시보드로 이동하고 전체 관리 메뉴를 표시한다', async ({ page }) => {
     await page.goto('/admin/contest/1/projects');

@@ -3,7 +3,8 @@ import Input from '@components/Input';
 import { IoPerson } from 'react-icons/io5';
 import { AiOutlineUserDelete } from 'react-icons/ai';
 
-import Menu, { MenuOption } from '@components/Menu';
+import Menu from '@components/Menu';
+import type { SelectOption } from '@components/ui/select';
 import { RequiredFieldsDto } from '@dto/requiredFieldsDto';
 import type { FormTeamMember } from '@hooks/useProjectForm';
 import type { TeamMemberRoleType } from 'types/MemberRoleType';
@@ -37,7 +38,7 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
   const canAddLeader = totalTeamLeadersCount < MAX_LEADER;
   const canAddTeamMember = totalTeamMembersCount < MAX_TEAMMEMBERS;
 
-  const roleOptions: MenuOption<TeamMemberRoleType>[] = [];
+  const roleOptions: SelectOption<TeamMemberRoleType>[] = [];
   if (canAddTeamMember) roleOptions.push({ label: '팀원', value: 'ROLE_팀원' });
   if (canAddLeader) roleOptions.push({ label: '팀장', value: 'ROLE_팀장' });
 
@@ -86,7 +87,7 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
               variant="unstyled"
               type="button"
               onClick={handleFocusOnTeamMemberInput}
-              className="border-lightGray text-lightGray bg-whiteGray/30 hover:bg-whiteGray flex min-h-12 w-full items-center justify-between gap-3 rounded border px-4 py-3"
+              className="border-lightGray text-lightGray bg-whiteGray/30 hover:bg-whiteGray flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border px-5 py-3"
             >
               팀장 정보를 입력해주세요.
             </Button>
@@ -110,7 +111,7 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
               variant="unstyled"
               type="button"
               onClick={handleFocusOnTeamMemberInput}
-              className="border-lightGray text-lightGray bg-whiteGray/30 hover:bg-whiteGray flex min-h-12 w-full items-center justify-between gap-3 rounded border px-4 py-3"
+              className="border-lightGray text-lightGray bg-whiteGray/30 hover:bg-whiteGray flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border px-5 py-3"
             >
               팀원 정보를 입력해주세요.
             </Button>
@@ -121,14 +122,14 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
         <div className="flex w-25" />
         <div className="flex flex-1 flex-col">
           {(canAddLeader || canAddTeamMember) && (
-            <div className="border-lightGray flex w-full flex-col gap-2 rounded border p-3">
+            <div className="border-lightGray flex w-full flex-col gap-2 rounded-lg border p-3">
               <Input
                 color="mainGreen"
                 ref={memberFormRef}
                 id="team-member-name-input"
                 type="text"
                 placeholder="팀장 또는 팀원의 이름을 입력해주세요."
-                className="truncate rounded px-4 py-2.5 text-black"
+                className="truncate px-5 py-3 text-black"
                 value={newteamMemberName}
                 onChange={(e) => {
                   if (e.target.value.length <= 20) setNewteamMemberName(e.target.value);
@@ -141,7 +142,7 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
                 color="mainGreen"
                 type="text"
                 placeholder="학번을 입력해주세요."
-                className="placeholder-lightGray truncate rounded px-4 py-2.5 text-black"
+                className="truncate px-5 py-3 text-black"
                 value={newteamMemberStudentId}
                 onChange={(e) => {
                   if (/^\d{0,9}$/.test(e.target.value)) setNewteamMemberStudentId(e.target.value);
@@ -158,7 +159,7 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
                 type="button"
                 onClick={handleAddMember}
                 disabled={!newteamMemberName.trim() || !newteamMemberStudentId.trim()}
-                className={`mt-1 self-end rounded px-3 py-1.5 text-xs font-medium ${
+                className={`mt-1 self-end rounded-lg px-3 py-1.5 text-xs font-medium ${
                   newteamMemberName.trim() && newteamMemberStudentId.trim()
                     ? 'text-mainGreen bg-subGreen hover:cursor-pointer hover:bg-emerald-100'
                     : 'cursor-not-allowed bg-gray-100 text-gray-300'
@@ -190,7 +191,7 @@ const RegisteredMember = ({
   return (
     <div
       key={member.clientId}
-      className="border-lightGray bg-whiteGray/30 flex min-h-12 w-full items-center justify-between gap-3 rounded border px-4 py-3 text-black"
+      className="border-lightGray bg-whiteGray/30 flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border px-5 py-3 text-black"
     >
       <div className="flex min-w-0 items-center gap-2">
         <IoPerson className="text-mainGreen/60 shrink-0" size={17} />

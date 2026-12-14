@@ -1,3 +1,4 @@
+import { FilePickerButton } from '@components/ui/FilePickerButton';
 import { type ChangeEvent, type ReactNode, useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { MdEdit } from 'react-icons/md';
@@ -231,29 +232,24 @@ const GithubField = ({ githubUrl }: GithubFieldProps) => {
   }
 
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      onClick={() => setIsEditing(true)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          setIsEditing(true);
-        }
-      }}
-      className="w-full cursor-text rounded-md border-2 border-transparent p-1.5 text-left"
-    >
-      <span className="block min-w-0">
-        <a
-          href={githubUrl}
-          onClick={(e) => e.stopPropagation()}
-          className="max-w-full truncate font-medium text-neutral-500 hover:underline"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {githubUrl}
-        </a>
-      </span>
+    <div className="flex w-full min-w-0 items-center gap-2 rounded-md border-2 border-transparent p-1.5">
+      <a
+        href={githubUrl}
+        className="min-w-0 truncate font-medium text-neutral-500 hover:underline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {githubUrl}
+      </a>
+      <Button
+        variant="unstyled"
+        type="button"
+        aria-label="GitHub 주소 수정"
+        className="hover:text-mainGreen flex min-h-6 min-w-6 flex-1 justify-end rounded-md text-neutral-500 [--button-accent:var(--color-mainGreen)]"
+        onClick={() => setIsEditing(true)}
+      >
+        <MdEdit aria-hidden className="size-5" />
+      </Button>
     </div>
   );
 };
@@ -401,10 +397,14 @@ const ProfileImagePickerActions = ({ isPending, onDelete, onFileChange }: Profil
       >
         기본 이미지 설정
       </Button>
-      <label className="bg-mainGreen/90 hover:bg-mainGreen flex-1 cursor-pointer rounded-sm px-3 py-2 text-center text-sm text-white">
+      <FilePickerButton
+        accept="image/*"
+        onChange={onFileChange}
+        disabled={isPending}
+        className="bg-mainGreen/90 hover:bg-mainGreen flex-1 cursor-pointer rounded-sm px-3 py-2 text-center text-sm text-white [--button-accent:var(--color-mainGreen)]"
+      >
         기기에서 업로드
-        <input type="file" accept="image/*" className="hidden" onChange={onFileChange} disabled={isPending} />
-      </label>
+      </FilePickerButton>
     </div>
   );
 };

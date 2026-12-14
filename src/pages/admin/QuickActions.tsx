@@ -4,7 +4,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FileText, Megaphone, SquareList } from 'lucide-react';
 import { AdminActionButton } from '@components/admin';
 import { Dialog, DialogContent, DialogTitle } from '@components/ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select';
+import { Button } from '@components/ui/button';
+import { OptionSelect } from '@components/ui/select';
 import { postSubmissionItem } from '@apis/submission';
 import { getContestTracks } from '@apis/track';
 import { contestsOption, contestTeamOption } from '@queries/contest';
@@ -151,14 +152,15 @@ const QuickActions = () => {
                 <ul className="max-h-72 space-y-2 overflow-y-auto">
                   {contests.data.map((item) => (
                     <li key={item.contestId}>
-                      <button
+                      <Button
+                        variant="unstyled"
                         type="button"
                         onClick={() => setContest(item)}
-                        className="border-lightGray focus-visible:outline-mainBlue flex min-h-11 w-full items-center justify-between gap-3 rounded-md border px-4 py-3 text-left text-sm hover:bg-blue-50 focus-visible:outline-2"
+                        className="border-lightGray flex min-h-11 w-full items-center justify-between gap-3 rounded-md border px-4 py-3 text-left text-sm [--button-accent:var(--color-mainBlue)] hover:bg-blue-50"
                       >
                         <span>{item.contestName}</span>
                         <span className="text-mainBlue shrink-0">선택 →</span>
-                      </button>
+                      </Button>
                     </li>
                   ))}
                 </ul>
@@ -195,27 +197,14 @@ const QuickActions = () => {
               ) : contests.data.length === 0 ? (
                 <p className="text-sm">등록된 대회가 없습니다.</p>
               ) : (
-                <Select
-                  value={contest ? String(contest.contestId) : ''}
+                <OptionSelect
+                  id="quick-team-contest"
+                  placeholder="대회를 선택해 주세요"
+                  value={contest?.contestId ?? null}
                   disabled={teamPending}
-                  onValueChange={(value) =>
-                    setContest(contests.data.find((item) => String(item.contestId) === value) ?? null)
-                  }
-                >
-                  <SelectTrigger
-                    id="quick-team-contest"
-                    className="border-lightGray focus:ring-mainBlue h-11 rounded-md border bg-white px-3 text-sm text-neutral-900 shadow-none focus:ring-2 focus:ring-offset-1"
-                  >
-                    <SelectValue placeholder="대회를 선택해 주세요" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {contests.data.map((item) => (
-                      <SelectItem key={item.contestId} value={String(item.contestId)}>
-                        {item.contestName}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  options={contests.data.map((item) => ({ value: item.contestId, label: item.contestName }))}
+                  onChange={(id) => setContest(contests.data.find((item) => item.contestId === id) ?? null)}
+                />
               )}
             </div>
             <ContestTeamSetting

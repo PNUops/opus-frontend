@@ -3,11 +3,10 @@ import { AdminResponsiveList } from '@components/admin/AdminResponsiveList';
 import { AdminMobileFilters } from '@components/admin/AdminMobileFilters';
 import { ReactNode, useMemo, useState } from 'react';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import dayjs from 'dayjs';
-import { Clock, Download, Eye, MessageSquare, RefreshCw, Search, Users } from 'lucide-react';
-import type { SubmissionFileResponseDto } from '@dto/submissionDto';
+import { Download, Eye, MessageSquare, RefreshCw, Search } from 'lucide-react';
+import type { SubmissionFileResponseDto, SubmissionStatus, SubmissionStatusResponseDto } from '@dto/submissionDto';
 
-import { AdminFilterSelect as FilterDropDown } from '@components/admin/AdminFilterSelect';
+import { AdminFilterSelect } from '@components/admin/AdminFilterSelect';
 import Pagination from '@components/Pagination';
 import { Sheet, SheetContent, SheetTitle } from '@components/ui/sheet';
 import { useToast } from '@hooks/useToast';
@@ -17,9 +16,15 @@ import { getFeedbackFileDownload, getSubmissionFileDownload, getSubmissionFilesD
 import { submissionDetailOption, submissionFeedbacksOption, submissionStatusesOption } from '@queries/submission';
 import { downloadFromResponse } from '@utils/download';
 import { getApiErrorMessage } from '@utils/error';
-import { SUBMISSION_STATUS_FILTER_OPTIONS } from '@constants/submission';
-import type { SubmissionStatus, SubmissionStatusResponseDto } from '@dto/submissionDto';
+import {
+  isCompletedSubmission,
+  isMissingSubmission,
+  SUBMISSION_STATUS_FILTER_OPTIONS,
+  type SubmissionStatusFilter,
+} from '@constants/submission';
 
+import { formatDateTime } from '../utils/format';
+import { SubmissionStatusSummary } from './SubmissionStatusSummary';
 import { SubmissionStatusBadge } from './SubmissionBadges';
 import { SubmissionDetailDrawer } from './SubmissionDetailDrawer';
 import { SubmissionFeedbackDrawer } from './SubmissionFeedbackDrawer';
@@ -27,16 +32,16 @@ import { Button } from '@components/ui/button';
 
 const PAGE_SIZE = 10;
 
-type StatusFilter = SubmissionStatus | '';
+const matchesStatus = (status: SubmissionStatus, filter: SubmissionStatusFilter) => {
+  if (filter === 'COMPLETED') return isCompletedSubmission(status);
+  if (filter === 'MISSING') return isMissingSubmission(status);
+  return filter === '' || status === filter;
+};
 
-const formatDateTime = (value: string | null) => (value ? dayjs(value).format('YYYY-MM-DD HH:mm') : '-');
-
-const toNameOptions = (values: string[], placeholder: string) => [
-  { label: placeholder, value: '' },
+const toNameOptions = (values: string[], label: string, menuLabel: string) => [
+  { label, menuLabel, value: '' },
   ...[...new Set(values)].map((v) => ({ label: v, value: v })),
 ];
-
-const percent = (count: number, total: number) => (total === 0 ? 0 : Math.round((count / total) * 1000) / 10);
 
 interface SubmissionStatusTabProps {
   /** 제출물 설정 탭에서 "제출 현황 보기"로 진입 시 초기 제출물 필터 (제출물 종류명) */
@@ -47,7 +52,7 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
   const toast = useToast();
   const contestId = useContestIdOrRedirect();
   const [typeFilter, setTypeFilter] = useState(initialTypeFilter);
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('');
+  const [statusFilter, setStatusFilter] = useState<SubmissionStatusFilter>('');
   const [trackFilter, setTrackFilter] = useState('');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -102,6 +107,7 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
       toNameOptions(
         submissions.map((s) => s.submissionItemName),
         '제출 항목',
+        '전체 항목',
       ),
     [submissions],
   );
@@ -110,26 +116,17 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
       toNameOptions(
         submissions.map((s) => s.trackName),
         '분과',
+        '전체 분과',
       ),
     [submissions],
   );
-
-  const stats = useMemo(() => {
-    const total = submissions.length;
-    const submitted = submissions.filter((s) => s.status === 'SUBMITTED').length;
-    const late = submissions.filter((s) => s.status === 'LATE').length;
-    const notSubmitted = submissions.filter(
-      (s) => s.status === 'NOT_SUBMITTED' || s.status === 'NOT_SUBMITTED_AFTER_DEADLINE',
-    ).length;
-    return { total, submitted, late, notSubmitted };
-  }, [submissions]);
 
   const filtered = useMemo(
     () =>
       submissions.filter(
         (s) =>
           (typeFilter === '' || s.submissionItemName === typeFilter) &&
-          (statusFilter === '' || s.status === statusFilter) &&
+          matchesStatus(s.status, statusFilter) &&
           (trackFilter === '' || s.trackName === trackFilter) &&
           (search === '' || s.teamName?.toLowerCase().includes(search.trim().toLowerCase())),
       ),
@@ -142,16 +139,22 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
 
   const resetToFirstPage = () => setPage(1);
 
+  const handleStatusChange = (value: SubmissionStatusFilter) => {
+    setStatusFilter(value);
+    resetToFirstPage();
+  };
+
   const handleReset = () => {
     setTypeFilter('');
-    setStatusFilter('');
+    handleStatusChange('');
     setTrackFilter('');
     setSearch('');
-    setPage(1);
   };
 
   return (
     <div className="flex flex-col gap-5">
+      <SubmissionStatusSummary submissions={submissions} value={statusFilter} onChange={handleStatusChange} />
+
       {/* 필터 */}
       <div className="flex flex-wrap items-center gap-2">
         <AdminMobileFilters
@@ -173,10 +176,7 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
               label: '제출 상태',
               value: statusFilter,
               options: SUBMISSION_STATUS_FILTER_OPTIONS,
-              onChange: (value) => {
-                setStatusFilter(value as StatusFilter);
-                resetToFirstPage();
-              },
+              onChange: (value) => handleStatusChange(value as SubmissionStatusFilter),
             },
             {
               id: 'track',
@@ -190,9 +190,7 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
             },
           ]}
         >
-          <FilterDropDown
-            variant="select"
-            label={typeOptions.find((o) => o.value === typeFilter)?.label ?? '제출 항목'}
+          <AdminFilterSelect
             value={typeFilter}
             options={typeOptions}
             onChange={(v) => {
@@ -200,19 +198,12 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
               resetToFirstPage();
             }}
           />
-          <FilterDropDown<StatusFilter>
-            variant="select"
-            label={SUBMISSION_STATUS_FILTER_OPTIONS.find((o) => o.value === statusFilter)?.label ?? '제출 상태'}
+          <AdminFilterSelect<SubmissionStatusFilter>
             value={statusFilter}
             options={SUBMISSION_STATUS_FILTER_OPTIONS}
-            onChange={(v) => {
-              setStatusFilter(v);
-              resetToFirstPage();
-            }}
+            onChange={handleStatusChange}
           />
-          <FilterDropDown
-            variant="select"
-            label={trackOptions.find((o) => o.value === trackFilter)?.label ?? '분과'}
+          <AdminFilterSelect
             value={trackFilter}
             options={trackOptions}
             onChange={(v) => {
@@ -245,41 +236,6 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
         >
           <RefreshCw size={16} />
         </Button>
-      </div>
-
-      {/* 통계 */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard
-          label="전체 팀"
-          value={`${stats.total}팀`}
-          sub="등록 팀 기준"
-          icon={<Users size={18} />}
-          iconClass="bg-blue-50 text-mainBlue"
-        />
-        <StatCard
-          label="제출 완료"
-          value={`${stats.submitted}팀`}
-          sub={`${percent(stats.submitted, stats.total)}%`}
-          icon={<Clock size={18} />}
-          iconClass="bg-subGreen text-mainGreen"
-          subClass="text-neutral-700"
-        />
-        <StatCard
-          label="미제출"
-          value={`${stats.notSubmitted}팀`}
-          sub={`${percent(stats.notSubmitted, stats.total)}%`}
-          icon={<Clock size={18} />}
-          iconClass="bg-yellow-50 text-yellow-600"
-          subClass="text-neutral-700"
-        />
-        <StatCard
-          label="지각 제출"
-          value={`${stats.late}팀`}
-          sub={`${percent(stats.late, stats.total)}%`}
-          icon={<Clock size={18} />}
-          iconClass="bg-blue-50 text-mainBlue"
-          subClass="text-mainBlue"
-        />
       </div>
 
       {/* 리스트 */}
@@ -379,28 +335,6 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
             ))}
         </SheetContent>
       </Sheet>
-    </div>
-  );
-};
-
-interface StatCardProps {
-  label: string;
-  value: string;
-  sub: string;
-  icon: ReactNode;
-  iconClass: string;
-  subClass?: string;
-}
-
-const StatCard = ({ label, value, sub, icon, iconClass, subClass = 'text-neutral-600' }: StatCardProps) => {
-  return (
-    <div className="border-lightGray flex items-center justify-between rounded-xl border p-4">
-      <div className="flex flex-col gap-1">
-        <span className="text-xs text-neutral-600">{label}</span>
-        <span className="text-darkGray text-xl font-bold">{value}</span>
-        <span className={cn('text-xs font-medium', subClass)}>{sub}</span>
-      </div>
-      <div className={cn('flex h-9 w-9 items-center justify-center rounded-full', iconClass)}>{icon}</div>
     </div>
   );
 };

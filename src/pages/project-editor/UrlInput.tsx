@@ -45,7 +45,7 @@ const UrlInput = ({
             color="mainGreen"
             type="url"
             placeholder="https://github.com"
-            className="placeholder-lightGray truncate rounded py-3 pr-5 pl-13 text-black"
+            className="truncate py-3 pr-5 pl-13 text-black"
             value={githubUrl}
             onChange={(e) => setGithubUrl(e.target.value)}
           />
@@ -66,7 +66,7 @@ const UrlInput = ({
             color="mainGreen"
             type="url"
             placeholder="https://youtube.com"
-            className="placeholder-lightGray truncate rounded py-3 pr-5 pl-13 text-black"
+            className="truncate py-3 pr-5 pl-13 text-black"
             value={youtubeUrl}
             onChange={(e) => setYoutubeUrl(e.target.value)}
           />
@@ -87,7 +87,7 @@ const UrlInput = ({
             color="mainGreen"
             type="url"
             placeholder="https://your-project.com"
-            className="placeholder-lightGray truncate rounded py-3 pr-5 pl-13 text-black"
+            className="truncate py-3 pr-5 pl-13 text-black"
             value={productionUrl ?? ''}
             onChange={(e) => setProductionUrl(e.target.value)}
           />

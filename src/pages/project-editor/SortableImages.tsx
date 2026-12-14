@@ -97,7 +97,7 @@ const SortableImageCard = ({ id, index, children, onRemove }: SortableImageCardP
       style={style}
       {...attributes}
       {...listeners}
-      className={`border-lightGray text-lightGray relative flex aspect-[3/2] w-full items-center justify-center overflow-hidden rounded border text-xs ${
+      className={`border-lightGray text-lightGray relative flex aspect-[3/2] w-full items-center justify-center overflow-hidden rounded-lg border text-xs ${
         isDragging ? 'z-10 cursor-grabbing opacity-80 shadow-md' : 'cursor-grab'
       }`}
     >
@@ -128,7 +128,7 @@ interface StaticImageCardProps {
 }
 
 const StaticImageCard = ({ index, children, onRemove }: StaticImageCardProps) => (
-  <div className="border-lightGray text-lightGray relative flex aspect-[3/2] w-full items-center justify-center overflow-hidden rounded border text-xs">
+  <div className="border-lightGray text-lightGray relative flex aspect-[3/2] w-full items-center justify-center overflow-hidden rounded-lg border text-xs">
     {children}
 
     {index === 0 && (
@@ -154,7 +154,7 @@ const EmptyImageSlot = ({ index }: EmptyImageSlotProps) => {
   return (
     <div
       ref={setNodeRef}
-      className={`border-lightGray text-title text-lightGray relative flex aspect-[3/2] w-full items-center justify-center rounded border border-dashed transition-colors ${
+      className={`border-lightGray text-title text-lightGray relative flex aspect-[3/2] w-full items-center justify-center rounded-lg border border-dashed transition-colors ${
         isOver ? 'border-mainGreen bg-subGreen/40' : ''
       }`}
     >
@@ -169,7 +169,7 @@ const EmptyImageSlot = ({ index }: EmptyImageSlotProps) => {
 };
 
 const StaticEmptyImageSlot = ({ index }: EmptyImageSlotProps) => (
-  <div className="border-lightGray text-title text-lightGray relative flex aspect-[3/2] w-full items-center justify-center rounded border border-dashed">
+  <div className="border-lightGray text-title text-lightGray relative flex aspect-[3/2] w-full items-center justify-center rounded-lg border border-dashed">
     <AiFillPicture />
     {index === 0 || index === 1 ? (
       <span className="absolute bottom-1 left-1 rounded bg-green-100 px-2 py-0.5 text-xs text-green-600">

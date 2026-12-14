@@ -1,6 +1,6 @@
 import { Home, MessageSquareShare } from 'lucide-react';
 import { Link, NavLink, parsePath, useLocation } from 'react-router-dom';
-import { adminContestSidebarSections, adminDashboardLink, adminSidebarSections } from '@constants/adminSidebarData';
+import { adminContestSidebarSections, getAdminGlobalMenu } from '@constants/adminSidebarData';
 import { EXTERNAL_LINKS } from '@constants/external-links';
 import { cn } from '@utils/classname';
 
@@ -16,52 +16,57 @@ const AdminMobileMenuLinks = ({ contestId, onNavigate }: { contestId: number | n
     const target = parsePath(to);
     return location.pathname === target.pathname && location.hash === (target.hash ?? '');
   };
-  const DashboardIcon = adminDashboardLink.icon;
+  const { links, sections } = getAdminGlobalMenu(contestId);
 
   return (
     <div className="min-h-0 overflow-y-auto overscroll-contain px-4 pb-5 sm:px-8">
-      <Link
-        to={adminDashboardLink.to}
-        onClick={onNavigate}
-        className={cn(linkClass, 'mb-4 w-fit', isActive(adminDashboardLink.to) && selectedLinkClass)}
-        aria-current={isActive(adminDashboardLink.to) ? 'page' : undefined}
-      >
-        <DashboardIcon className="size-4 shrink-0" aria-hidden />
-        {adminDashboardLink.label}
-      </Link>
-      <div className={gridClass}>
-        {adminSidebarSections.map((section) => (
-          <section key={section.title} className="min-w-0">
-            <h3 className={headingClass}>{section.title}</h3>
-            <ul>
-              {section.links.map(({ label, to, icon: Icon }) => (
-                <li key={label}>
-                  {to ? (
-                    <Link
-                      to={to}
-                      onClick={onNavigate}
-                      className={cn(linkClass, isActive(to) && selectedLinkClass)}
-                      aria-current={isActive(to) ? 'location' : undefined}
-                    >
-                      <Icon className="size-4 shrink-0" aria-hidden />
-                      <span className="min-w-0 break-words">{label}</span>
-                    </Link>
-                  ) : (
-                    <div
-                      aria-disabled="true"
-                      className="flex min-h-11 items-center gap-2.5 px-3 py-2 text-sm text-gray-500"
-                    >
-                      <Icon className="size-4 shrink-0" aria-hidden />
-                      <span className="min-w-0 break-words">{label}</span>
-                      <span className="ml-auto shrink-0 text-xs">준비 중</span>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
+      {links.map(({ to, label, icon: Icon }) => (
+        <Link
+          key={to}
+          to={to}
+          onClick={onNavigate}
+          className={cn(linkClass, 'w-fit', isActive(to) && selectedLinkClass)}
+          aria-current={isActive(to) ? 'page' : undefined}
+        >
+          <Icon className="size-4 shrink-0" aria-hidden />
+          {label}
+        </Link>
+      ))}
+      {sections.length > 0 && (
+        <div className={cn(gridClass, 'mt-4')}>
+          {sections.map((section) => (
+            <section key={section.title} className="min-w-0">
+              <h3 className={headingClass}>{section.title}</h3>
+              <ul>
+                {section.links.map(({ label, to, icon: Icon }) => (
+                  <li key={label}>
+                    {to ? (
+                      <Link
+                        to={to}
+                        onClick={onNavigate}
+                        className={cn(linkClass, isActive(to) && selectedLinkClass)}
+                        aria-current={isActive(to) ? 'location' : undefined}
+                      >
+                        <Icon className="size-4 shrink-0" aria-hidden />
+                        <span className="min-w-0 break-words">{label}</span>
+                      </Link>
+                    ) : (
+                      <div
+                        aria-disabled="true"
+                        className="flex min-h-11 items-center gap-2.5 px-3 py-2 text-sm text-gray-500"
+                      >
+                        <Icon className="size-4 shrink-0" aria-hidden />
+                        <span className="min-w-0 break-words">{label}</span>
+                        <span className="ml-auto shrink-0 text-xs">준비 중</span>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )}
       {contestId !== null && (
         <section className="border-lightGray mt-6 border-t pt-5" aria-label="대회별 관리">
           <h3 className="mb-4 text-base font-semibold text-gray-900">선택한 대회 관리</h3>

@@ -2,14 +2,14 @@ import { useEffect, useId, useState, type ReactNode } from 'react';
 import { useMediaQuery } from '@react-hookz/web';
 import { SlidersHorizontal, X } from 'lucide-react';
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@components/ui/sheet';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select';
+import { OptionSelect, type SelectOptions } from '@components/ui/select';
 import { Button } from '@components/ui/button';
 
 interface FilterField {
   id: string;
   label: string;
   value: string;
-  options: readonly { value: string; label: string }[];
+  options: SelectOptions<string>;
   onChange: (value: string) => void;
 }
 
@@ -83,42 +83,19 @@ export const AdminMobileFilters = ({
               <label htmlFor={`${id}-${field.id}`} className="text-sm font-medium text-neutral-800">
                 {field.label}
               </label>
-              <Select
+              <OptionSelect
+                id={`${id}-${field.id}`}
+                value={field.value}
+                options={field.options}
+                onChange={field.onChange}
                 open={openField === field.id}
                 onOpenChange={(nextOpen) => setOpenField(nextOpen ? field.id : null)}
-                value={String(field.options.findIndex((option) => option.value === field.value))}
-                onValueChange={(index) => {
-                  const option = field.options[Number(index)];
-                  if (option) field.onChange(option.value);
+                onEscapeKeyDown={(event) => {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  setOpenField(null);
                 }}
-              >
-                <SelectTrigger
-                  id={`${id}-${field.id}`}
-                  className="focus:ring-mainBlue min-h-11 w-full border bg-white shadow-none"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent
-                  onEscapeKeyDown={(event) => {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    setOpenField(null);
-                  }}
-                  position="popper"
-                  collisionPadding={16}
-                  className="max-h-[min(280px,var(--radix-select-content-available-height))]"
-                >
-                  {field.options.map((option, index) => (
-                    <SelectItem
-                      key={option.value}
-                      value={String(index)}
-                      className="min-h-11 max-w-[calc(100vw-48px)] break-words whitespace-normal"
-                    >
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              />
             </div>
           ))}
         </div>

@@ -17,13 +17,15 @@ export interface AdminContestSidebarSection {
   links: { label: string; to: string }[];
 }
 
-export const adminDashboardLink = {
+const adminDashboardLink = {
   to: '/admin',
   label: '대시보드',
   icon: LayoutGrid,
 };
 
-export const adminSidebarSections: AdminSidebarSection[] = [
+const invitationLink = { label: '외부멘토 초대', to: '/admin/invitations', icon: UserRoundClock };
+
+const adminSidebarSections: AdminSidebarSection[] = [
   {
     title: '대회 관리',
     links: [
@@ -33,10 +35,7 @@ export const adminSidebarSections: AdminSidebarSection[] = [
   },
   {
     title: '사용자 및 권한',
-    links: [
-      { label: '계정 관리', to: '/admin/accounts', icon: UserCog },
-      { label: '외부멘토 초대', to: '/admin/invitations', icon: UserRoundClock },
-    ],
+    links: [{ label: '계정 관리', to: '/admin/accounts', icon: UserCog }, invitationLink],
   },
   {
     title: '서비스',
@@ -46,6 +45,11 @@ export const adminSidebarSections: AdminSidebarSection[] = [
     ],
   },
 ];
+
+export const getAdminGlobalMenu = (contestId: number | null) =>
+  contestId === null
+    ? { links: [adminDashboardLink], sections: adminSidebarSections }
+    : { links: [adminDashboardLink, invitationLink], sections: [] };
 
 export const adminContestSidebarSections: AdminContestSidebarSection[] = [
   {
