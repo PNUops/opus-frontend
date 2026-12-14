@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { AlignJustify, CircleCheck, Clock } from 'lucide-react';
 import { Button } from '@components/ui/button';
 import { cn } from '@components/lib/utils';
-import { isMissingSubmission, type SubmissionStatusFilter } from '@constants/submission';
+import { isCompletedSubmission, isMissingSubmission, type SubmissionStatusFilter } from '@constants/submission';
 import type { SubmissionStatusResponseDto } from '@dto/submissionDto';
 
 interface Props {
@@ -81,7 +81,7 @@ export const SubmissionStatusSummary = ({ submissions, value, onChange }: Props)
             key={filter}
             type="button"
             variant="ghost"
-            aria-pressed={selected === filter}
+            aria-pressed={selected === filter || (selected === 'COMPLETED' && isCompletedSubmission(filter))}
             onClick={() => onChange(filter)}
             className="border-lightGray hover:border-mainBlue/50 aria-pressed:border-mainBlue grid h-auto min-w-0 grid-cols-[1fr_auto] justify-items-start gap-1 rounded-xl border p-3 text-left break-keep whitespace-normal hover:bg-blue-50/50 aria-pressed:bg-blue-50 sm:p-4"
           >

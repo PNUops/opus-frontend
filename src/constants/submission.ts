@@ -29,19 +29,32 @@ export const SUBMISSION_STATUS_META: Record<SubmissionStatus, { label: string; c
   NOT_SUBMITTED_AFTER_DEADLINE: { label: '마감 후 미제출', className: 'bg-red-50 text-mainRed' },
 };
 
-/** MISSING은 마감 전·후 미제출을 함께 조회하는 화면 전용 필터 */
-export type SubmissionStatusFilter = SubmissionStatus | 'MISSING' | '';
+/** COMPLETED와 MISSING은 여러 제출 상태를 묶어 조회하는 화면 전용 필터 */
+export type SubmissionStatusFilter = SubmissionStatus | 'COMPLETED' | 'MISSING' | '';
+
+export const isCompletedSubmission = (status: SubmissionStatusFilter) => status === 'SUBMITTED' || status === 'LATE';
 
 export const isMissingSubmission = (status: SubmissionStatusFilter) =>
   status === 'NOT_SUBMITTED' || status === 'NOT_SUBMITTED_AFTER_DEADLINE';
 
-export const SUBMISSION_STATUS_FILTER_OPTIONS: { label: string; value: SubmissionStatusFilter }[] = [
-  { label: '제출 상태', value: '' },
-  { label: '정시 제출', value: 'SUBMITTED' },
-  { label: '지각 제출', value: 'LATE' },
-  { label: '미제출', value: 'MISSING' },
-  { label: '마감 전 미제출', value: 'NOT_SUBMITTED' },
-  { label: '마감 후 미제출', value: 'NOT_SUBMITTED_AFTER_DEADLINE' },
+export const SUBMISSION_STATUS_FILTER_OPTIONS: SelectOptions<SubmissionStatusFilter> = [
+  { label: '제출 상태', menuLabel: '전체 상태', value: '' },
+  {
+    group: '제출 완료',
+    options: [
+      { label: '제출 완료 전체', menuLabel: '정시·지각 제출 전체', value: 'COMPLETED' },
+      { label: '정시 제출', value: 'SUBMITTED' },
+      { label: '지각 제출', value: 'LATE' },
+    ],
+  },
+  {
+    group: '미제출',
+    options: [
+      { label: '미제출', menuLabel: '전체 미제출', value: 'MISSING' },
+      { label: '미제출 (기한 남음)', value: 'NOT_SUBMITTED' },
+      { label: '미제출 (기한 지남)', value: 'NOT_SUBMITTED_AFTER_DEADLINE' },
+    ],
+  },
 ];
 
 /** 피드백 작성자 역할 라벨 ('ROLE_팀장' → '팀장') */

@@ -17,6 +17,7 @@ import { submissionDetailOption, submissionFeedbacksOption, submissionStatusesOp
 import { downloadFromResponse } from '@utils/download';
 import { getApiErrorMessage } from '@utils/error';
 import {
+  isCompletedSubmission,
   isMissingSubmission,
   SUBMISSION_STATUS_FILTER_OPTIONS,
   type SubmissionStatusFilter,
@@ -32,6 +33,7 @@ import { Button } from '@components/ui/button';
 const PAGE_SIZE = 10;
 
 const matchesStatus = (status: SubmissionStatus, filter: SubmissionStatusFilter) => {
+  if (filter === 'COMPLETED') return isCompletedSubmission(status);
   if (filter === 'MISSING') return isMissingSubmission(status);
   return filter === '' || status === filter;
 };
