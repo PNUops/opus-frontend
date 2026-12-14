@@ -23,6 +23,17 @@ const SelectGroup = SelectPrimitive.Group;
 
 const SelectValue = SelectPrimitive.Value;
 
+const SelectChevron = ({ className, ...props }: React.ComponentProps<typeof ChevronDown>) => (
+  <ChevronDown
+    aria-hidden
+    className={cn(
+      'size-4 shrink-0 transition-transform duration-200 group-data-[state=open]/select:rotate-180 motion-reduce:transition-none',
+      className,
+    )}
+    {...props}
+  />
+);
+
 const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & {
@@ -35,6 +46,7 @@ const SelectTrigger = React.forwardRef<
     <SelectPrimitive.Trigger
       ref={ref}
       className={cn(
+        'group/select',
         'border-lightGray hover:border-mainBlue/40 disabled:bg-whiteGray aria-invalid:border-destructive flex h-11 min-h-11 w-full min-w-0 items-center justify-between rounded-md border bg-white px-3 py-2 text-base leading-6 whitespace-nowrap text-neutral-900 shadow-none transition-[border-color,box-shadow] duration-300 ease-in-out outline-none disabled:cursor-not-allowed disabled:text-neutral-500 disabled:opacity-100 data-[placeholder]:text-neutral-500 motion-reduce:transition-none sm:text-sm [&>span]:line-clamp-1',
         !focus?.hideFocusOutline &&
           'focus-visible:border-mainBlue focus-visible:outline-mainBlue focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-solid',
@@ -52,7 +64,7 @@ const SelectTrigger = React.forwardRef<
     >
       {children}
       <SelectPrimitive.Icon asChild>
-        <ChevronDown className={cn('h-4 w-4 opacity-50', iconClassName)} />
+        <SelectChevron className={cn('opacity-50', iconClassName)} />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   );
@@ -184,7 +196,106 @@ const SelectSeparator = React.forwardRef<
 ));
 SelectSeparator.displayName = SelectPrimitive.Separator.displayName;
 
+type Value = string | number;
+
+export interface SelectOption<T extends Value> {
+  value: T;
+  label: string;
+  menuLabel?: string;
+}
+
+export type SelectOptions<T extends Value> = readonly (
+  | SelectOption<T>
+  | { group: string; options: readonly SelectOption<T>[] }
+)[];
+
+export interface OptionSelectProps<T extends Value> {
+  options: SelectOptions<T>;
+  value: T | null;
+  onChange: (value: T) => void;
+  placeholder?: string;
+  disabled?: boolean;
+  'aria-label'?: string;
+  id?: string;
+  className?: string;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  onEscapeKeyDown?: (event: KeyboardEvent) => void;
+}
+
+// Radix는 빈 문자열을 선택 해제로 사용하므로, '전체' 값과 숫자 ID도 고유한 문자열로 변환한다.
+const optionId = (value: Value) => `${typeof value}:${value}`;
+
+const renderOption = <T extends Value>({ value, label, menuLabel }: SelectOption<T>) => (
+  <SelectItem
+    key={optionId(value)}
+    value={optionId(value)}
+    className="focus:bg-whiteGray min-h-11 max-w-[calc(100vw-48px)] break-words whitespace-normal"
+  >
+    {menuLabel ?? label}
+  </SelectItem>
+);
+
+const OptionSelect = <T extends Value>({
+  options,
+  value,
+  onChange,
+  placeholder,
+  disabled,
+  'aria-label': ariaLabel,
+  id,
+  className,
+  open,
+  onOpenChange,
+  onEscapeKeyDown,
+}: OptionSelectProps<T>) => {
+  const items = options.flatMap((entry) => ('group' in entry ? entry.options : [entry]));
+  const selected = items.find((item) => item.value === value);
+
+  return (
+    <Select
+      disabled={disabled}
+      open={open}
+      onOpenChange={onOpenChange}
+      value={selected ? optionId(selected.value) : ''}
+      onValueChange={(key) => {
+        const item = items.find((option) => optionId(option.value) === key);
+        if (item) onChange(item.value);
+      }}
+    >
+      <SelectTrigger
+        id={id}
+        aria-label={ariaLabel ?? (id ? undefined : (selected?.label ?? placeholder))}
+        className={className}
+      >
+        <SelectValue placeholder={placeholder}>{selected?.label}</SelectValue>
+      </SelectTrigger>
+      <SelectContent
+        collisionPadding={16}
+        onEscapeKeyDown={onEscapeKeyDown}
+        className="border-lightGray max-h-[min(24rem,var(--radix-select-content-available-height))] shadow-sm"
+      >
+        {options.map((entry, index) =>
+          'group' in entry ? (
+            <React.Fragment key={entry.group}>
+              {index > 0 && <SelectSeparator />}
+              <SelectGroup>
+                <SelectLabel className="text-xs font-medium text-neutral-500">{entry.group}</SelectLabel>
+                {entry.options.map(renderOption)}
+              </SelectGroup>
+            </React.Fragment>
+          ) : (
+            renderOption(entry)
+          ),
+        )}
+      </SelectContent>
+    </Select>
+  );
+};
+
 export {
+  OptionSelect,
+  SelectChevron,
   Select,
   SelectGroup,
   SelectValue,
