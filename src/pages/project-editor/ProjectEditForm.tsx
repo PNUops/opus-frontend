@@ -12,6 +12,9 @@ import OverviewInput from './OverviewInput';
 import { RequiredFieldsDto } from '@dto/requiredFieldsDto';
 import { Button } from '@components/ui/button';
 
+const actionButtonClass =
+  'inline-flex h-13 w-38 cursor-pointer items-center justify-center rounded-full border text-base font-bold [--button-accent:var(--color-mainGreen)] sm:text-sm';
+
 const ProjectEditForm = () => {
   const navigate = useNavigate();
   const {
@@ -131,16 +134,18 @@ const ProjectEditForm = () => {
       <div className="flex flex-col-reverse items-end gap-5 sm:flex-row sm:justify-end sm:gap-10">
         <Button
           variant="unstyled"
+          type="button"
           onClick={() => navigate(-1)}
-          className="border-mainGreen hover:bg-whiteGray focus:bg-subGreen text-mainGreen rounded-full border px-15 py-4 font-bold hover:cursor-pointer focus:outline-none"
+          className={`${actionButtonClass} border-mainGreen text-mainGreen hover:bg-whiteGray focus:bg-subGreen`}
         >
           취소
         </Button>
         <Button
           variant="unstyled"
+          type="button"
           onClick={handleSave}
           disabled={isSaved || !hasEditorChanges() || (!isAdmin && !hasCreatorInputs())}
-          className={`${isSaved || !hasEditorChanges() || (!isAdmin && !hasCreatorInputs()) ? 'bg-lightGray cursor-not-allowed' : 'bg-mainGreen cursor-pointer [--button-accent:var(--color-mainGreen)] hover:bg-green-700 focus:bg-green-400'} rounded-full px-15 py-4 text-sm font-bold text-white ease-in-out focus:outline-none`}
+          className={`${actionButtonClass} bg-mainGreen disabled:bg-lightGray border-transparent text-white enabled:hover:bg-green-700 enabled:focus:bg-green-400 disabled:cursor-not-allowed`}
         >
           저장
         </Button>
@@ -171,7 +176,7 @@ const BasicInfoSection = ({ isAdmin, formState, setContestId, setField, required
           <span className="mr-1 text-red-500">*</span>
           <span className="w-full">대회</span>
         </div>
-        <div className="flex flex-1 flex-col">
+        <div className="flex min-w-0 flex-1 flex-col">
           <ContestMenu
             value={formState.contestId}
             onChange={(id) => {
@@ -187,7 +192,7 @@ const BasicInfoSection = ({ isAdmin, formState, setContestId, setField, required
           <span className={`mr-1 ${requiredFields.trackRequired ? 'text-red-500' : 'text-transparent'}`}>*</span>
           <span className="w-full">분과</span>
         </div>
-        <div className="flex flex-1 flex-col">
+        <div className="flex min-w-0 flex-1 flex-col">
           <CategoryMenu
             contestId={formState.contestId}
             value={formState.trackId}
@@ -235,14 +240,14 @@ const TextInputRow = ({ label, value, onChange, placeholder, required }: TextInp
       <span className={`mr-1 ${required ? 'text-red-500' : 'text-transparent'}`}>*</span>
       <span className="w-full text-nowrap">{label}</span>
     </div>
-    <div className="flex flex-1 flex-col">
+    <div className="flex min-w-0 flex-1 flex-col">
       <Input
         color="mainGreen"
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="placeholder-lightGray truncate rounded px-5 py-3 text-black"
+        className="truncate px-5 py-3 text-black"
       />
     </div>
   </div>
