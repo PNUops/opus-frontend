@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { getContestTracks } from '@apis/track';
-import Menu, { MenuOption } from '@components/Menu';
+import Menu from '@components/Menu';
+import type { SelectOption } from '@components/ui/select';
 import { ContestTrackDto } from '@dto/contestsDto';
 
 interface CategoryMenuProps {
@@ -24,7 +25,7 @@ const CategoryMenu = ({ contestId, value, onChange }: CategoryMenuProps) => {
     enabled: contestId !== null,
   });
 
-  const options: MenuOption<number>[] = (tracks ?? []).map((track) => ({
+  const options: SelectOption<number>[] = (tracks ?? []).map((track) => ({
     value: track.trackId,
     label: track.trackName,
   }));
