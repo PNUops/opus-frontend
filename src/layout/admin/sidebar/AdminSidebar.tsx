@@ -2,7 +2,7 @@ import { Home, MessageSquareShare } from 'lucide-react';
 import { Link, parsePath, useLocation } from 'react-router-dom';
 
 import AdminContestSidebar from '@layout/admin/contest/AdminContestSidebar';
-import { adminDashboardLink, adminSidebarSections } from '@constants/adminSidebarData';
+import { getAdminGlobalMenu } from '@constants/adminSidebarData';
 import { EXTERNAL_LINKS } from '@constants/external-links';
 import { cn } from '@utils/classname';
 import logoOpusAdmin from '../logo-opus-admin.svg';
@@ -24,8 +24,7 @@ const AdminSidebar = ({ contestId }: { contestId: number | null }) => {
     const target = parsePath(to);
     return location.pathname === target.pathname && location.hash === (target.hash ?? '');
   };
-  const isDashboardActive = isGlobalLinkActive(adminDashboardLink.to);
-  const DashboardIcon = adminDashboardLink.icon;
+  const { links, sections } = getAdminGlobalMenu(contestId);
 
   return (
     <aside
@@ -39,20 +38,26 @@ const AdminSidebar = ({ contestId }: { contestId: number | null }) => {
       </div>
 
       <nav className="min-h-0 flex-1 overflow-y-auto py-5">
-        <Link
-          to={adminDashboardLink.to}
-          className={globalLinkClass({ isActive: isDashboardActive })}
-          aria-current={isDashboardActive ? 'page' : undefined}
-        >
-          <DashboardIcon
-            className={cn('h-5 w-5', isDashboardActive ? 'text-mainBlue' : 'text-gray-500')}
-            strokeWidth={1.8}
-            aria-hidden
-          />
-          <span>{adminDashboardLink.label}</span>
-        </Link>
+        {links.map(({ to, label, icon: Icon }) => {
+          const isActive = isGlobalLinkActive(to);
+          return (
+            <Link
+              key={to}
+              to={to}
+              className={globalLinkClass({ isActive })}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              <Icon
+                className={cn('h-5 w-5', isActive ? 'text-mainBlue' : 'text-gray-500')}
+                strokeWidth={1.8}
+                aria-hidden
+              />
+              <span>{label}</span>
+            </Link>
+          );
+        })}
 
-        {adminSidebarSections.map((section) => (
+        {sections.map((section) => (
           <section key={section.title} className="mt-6">
             <h2 className="mx-4 mb-2 text-xs font-normal text-gray-500">{section.title}</h2>
             {section.links.map(({ icon: Icon, label, to }) => {
