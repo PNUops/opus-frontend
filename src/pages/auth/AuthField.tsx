@@ -5,7 +5,7 @@ interface AuthFieldProps {
   label?: string;
   children: ReactNode;
   error?: string;
-  hint?: string;
+  hint?: ReactNode;
 }
 
 const AuthField = ({ id, label = '', children, error, hint }: AuthFieldProps) => (

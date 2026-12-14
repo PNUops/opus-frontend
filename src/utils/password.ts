@@ -5,8 +5,9 @@ const MAX_LENGTH = 16;
 const SPECIAL_CHARACTERS = '@$!%*#?&~';
 
 export const PASSWORD_HINT = `영문, 숫자, 특수문자(${SPECIAL_CHARACTERS})를 모두 포함한 ${MIN_LENGTH}~${MAX_LENGTH}자여야 합니다.`;
+export const PASSWORD_VALID_HINT = `영문, 숫자, 특수문자를 모두 포함한 ${MIN_LENGTH}~${MAX_LENGTH}자`;
 
-const getPasswordError = (password: string) => {
+export const getPasswordError = (password: string) => {
   const requiredError = getRequiredInputError(password);
   if (requiredError) return requiredError;
   if (password.length < MIN_LENGTH) return `비밀번호를 ${MIN_LENGTH}자 이상 입력해 주세요.`;
