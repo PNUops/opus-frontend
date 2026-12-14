@@ -1,8 +1,9 @@
 import Input from '@components/Input';
-import AuthField from '../auth/AuthField';
-import { authInputClass } from '../auth/styles';
+import AuthField from './AuthField';
+import { authInputClass } from './styles';
 
 interface Props {
+  id: string;
   placeholder: string;
   value: string;
   setValue: (value: string) => void;
@@ -10,15 +11,15 @@ interface Props {
   onBlur?: () => void;
 }
 
-const StudentNumberRow = ({ placeholder, value, setValue, error, onBlur }: Props) => {
+const StudentNumberRow = ({ id, placeholder, value, setValue, error, onBlur }: Props) => {
   return (
-    <AuthField id="signup-student-id" error={error}>
+    <AuthField id={id} error={error}>
       <Input
-        id="signup-student-id"
+        id={id}
         name="studentId"
         required
         aria-invalid={Boolean(error)}
-        aria-describedby={error ? 'signup-student-id-error' : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
         className={authInputClass}
         aria-label={placeholder}
         placeholder={placeholder}

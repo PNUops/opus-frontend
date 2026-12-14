@@ -1,15 +1,14 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
-import { Check } from 'lucide-react';
 import { studentMascot, professorMascot, staffMascot } from '@assets/mascots';
 import { Button } from '@components/ui/button';
-import type { EmailVerificationCodeRequestDTO, EmailVerificationRequestDTO, SignUpRequestDto } from '@dto/signUpDto';
-import { authInputClass, authPrimaryButtonClass } from '../auth/styles';
-import EmailBlock from './EmailBlock';
+import type { SignUpRequestDto } from '@dto/signUpDto';
+import CompletedFieldButton from '../auth/CompletedFieldButton';
+import EmailBlock, { type EmailVerificationActions } from '../auth/EmailBlock';
+import PasswordFields from '../auth/PasswordFields';
+import StudentNumberRow from '../auth/StudentNumberRow';
+import { authFormClass, authPrimaryButtonClass, authStepClass } from '../auth/styles';
 import MemberTypeCard, { type MemberTypeCardContent } from './MemberTypeCard';
 import NameRow from './NameRow';
-import PasswordConfirmRow from './PasswordConfirmRow';
-import PasswordRow from './PasswordRow';
-import StudentNumberRow from './StudentNumberRow';
 import { useSignUpFormState, type SignUpFormState } from './useSignUpFormState';
 
 type MemberType = SignUpRequestDto['memberType'];
@@ -35,25 +34,9 @@ const inputIds = {
   email: 'signup-email',
   password: 'signup-password',
 };
-const stepClass =
-  'flex min-w-0 flex-col gap-5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-200';
-const CompletedFieldButton = ({ label, value, onEdit }: { label: string; value: string; onEdit: () => void }) => (
-  <Button
-    type="button"
-    variant="unstyled"
-    aria-label={`${label} ${value} 수정`}
-    onClick={onEdit}
-    className={`${authInputClass} bg-mainBlue/5 hover:bg-mainBlue/10 flex h-12 w-full min-w-0 cursor-pointer items-center justify-between gap-3 px-[calc(--spacing(4)+1px)] text-left [--button-accent:var(--color-mainBlue)]`}
-  >
-    <span className="truncate">{value}</span>
-    <Check aria-hidden className="text-mainBlue size-5 shrink-0" />
-  </Button>
-);
 
-interface Props {
+interface Props extends EmailVerificationActions {
   onComplete: (values: SignUpValues) => void;
-  sendEmailCode: (request: EmailVerificationRequestDTO) => Promise<unknown>;
-  verifyEmailCode: (request: EmailVerificationCodeRequestDTO) => Promise<unknown>;
   isSubmitting?: boolean;
 }
 
@@ -98,7 +81,7 @@ const SignUpFields = ({
   const activeStep = editingField ?? step;
   const completedSteps = STEPS.slice(0, index);
   const showSummary = (field: EditableField) => completedSteps.includes(field) && editingField !== field;
-  const verifyOnSubmit = activeStep === 'email';
+  const isEmailStep = activeStep === 'email';
   const submitLabel = activeStep === 'password' ? '회원가입' : '다음';
 
   useEffect(() => {
@@ -117,14 +100,9 @@ const SignUpFields = ({
     });
   };
 
-  const updateEmailVerification = (isVerified: boolean) => {
-    updateField('isEmailVerified', isVerified);
-    if (isVerified && verifyOnSubmit) advance();
-  };
-
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || isEmailStep) return;
     if (activeStep !== 'password') {
       if (validate([activeStep])) advance();
     } else if (validate()) {
@@ -138,7 +116,7 @@ const SignUpFields = ({
       aria-busy={isSubmitting}
       noValidate
       onSubmit={handleSubmit}
-      className="mx-auto flex w-full max-w-sm flex-col gap-5"
+      className={`${authFormClass} mx-auto max-w-sm`}
     >
       <fieldset disabled={isSubmitting} className="flex min-w-0 flex-col gap-5">
         <legend className="sr-only">이름</legend>
@@ -156,7 +134,7 @@ const SignUpFields = ({
       <fieldset
         disabled={isSubmitting}
         hidden={activeStep !== 'studentNumber' && !showSummary('studentNumber')}
-        className={stepClass}
+        className={authStepClass}
       >
         <legend className="sr-only">{numberLabel}</legend>
         {showSummary('studentNumber') ? (
@@ -167,6 +145,7 @@ const SignUpFields = ({
           />
         ) : (
           <StudentNumberRow
+            id={inputIds.studentNumber}
             placeholder={numberLabel}
             value={formState.studentNumber}
             setValue={(value) => updateField('studentNumber', value)}
@@ -175,42 +154,41 @@ const SignUpFields = ({
           />
         )}
       </fieldset>
-      <fieldset disabled={isSubmitting} hidden={!verifyOnSubmit && !showSummary('email')} className={stepClass}>
+      <fieldset disabled={isSubmitting} hidden={!isEmailStep && !showSummary('email')} className={authStepClass}>
         <legend className="sr-only">이메일 인증</legend>
-        <div hidden={showSummary('email')} className="flex flex-col gap-5">
-          <EmailBlock
-            email={formState.email}
-            setEmail={(value) => updateField('email', value)}
-            isEmailVerified={formState.isEmailVerified}
-            allowVerifiedEmailEdit={editingField === 'email'}
-            verifyOnSubmit={verifyOnSubmit}
-            setIsEmailVerified={updateEmailVerification}
-            error={formError.email}
-            onBlur={() => validateField('email')}
-            emailVerificationMutationFn={sendEmailCode}
-            emailVerificationCodeMutationFn={verifyEmailCode}
-          />
-        </div>
+        <EmailBlock
+          id={inputIds.email}
+          active={isEmailStep}
+          email={formState.email}
+          isVerified={formState.isEmailVerified}
+          onChange={(value) => {
+            updateField('email', value);
+            updateField('isEmailVerified', false);
+          }}
+          onVerified={() => {
+            updateField('isEmailVerified', true);
+            advance();
+          }}
+          error={formError.email}
+          onBlur={() => validateField('email')}
+          sendEmailCode={sendEmailCode}
+          verifyEmailCode={verifyEmailCode}
+        />
         {showSummary('email') && (
           <CompletedFieldButton label="이메일" value={formState.email} onEdit={() => startEditing('email')} />
         )}
       </fieldset>
-      <fieldset disabled={isSubmitting} hidden={activeStep !== 'password'} className={stepClass}>
+      <fieldset disabled={isSubmitting} hidden={activeStep !== 'password'} className={authStepClass}>
         <legend className="sr-only">비밀번호</legend>
-        <PasswordRow
-          value={formState.password}
-          setValue={(value) => updateField('password', value)}
-          error={formError.password}
-          onBlur={() => validateField('password')}
-        />
-        <PasswordConfirmRow
-          value={formState.passwordConfirm}
-          setValue={(value) => updateField('passwordConfirm', value)}
-          error={formError.passwordConfirm}
-          onBlur={() => validateField('passwordConfirm')}
+        <PasswordFields
+          id={inputIds.password}
+          formState={formState}
+          formError={formError}
+          updateField={updateField}
+          validateField={validateField}
         />
       </fieldset>
-      {!verifyOnSubmit && (
+      {!isEmailStep && (
         <div className="mt-1 grid">
           <Button type="submit" loading={isSubmitting} className={authPrimaryButtonClass}>
             {submitLabel}

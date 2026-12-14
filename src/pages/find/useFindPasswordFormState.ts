@@ -1,15 +1,23 @@
 import { useState } from 'react';
-import { getPasswordFormErrors, initialPasswordFormState, type PasswordFormState } from '../auth/passwordForm';
+import { getPasswordFormErrors, initialPasswordFormState } from '../auth/passwordForm';
 
 export const useFindPasswordFormState = () => {
   const [formState, setFormState] = useState(initialPasswordFormState);
+  const [editingEmail, setEditingEmail] = useState(false);
   const [hasSubmitted, setHasSubmitted] = useState(false);
 
-  const updateField = <K extends keyof PasswordFormState>(key: K, value: PasswordFormState[K]) => {
-    setFormState((prev) => ({
-      ...prev,
-      [key]: value,
-    }));
+  const changeEmail = (email: string) => {
+    setFormState({ ...initialPasswordFormState, email });
+    setHasSubmitted(false);
+  };
+
+  const confirmEmail = () => {
+    setFormState((prev) => ({ ...prev, isEmailVerified: true }));
+    setEditingEmail(false);
+  };
+
+  const updateField = (key: 'password' | 'passwordConfirm', value: string) => {
+    setFormState((prev) => ({ ...prev, [key]: value }));
   };
 
   const errors = getPasswordFormErrors(formState);
@@ -21,6 +29,10 @@ export const useFindPasswordFormState = () => {
 
   return {
     formState,
+    isEmailStep: !formState.isEmailVerified || editingEmail,
+    editEmail: () => setEditingEmail(true),
+    changeEmail,
+    confirmEmail,
     updateField,
     formError: hasSubmitted ? errors : {},
     validate,
