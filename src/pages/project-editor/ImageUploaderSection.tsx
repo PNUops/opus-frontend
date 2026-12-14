@@ -1,3 +1,4 @@
+import { FilePickerButton } from '@components/ui/FilePickerButton';
 import React, { useMemo } from 'react';
 import { useToast } from '@hooks/useToast';
 import { imageValidator } from '@utils/image';
@@ -177,7 +178,7 @@ const ImageUploaderSection = ({
           <span className="ml-1 inline-flex animate-bounce cursor-help items-center gap-1 rounded-full bg-green-50 px-2 py-1 text-xs text-green-500">
             <HiInformationCircle /> 가이드
           </span>
-          <div className="pointer-events-none absolute top-1/2 right-full z-10 mr-3 w-64 -translate-y-1/2 rounded bg-green-50 p-3 text-xs leading-5 text-green-600 opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-80 group-active:opacity-100 sm:left-full sm:ml-3">
+          <div className="pointer-events-none absolute top-1/2 right-full z-10 mr-3 w-64 -translate-y-1/2 rounded-lg bg-green-50 p-3 text-xs leading-5 text-green-600 opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-80 group-active:opacity-100 sm:left-full sm:ml-3">
             권장 비율: <strong>3:2</strong> (예: 1500×1000)
             <br />
             최대 이미지 개수: <strong>6개</strong>
@@ -194,17 +195,21 @@ const ImageUploaderSection = ({
 
       <div className="flex w-full flex-1 flex-col gap-3 xl:flex-row">
         <div
-          className="border-lightGray text-midGray sm:items-around flex flex-1 flex-col items-center justify-center gap-2 rounded border p-6 text-center sm:gap-3 md:gap-5"
+          className="border-lightGray text-midGray sm:items-around flex flex-1 flex-col items-center justify-center gap-2 rounded-lg border p-6 text-center sm:gap-3 md:gap-5"
           onDrop={handleDrop}
           onDragOver={handleDragOver}
         >
           <p className="sm:text-exsm text-xs sm:inline">파일을 이곳에 끌어놓아주세요.</p>
           <p className="text-midGray sm:text-exsm my-2 text-xs sm:inline">OR</p>
-          <label className="text-mainGreen bg-subGreen hover:bg-emerald-00 flex cursor-pointer rounded-full p-4 font-bold">
-            <MdOutlineFileUpload className="sm:hidden" />
-            <span className="sm:text-exsm hidden px-4 text-sm sm:inline">파일 업로드</span>
-            <input type="file" accept="image/*" multiple className="hidden" onChange={handleImageUpload} />
-          </label>
+          <FilePickerButton
+            accept="image/*"
+            multiple
+            onChange={handleImageUpload}
+            className="text-mainGreen bg-subGreen flex cursor-pointer rounded-full p-4 font-bold [--button-accent:var(--color-mainGreen)] hover:bg-emerald-100"
+          >
+            <MdOutlineFileUpload className="sm:hidden" aria-hidden />
+            <span className="sm:text-exsm sr-only sm:not-sr-only sm:px-4">파일 업로드</span>
+          </FilePickerButton>
         </div>
         <SortableImages
           images={images}
