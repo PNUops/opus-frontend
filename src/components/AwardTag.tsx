@@ -50,40 +50,43 @@ const AwardTag = ({ awardName, awardColor, onClick, onRemove }: AwardTagProps) =
       </span>
     );
   }
+
+  const label = (
+    <>
+      <FaAward className="mr-1 shrink-0" aria-hidden />
+      <span className="truncate">{awardName}</span>
+    </>
+  );
   return (
     <span
-      className={`award-tag relative inline-flex max-w-full min-w-0 items-center justify-center overflow-hidden rounded-full border px-4 py-0.5 text-sm font-medium text-white ${onClick ? 'hover:cursor-pointer hover:brightness-90' : ''}`}
-      style={{
-        backgroundColor: awardColor,
-        borderColor: awardColor,
-      }}
-      onClick={onClick}
+      className="award-tag inline-flex max-w-full min-w-0 items-center justify-center overflow-hidden rounded-full border text-sm font-medium text-white"
+      style={{ backgroundColor: awardColor, borderColor: awardColor }}
     >
       <span className="award-shimmer" />
-      <FaAward className="relative z-10 mr-1 shrink-0" />
-      <span
-        className="relative z-10 max-w-full min-w-0 truncate overflow-hidden text-ellipsis whitespace-nowrap"
-        style={{ display: 'inline-block', minWidth: 0, maxWidth: '100%' }}
-      >
-        {awardName}
-      </span>
+      {onClick ? (
+        <Button
+          type="button"
+          variant="unstyled"
+          onClick={onClick}
+          className="relative z-10 inline-flex min-w-0 items-center rounded-full px-4 py-0.5 hover:brightness-90 focus-visible:ring-inset"
+        >
+          {label}
+        </Button>
+      ) : (
+        <span className="relative z-10 inline-flex min-w-0 items-center px-4 py-0.5">{label}</span>
+      )}
       {onRemove && (
         <Button
           variant="unstyled"
           type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            if (onRemove) {
-              onRemove();
-            }
-          }}
-          className="ml-2 shrink-0 rounded-full bg-white/40 p-1 text-white outline-none hover:bg-white/70"
+          aria-label={`${awardName} 삭제`}
+          onClick={onRemove}
+          className="relative z-10 mr-2 shrink-0 rounded-full bg-white/40 p-1 hover:bg-white/70"
         >
-          <FiX size={15} className="hover:cursor-pointer" />
+          <FiX size={15} aria-hidden />
         </Button>
       )}
     </span>
   );
 };
-
 export default AwardTag;
