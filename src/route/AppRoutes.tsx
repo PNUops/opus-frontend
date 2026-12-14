@@ -72,13 +72,14 @@ const AppRoutes = () =>
           children: [
             { path: 'signin', element: <SignInPage /> },
             { path: 'signup', element: <SignUpPage /> },
+            { path: 'find', element: <FindPage /> },
           ],
         },
         {
           element: <FullContainerLayout />,
           children: [
             { path: 'contest/:contestId/teams/edit/:teamId', element: <ProjectEditPage /> },
-            { path: 'find', element: <FindPage /> },
+
             { path: 'oauth/callback', element: <OAuthCallback /> },
             {
               path: 'invitations/:token',
