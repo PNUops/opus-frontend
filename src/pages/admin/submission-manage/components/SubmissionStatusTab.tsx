@@ -6,7 +6,7 @@ import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { Download, Eye, MessageSquare, RefreshCw, Search } from 'lucide-react';
 import type { SubmissionFileResponseDto, SubmissionStatus, SubmissionStatusResponseDto } from '@dto/submissionDto';
 
-import { AdminFilterSelect as FilterDropDown } from '@components/admin/AdminFilterSelect';
+import { AdminFilterSelect } from '@components/admin/AdminFilterSelect';
 import Pagination from '@components/Pagination';
 import { Sheet, SheetContent, SheetTitle } from '@components/ui/sheet';
 import { useToast } from '@hooks/useToast';
@@ -186,9 +186,7 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
             },
           ]}
         >
-          <FilterDropDown
-            variant="select"
-            label={typeOptions.find((o) => o.value === typeFilter)?.label ?? '제출 항목'}
+          <AdminFilterSelect
             value={typeFilter}
             options={typeOptions}
             onChange={(v) => {
@@ -196,16 +194,12 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
               resetToFirstPage();
             }}
           />
-          <FilterDropDown<SubmissionStatusFilter>
-            variant="select"
-            label={SUBMISSION_STATUS_FILTER_OPTIONS.find((o) => o.value === statusFilter)?.label ?? '제출 상태'}
+          <AdminFilterSelect<SubmissionStatusFilter>
             value={statusFilter}
             options={SUBMISSION_STATUS_FILTER_OPTIONS}
             onChange={handleStatusChange}
           />
-          <FilterDropDown
-            variant="select"
-            label={trackOptions.find((o) => o.value === trackFilter)?.label ?? '분과'}
+          <AdminFilterSelect
             value={trackFilter}
             options={trackOptions}
             onChange={(v) => {

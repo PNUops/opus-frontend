@@ -1,3 +1,4 @@
+import type { SelectOptions } from '@components/ui/select';
 import type {
   SubmissionFileFormat,
   SubmissionOperationStatus,
@@ -110,9 +111,9 @@ export const FILE_SIZE_OPTIONS: { label: string; value: number }[] = [
   { label: '1GB', value: 1024 },
 ];
 
-/** 운영 상태 필터 옵션 (FilterDropDown용) */
-export const OPERATION_STATUS_FILTER_OPTIONS: { label: string; value: SubmissionOperationStatus | '' }[] = [
-  { label: '전체', value: '' },
+/** 운영 상태 필터 옵션 */
+export const OPERATION_STATUS_FILTER_OPTIONS: SelectOptions<SubmissionOperationStatus | ''> = [
+  { label: '운영 상태', menuLabel: '전체', value: '' },
   { label: '진행 중', value: 'IN_PROGRESS' },
   { label: '마감', value: 'CLOSED' },
   { label: '예정', value: 'SCHEDULED' },

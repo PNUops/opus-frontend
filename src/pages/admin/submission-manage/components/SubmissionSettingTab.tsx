@@ -10,7 +10,7 @@ import {
   AdminPopoverEditButton,
   AdminPopoverMenu,
 } from '@components/admin';
-import { AdminFilterSelect as FilterDropDown } from '@components/admin/AdminFilterSelect';
+import { AdminFilterSelect } from '@components/admin/AdminFilterSelect';
 import { Dialog, DialogContent, DialogTitle } from '@components/ui/dialog';
 import { useToast } from '@hooks/useToast';
 import { useContestIdOrRedirect } from '@hooks/useId';
@@ -117,9 +117,6 @@ export const SubmissionSettingTab = ({ onViewStatus }: SubmissionSettingTabProps
     [submissions, statusFilter],
   );
 
-  const statusFilterLabel =
-    OPERATION_STATUS_FILTER_OPTIONS.find((option) => option.value === statusFilter)?.label ?? '운영 상태';
-
   const handleEdit = (submission: SubmissionItemResponseDto) => {
     updateMutation.reset();
     setModalState({ mode: 'edit', item: submission });
@@ -142,9 +139,7 @@ export const SubmissionSettingTab = ({ onViewStatus }: SubmissionSettingTabProps
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <FilterDropDown<StatusFilter>
-          variant="select"
-          label={statusFilter === '' ? '운영 상태' : statusFilterLabel}
+        <AdminFilterSelect<StatusFilter>
           value={statusFilter}
           options={OPERATION_STATUS_FILTER_OPTIONS}
           onChange={setStatusFilter}

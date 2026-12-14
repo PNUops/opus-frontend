@@ -6,7 +6,7 @@ import { Download, RefreshCw } from 'lucide-react';
 
 import { AdminActionButton } from '@components/admin';
 import Checkbox from '@components/ui/Checkbox';
-import { AdminFilterSelect as FilterDropDown } from '@components/admin/AdminFilterSelect';
+import { AdminFilterSelect } from '@components/admin/AdminFilterSelect';
 import { useToast } from '@hooks/useToast';
 import { useContestIdOrRedirect } from '@hooks/useId';
 import { postSubmissionDownloads } from '@apis/submission';
@@ -138,20 +138,8 @@ export const SubmissionDownloadTab = () => {
               { id: 'track', label: '분과', value: trackFilter, options: trackOptions, onChange: setTrackFilter },
             ]}
           >
-            <FilterDropDown
-              variant="select"
-              label={typeOptions.find((o) => o.value === typeFilter)?.label ?? '제출 항목'}
-              value={typeFilter}
-              options={typeOptions}
-              onChange={setTypeFilter}
-            />
-            <FilterDropDown
-              variant="select"
-              label={trackOptions.find((o) => o.value === trackFilter)?.label ?? '분과'}
-              value={trackFilter}
-              options={trackOptions}
-              onChange={setTrackFilter}
-            />
+            <AdminFilterSelect value={typeFilter} options={typeOptions} onChange={setTypeFilter} />
+            <AdminFilterSelect value={trackFilter} options={trackOptions} onChange={setTrackFilter} />
             <Button
               variant="unstyled"
               type="button"

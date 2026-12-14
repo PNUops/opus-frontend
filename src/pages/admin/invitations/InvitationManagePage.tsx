@@ -73,7 +73,6 @@ const InvitationManagePage = () => {
         <AdminQueryState query={contests} label="대회 목록">
           <AdminFilterSelect
             className="w-full min-w-0"
-            label={contestOptions.find((o) => o.value === contest)?.label ?? '대회 전체'}
             value={contest}
             options={contestOptions}
             onChange={(v) => {
@@ -84,7 +83,6 @@ const InvitationManagePage = () => {
         </AdminQueryState>
         <AdminFilterSelect
           className="w-full min-w-0"
-          label={status ? statusLabels[status] : '초대 상태 전체'}
           value={status}
           options={[{ value: '', label: '초대 상태 전체' }, ...statuses]}
           onChange={(v) => {
