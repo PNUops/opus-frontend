@@ -105,7 +105,9 @@ const Invitation = ({ token }: { token: string }) => {
     return (
       <>
         <p role="alert">초대 정보를 불러오지 못했습니다.</p>
-        <Button onClick={() => void refetch()}>다시 조회</Button>
+        <Button loading={query.isFetching} onClick={() => void refetch()}>
+          다시 조회
+        </Button>
       </>
     );
   if (!data) return <p role="status">초대 정보를 확인하고 있습니다.</p>;
@@ -113,7 +115,7 @@ const Invitation = ({ token }: { token: string }) => {
     return (
       <>
         <p role="status">유효기간이 지나 초대 상태를 다시 확인해야 합니다.</p>
-        <Button disabled={query.isFetching} onClick={() => void refetch()}>
+        <Button loading={query.isFetching} onClick={() => void refetch()}>
           다시 조회
         </Button>
       </>
@@ -136,8 +138,8 @@ const Invitation = ({ token }: { token: string }) => {
       )}
       {error && <p role="alert">{error}</p>}
       {isSignedIn && !switchAccount ? (
-        <Button disabled={busy || query.isFetching} onClick={accept}>
-          {busy ? '처리 중…' : data.status === 'ACCEPTED' ? '내 수락 정보 확인' : '초대 수락'}
+        <Button loading={busy} disabled={query.isFetching} onClick={accept}>
+          {data.status === 'ACCEPTED' ? '내 수락 정보 확인' : '초대 수락'}
         </Button>
       ) : (
         <Button disabled={busy} onClick={login}>

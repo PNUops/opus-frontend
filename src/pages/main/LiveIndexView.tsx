@@ -5,6 +5,7 @@ import { type FallbackProps } from 'react-error-boundary';
 
 import { getMainStats } from '@apis/statistics';
 import { type MainStatsDto } from '@dto/statisticsDto';
+import { Button } from '@components/ui/button';
 
 const STATS_REFRESH_INTERVAL = 10 * 60 * 1000;
 
@@ -117,9 +118,10 @@ const MetricButton = ({
   const Icon = metric.icon;
 
   return (
-    <button
+    <Button
+      variant="unstyled"
       type="button"
-      className="opus-live-metric"
+      className="opus-live-metric [--button-accent:var(--metric-accent,var(--opus-home-cyan))]"
       data-metric={metric.key}
       data-accent={metric.accent}
       data-active={isActive}
@@ -143,7 +145,7 @@ const MetricButton = ({
         </strong>
         <span>{metric.label}</span>
       </span>
-    </button>
+    </Button>
   );
 };
 
@@ -267,9 +269,14 @@ export const LiveIndexError = ({ resetErrorBoundary }: FallbackProps) => (
   <div className="opus-live-index opus-live-index--error" role="alert">
     <p>LIVE INDEX</p>
     <h1>OPUS의 기록을 불러오지 못했습니다.</h1>
-    <button type="button" onClick={resetErrorBoundary}>
+    <Button
+      variant="unstyled"
+      type="button"
+      onClick={resetErrorBoundary}
+      className="[--button-accent:var(--opus-home-cyan)]"
+    >
       다시 불러오기 ↗
-    </button>
+    </Button>
   </div>
 );
 

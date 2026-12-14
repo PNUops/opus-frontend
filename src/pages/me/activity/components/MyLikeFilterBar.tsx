@@ -1,6 +1,7 @@
 import FilterDropDown from './FilterDropDown';
 import useFilterQuery from '../hooks/useFilterQueryData';
 import { FilterState } from '../hooks/useMyLikesFilter';
+import { Button } from '@components/ui/button';
 
 interface Props {
   state: FilterState;
@@ -45,7 +46,9 @@ const MyLikeFilterBar = ({ state, update, reset }: Props) => {
         onChange={(v) => update({ contestId: v, page: '0' })}
       />
 
-      <button onClick={reset}>초기화</button>
+      <Button variant="unstyled" onClick={reset}>
+        초기화
+      </Button>
     </div>
   );
 };

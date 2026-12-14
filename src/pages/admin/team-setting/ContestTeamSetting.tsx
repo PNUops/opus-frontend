@@ -5,6 +5,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useState, useRef } from 'react';
 import { XLSX_MIME_TYPE } from '@constants/contest';
 import { AdminActionButton, AdminHeader } from '@components/admin';
+import { Button } from '@components/ui/button';
 import { Dialog } from '@components/ui/dialog';
 import { cn } from '@utils/classname';
 import { postBulkAddTeams } from '@apis/contest';
@@ -143,7 +144,8 @@ const ContestTeamSetting = ({
             <span className="min-w-0 text-sm font-medium break-all" title={file.name}>
               {file.name}
             </span>
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               aria-label="선택한 파일 삭제"
               disabled={bulkAddTeams.isPending}
@@ -151,15 +153,16 @@ const ContestTeamSetting = ({
               className="shrink-0 rounded-full p-1 hover:bg-gray-200"
             >
               <FiX size={18} />
-            </button>
+            </Button>
           </div>
         ) : (
           <>
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               disabled={bulkAddTeams.isPending}
               onClick={handleAreaClick}
-              className="focus-visible:outline-mainBlue flex flex-col items-center gap-3 rounded-md px-4 py-2 text-sm text-neutral-600 focus-visible:outline-2"
+              className="flex flex-col items-center gap-3 rounded-md px-4 py-2 text-sm text-neutral-600 [--button-accent:var(--color-mainBlue)]"
             >
               <span
                 className={cn(
@@ -183,7 +186,7 @@ const ContestTeamSetting = ({
                 )}
               </span>
               <span>지원되는 파일 형식: .xlsx{maxFileSizeMb && ` · 최대 ${maxFileSizeMb}MB`}</span>
-            </button>
+            </Button>
           </>
         )}
       </div>

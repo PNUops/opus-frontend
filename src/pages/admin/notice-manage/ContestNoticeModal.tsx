@@ -109,7 +109,7 @@ export const ContestNoticeModal = ({
           제목
         </label>
         <Input
-          appearance="admin"
+          compact
           disabled={upsertMutation.isPending}
           id="title"
           placeholder="제목을 입력해주세요"
@@ -160,10 +160,10 @@ export const ContestNoticeModal = ({
         <AdminActionButton
           size={'lg'}
           onClick={handleSave}
-          disabled={upsertMutation.isPending || isDescriptionTooLong}
-          aria-busy={upsertMutation.isPending}
+          disabled={isDescriptionTooLong}
+          loading={upsertMutation.isPending}
         >
-          {upsertMutation.isPending ? '저장 중…' : type === 'create' ? '추가' : '저장'}
+          {type === 'create' ? '추가' : '저장'}
         </AdminActionButton>
       </div>
     </DialogContent>

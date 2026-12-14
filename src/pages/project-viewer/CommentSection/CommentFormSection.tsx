@@ -6,6 +6,7 @@ import { CommentCreateRequestDto, CommentDto } from '@dto/projectViewerDto';
 import { postCommentForm } from '@apis/projectViewer';
 import { MY_COMMENTS_QUERY_KEY } from '@queries/me';
 import { teamCommentKeys } from '@queries/teamComments';
+import { Button } from '@components/ui/button';
 
 const MAX_COMMENT_LENGTH = 3000;
 
@@ -93,14 +94,16 @@ const CommentFormSection = ({ teamId }: CommentFormSection) => {
       </div>
 
       <div className="mt-2 flex justify-end">
-        <button
+        <Button
+          variant="unstyled"
+          loading={commentMutation.isPending}
           type="button"
           onClick={handleClick}
           disabled={commentMutation.isPending}
-          className="text-mainGreen text-exsm w-32 rounded-full bg-[#D1F3E1] py-2 font-medium transition-colors duration-200 hover:cursor-pointer hover:bg-[#b2e8cf] focus:bg-[#b2e8cf] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+          className="text-mainGreen text-exsm w-32 rounded-full bg-[#D1F3E1] py-2 font-medium hover:cursor-pointer hover:bg-[#b2e8cf] focus:bg-[#b2e8cf] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
         >
-          {commentMutation.isPending ? '등록 중' : '등록'}
-        </button>
+          등록
+        </Button>
       </div>
     </>
   );

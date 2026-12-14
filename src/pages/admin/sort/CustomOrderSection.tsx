@@ -14,6 +14,7 @@ import { TeamCustomSortData } from '@dto/contestsDto';
 import { contestTeamOption } from '@queries/contest';
 import { putTeamCustomSort } from '@apis/contest';
 import { useContestIdOrRedirect } from '@hooks/useId';
+import { Button } from '@components/ui/button';
 
 const CustomOrderSection = () => {
   const contestId = useContestIdOrRedirect();
@@ -115,15 +116,16 @@ const TeamRow = ({ team }: { team: TeamListItemResponseDto }) => {
           <AwardTag key={award.awardName} awardName={award.awardName ?? ''} awardColor={award.awardColor ?? ''} />
         ))}
       </div>
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         {...attributes}
         {...listeners}
         aria-label={`${teamName} 순서 변경`}
-        className="focus-visible:outline-mainBlue col-start-2 row-start-1 row-end-4 flex size-11 touch-none items-center justify-center rounded-md text-neutral-600 hover:bg-neutral-100 focus-visible:outline-2 lg:col-start-auto lg:row-auto"
+        className="col-start-2 row-start-1 row-end-4 flex size-11 touch-none items-center justify-center rounded-md text-neutral-600 hover:bg-neutral-100 lg:col-start-auto lg:row-auto"
       >
         <PiDotsSixVerticalBold className="text-lg" aria-hidden />
-      </button>
+      </Button>
     </div>
   );
 };

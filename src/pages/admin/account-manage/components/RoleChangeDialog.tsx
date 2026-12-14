@@ -117,8 +117,8 @@ export const RoleChangeDialog = ({ member: initialMember, onClose, refreshMember
       error={action.error}
       onClose={onClose}
       footer={
-        <AdminActionButton onClick={() => void save()} disabled={action.pending || unavailable || !changed}>
-          {action.pending ? '배정 확인 중…' : '역할 변경'}
+        <AdminActionButton onClick={() => void save()} disabled={unavailable || !changed} loading={action.pending}>
+          역할 변경
         </AdminActionButton>
       }
     >

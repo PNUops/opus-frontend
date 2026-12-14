@@ -12,6 +12,7 @@ import { AdvisorContestSummary } from './components/AdvisorContestSummary';
 import { AdvisorProjectList } from './components/AdvisorProjectList';
 import { useAdvisorSelection } from './hooks/useAdvisorSelection';
 import type { AdvisorActivityContest, AdvisorProject, AdvisorSubmissionFile } from './types';
+import { Button } from '@components/ui/button';
 
 const MAX_FEEDBACK_FILE_COUNT = 5;
 type FeedbackEdit = { description?: string; files: AdvisorSubmissionFile[]; removeFileIds: number[] };
@@ -390,14 +391,15 @@ const AdvisorActivityMessage = ({
     <h2 className="text-base font-bold text-neutral-900">{title}</h2>
     <p className="text-midGray text-sm">{description}</p>
     {onRetry && (
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         onClick={onRetry}
-        className="border-lightGray hover:bg-whiteGray inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold text-neutral-800 transition-colors"
+        className="border-lightGray hover:bg-whiteGray inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold text-neutral-800"
       >
         <RefreshCw size={16} />
         다시 시도
-      </button>
+      </Button>
     )}
   </div>
 );

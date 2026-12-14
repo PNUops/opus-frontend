@@ -23,6 +23,7 @@ import type { SubmissionStatus, SubmissionStatusResponseDto } from '@dto/submiss
 import { SubmissionStatusBadge } from './SubmissionBadges';
 import { SubmissionDetailDrawer } from './SubmissionDetailDrawer';
 import { SubmissionFeedbackDrawer } from './SubmissionFeedbackDrawer';
+import { Button } from '@components/ui/button';
 
 const PAGE_SIZE = 10;
 
@@ -223,7 +224,7 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
         <div className="relative min-w-0 flex-1">
           <Search size={16} className="text-midGray absolute top-1/2 left-3 -translate-y-1/2" />
           <Input
-            appearance="admin"
+            compact
             type="text"
             value={search}
             onChange={(e) => {
@@ -235,14 +236,15 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
             className="w-full pl-9 text-sm"
           />
         </div>
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           onClick={handleReset}
           aria-label="필터 초기화"
-          className="border-lightGray hover:bg-whiteGray focus-visible:outline-mainBlue hidden size-11 items-center justify-center rounded-md border text-neutral-600 transition-colors focus-visible:outline-2 sm:flex"
+          className="border-lightGray hover:bg-whiteGray hidden size-11 items-center justify-center rounded-md border text-neutral-600 sm:flex"
         >
           <RefreshCw size={16} />
-        </button>
+        </Button>
       </div>
 
       {/* 통계 */}
@@ -422,18 +424,21 @@ const DrawerLoading = () => (
 
 const ActionIconButton = ({ label, icon, onClick, variant = 'soft', disabled = false }: ActionIconButtonProps) => {
   return (
-    <button
+    <Button
+      variant="unstyled"
       type="button"
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
       title={label}
       className={cn(
-        'focus-visible:outline-mainBlue flex size-11 items-center justify-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40',
-        variant === 'solid' ? 'bg-mainBlue text-white hover:bg-blue-800' : 'text-mainBlue bg-blue-50 hover:bg-blue-100',
+        'flex size-11 items-center justify-center rounded-md disabled:opacity-40',
+        variant === 'solid'
+          ? 'bg-mainBlue text-white [--button-accent:var(--color-mainBlue)] hover:bg-blue-800'
+          : 'text-mainBlue bg-blue-50 hover:bg-blue-100',
       )}
     >
       {icon}
-    </button>
+    </Button>
   );
 };

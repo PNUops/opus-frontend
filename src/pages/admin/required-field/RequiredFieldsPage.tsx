@@ -12,8 +12,8 @@ const RequiredFieldsPage: React.FC = () => {
   return (
     <div className="flex flex-col gap-8">
       <AdminHeader title="필수 항목 설정" description="프로젝트 생성/수정 폼의 필수 항목을 설정합니다.">
-        <AdminActionButton className="" disabled={isPending} onClick={() => handleSave()}>
-          {isPending ? '저장 중...' : '저장'}
+        <AdminActionButton loading={isPending} onClick={() => handleSave()}>
+          저장
         </AdminActionButton>
       </AdminHeader>
       <QueryWrapper loadingStyle="h-[794px] my-0 rounded-lg" errorStyle="h-[300px]">

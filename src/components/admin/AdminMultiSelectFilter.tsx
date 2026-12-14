@@ -1,6 +1,8 @@
 import { ChevronDown } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover';
 import useDebouncedInput from '@hooks/useDebouncedInput';
+import { Button } from '@components/ui/button';
+import { cn } from '@utils/classname';
 
 interface AdminMultiSelectFilterProps<T extends string> {
   label: string;
@@ -22,9 +24,14 @@ export const AdminMultiSelectFilter = <T extends string>({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button
+        <Button
+          variant="unstyled"
           type="button"
-          className="group border-lightGray hover:border-mainBlue/40 focus-visible:border-mainBlue focus-visible:ring-mainBlue/20 data-[state=open]:border-mainBlue data-[state=open]:ring-mainBlue/20 flex min-h-11 items-center gap-3 rounded-md border bg-white px-3 py-2.5 text-sm text-neutral-900 transition-[border-color,background-color,box-shadow] duration-300 ease-in-out focus-visible:ring-2 focus-visible:outline-none data-[state=open]:bg-blue-50/40 data-[state=open]:ring-2 motion-reduce:transition-none"
+          className={cn(
+            'group border-lightGray hover:border-mainBlue/40 flex min-h-11 items-center gap-3 rounded-md border bg-white px-3 py-2.5 text-sm text-neutral-900',
+            'data-[state=open]:border-mainBlue [--button-accent:var(--color-mainBlue)] data-[state=open]:bg-blue-50/40',
+            'data-[state=open]:not-focus-visible:ring-mainBlue/20 data-[state=open]:not-focus-visible:ring-2',
+          )}
         >
           <span>{label}</span>
           <span className="text-mainBlue group-data-[state=open]:bg-mainBlue min-w-6 rounded-2xl bg-blue-50 p-1 text-center text-xs font-medium tabular-nums transition-colors duration-300 ease-in-out group-data-[state=open]:text-white motion-reduce:transition-none">
@@ -35,7 +42,7 @@ export const AdminMultiSelectFilter = <T extends string>({
             aria-hidden
             className="transition-transform duration-300 ease-in-out group-data-[state=open]:rotate-180 motion-reduce:transition-none"
           />
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent
         align="start"
@@ -45,27 +52,29 @@ export const AdminMultiSelectFilter = <T extends string>({
         <fieldset>
           <legend className="sr-only">{label}</legend>
           <div className="mb-2 flex items-center gap-1 px-2 text-sm">
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               aria-label={`${label} 전체 선택`}
               disabled={options.every((option) => selectedValues.includes(option.value))}
               onClick={() => setSelectedValues(options.map((option) => option.value))}
-              className="text-mainBlue focus-visible:ring-mainBlue min-h-11 rounded-sm px-1 transition-[color,box-shadow] duration-300 ease-in-out hover:underline focus-visible:ring-2 focus-visible:outline-none disabled:text-neutral-400 disabled:no-underline motion-reduce:transition-none"
+              className="text-mainBlue min-h-11 rounded-sm px-1 hover:underline disabled:text-neutral-400 disabled:no-underline"
             >
               전체
-            </button>
+            </Button>
             <span aria-hidden="true" className="text-neutral-400">
               ·
             </span>
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               aria-label={`${label} 선택 초기화`}
               disabled={selectedValues.length === 0}
               onClick={() => setSelectedValues([])}
-              className="text-mainBlue focus-visible:ring-mainBlue min-h-11 rounded-sm px-1 transition-[color,box-shadow] duration-300 ease-in-out hover:underline focus-visible:ring-2 focus-visible:outline-none disabled:text-neutral-400 disabled:no-underline motion-reduce:transition-none"
+              className="text-mainBlue min-h-11 rounded-sm px-1 hover:underline disabled:text-neutral-400 disabled:no-underline"
             >
               초기화
-            </button>
+            </Button>
           </div>
           <div className="flex flex-col gap-1">
             {options.map((option) => (

@@ -10,6 +10,7 @@ import { CommentDto } from '@dto/projectViewerDto';
 import useAuth from '@hooks/useAuth';
 import { useToast } from '@hooks/useToast';
 import { teamCommentKeys } from '@queries/teamComments';
+import { Button } from '@components/ui/button';
 
 const MAX_FEEDBACK_LENGTH = 3000;
 
@@ -103,7 +104,8 @@ const FeedbackItem = ({ feedback, teamId }: FeedbackItemProps) => {
           {isMine && (
             <div className="text-midGray bg-whiteGray flex items-center rounded-md">
               <div className="group relative">
-                <button
+                <Button
+                  variant="unstyled"
                   type="button"
                   aria-label="피드백 수정"
                   onClick={() => {
@@ -113,21 +115,22 @@ const FeedbackItem = ({ feedback, teamId }: FeedbackItemProps) => {
                   className={`cursor-pointer px-3 ${isEditing ? 'text-mainGreen' : 'hover:text-mainGreen'} focus:text-mainGreen text-midGray focus:outline-none`}
                 >
                   <RiPencilFill size={18} />
-                </button>
+                </Button>
                 <div className="bg-mainGreen absolute -top-8 left-1/2 -translate-x-1/2 rounded px-2 py-1 text-xs font-normal whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-50">
                   피드백 수정
                 </div>
               </div>
               <div className="bg-lightGray h-4 w-px" />
               <div className="group relative">
-                <button
+                <Button
+                  variant="unstyled"
                   type="button"
                   aria-label="피드백 삭제"
                   onClick={() => setShowConfirm(true)}
                   className="text-midGray hover:text-mainRed focus:text-mainRed cursor-pointer px-3 focus:outline-none"
                 >
                   <IoRemoveCircle size={18} />
-                </button>
+                </Button>
                 <div className="absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-red-500 px-2 py-1 text-xs font-normal whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-50">
                   피드백 삭제
                 </div>
@@ -153,22 +156,25 @@ const FeedbackItem = ({ feedback, teamId }: FeedbackItemProps) => {
             </div>
           </div>
           <div className="flex justify-end gap-2">
-            <button
+            <Button
+              variant="unstyled"
+              loading={editMutation.isPending}
               type="button"
               onClick={handleEdit}
               disabled={editMutation.isPending}
-              className="bg-mainGreen text-exsm text-whiteGray rounded-full px-5 py-1 transition hover:cursor-pointer hover:bg-emerald-600 focus:bg-emerald-600 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+              className="bg-mainGreen text-exsm text-whiteGray rounded-full px-5 py-1 transition [--button-accent:var(--color-mainGreen)] hover:cursor-pointer hover:bg-emerald-600 focus:bg-emerald-600 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {editMutation.isPending ? '저장 중' : '저장'}
-            </button>
-            <button
+              저장
+            </Button>
+            <Button
+              variant="unstyled"
               type="button"
               onClick={() => setIsEditing(false)}
               disabled={editMutation.isPending}
               className="text-exsm border-lightGray text-midGray hover:bg-lightGray focus:bg-lightGray rounded-full border px-5 py-1 transition hover:cursor-pointer focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             >
               취소
-            </button>
+            </Button>
           </div>
         </div>
       ) : (
