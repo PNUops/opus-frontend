@@ -2,11 +2,12 @@ import SignInForm from './SignInForm';
 import SignInOptions from './SignInOptions';
 import { Link, useLocation } from 'react-router-dom';
 import { safeInvitationPath } from '@utils/invitation';
+import { authPageClass } from '../auth/styles';
 
 const SignInPage = () => {
   const invitation = safeInvitationPath(useLocation().state?.invitation);
   return (
-    <div className="m-auto flex w-full max-w-sm flex-col gap-8">
+    <div className={authPageClass}>
       {invitation && <p>초대받은 이메일의 계정으로 로그인해 주세요.</p>}
       <SignInForm invitation={invitation} />
       {invitation ? (

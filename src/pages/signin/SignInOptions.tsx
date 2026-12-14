@@ -4,19 +4,17 @@ import { Arrow as PopoverArrow } from '@radix-ui/react-popover';
 import { ReactNode, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@components/ui/button';
-
-const signInOptionClass =
-  'flex min-h-11 items-center rounded px-1 hover:text-neutral-900 [--button-accent:var(--color-mainBlue)]';
+import { authOptionClass } from '../auth/styles';
 
 const SignInOptions = () => {
   return (
-    <div className="text-midGray flex flex-wrap items-center justify-center gap-x-3 text-sm">
-      <Button asChild variant="unstyled" className={signInOptionClass}>
+    <div className="flex flex-wrap items-center justify-center gap-x-3">
+      <Button asChild variant="unstyled" className={authOptionClass}>
         <Link to="/find">아이디/비밀번호 찾기</Link>
       </Button>
       <span className="bg-lightGray h-4 w-px" aria-hidden="true" />
       <OnboardingNotice>
-        <Button asChild variant="unstyled" className={signInOptionClass}>
+        <Button asChild variant="unstyled" className={authOptionClass}>
           <Link to="/signup">회원가입</Link>
         </Button>
       </OnboardingNotice>

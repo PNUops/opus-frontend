@@ -13,7 +13,7 @@ import GoogleSignInButton from './SocialSignIn/GoogleSignInButton';
 import { getApiErrorMessage } from '@utils/error';
 import { Button } from '@components/ui/button';
 import AuthField from '../auth/AuthField';
-import { authInputClass, authPasswordToggleClass, authPrimaryButtonClass } from '../auth/styles';
+import { authFormClass, authInputClass, authPasswordToggleClass, authPrimaryButtonClass } from '../auth/styles';
 
 const SignInForm = ({ invitation }: { invitation: string | null }) => {
   const [email, setEmail] = useState('');
@@ -57,8 +57,8 @@ const SignInForm = ({ invitation }: { invitation: string | null }) => {
   };
 
   return (
-    <div className="flex w-full flex-col gap-5">
-      <form className="flex w-full flex-col gap-5" onSubmit={handleSubmit} aria-busy={signInMutation.isPending}>
+    <div className={authFormClass}>
+      <form className={authFormClass} onSubmit={handleSubmit} aria-busy={signInMutation.isPending}>
         <AuthField id="signin-email">
           <Input
             id="signin-email"
@@ -78,7 +78,7 @@ const SignInForm = ({ invitation }: { invitation: string | null }) => {
             aria-label="비밀번호"
             name="password"
             autoComplete="current-password"
-            className={`${authInputClass}`}
+            className={authInputClass}
             toggleClassName={authPasswordToggleClass}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
