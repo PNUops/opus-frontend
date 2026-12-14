@@ -25,9 +25,12 @@ test('모바일에서 두 팀의 미제출 6건을 집계하고 마감 전후 �
   await expect(status).toHaveText('미제출');
   await status.click();
   const missingGroup = page.getByRole('group', { name: '미제출', exact: true });
-  await expect(missingGroup.getByRole('option', { name: '전체 미제출' })).toHaveAttribute('aria-selected', 'true');
-  await missingGroup.getByRole('option', { name: '미제출 (기한 지남)' }).click();
-  await expect(status).toHaveText('미제출 (기한 지남)');
+  await expect(missingGroup.getByRole('option', { name: '전체', exact: true })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await missingGroup.getByRole('option', { name: '마감 후' }).click();
+  await expect(status).toHaveText('마감 후 미제출');
   await page.getByRole('button', { name: '결과 보기' }).click();
   await expect(list.getByRole('listitem')).toHaveCount(2);
   await expect(missing).toHaveAttribute('aria-pressed', 'true');
@@ -54,7 +57,8 @@ test('상태 카드와 드롭다운을 동기화하고 다른 조건과 대회 �
   await late.click();
   await expect(table.getByRole('cell', { name: '지각 제출' })).toHaveCount(1);
   await page.getByRole('combobox', { name: '지각 제출' }).click();
-  await page.getByRole('option', { name: '정시·지각 제출 전체' }).click();
+  const completedGroup = page.getByRole('group', { name: '제출 완료', exact: true });
+  await completedGroup.getByRole('option', { name: '전체', exact: true }).click();
   await expect(page.getByText('전체 3건')).toBeVisible();
   await expect(onTime).toHaveAttribute('aria-pressed', 'true');
   await expect(late).toHaveAttribute('aria-pressed', 'true');
@@ -74,4 +78,11 @@ test('상태 카드와 드롭다운을 동기화하고 다른 조건과 대회 �
   await expect(page.getByText('전체 1건')).toBeVisible();
   await expect(table.getByRole('cell', { name: 'OPS D' })).toBeVisible();
   await expect(missing).toBeVisible();
+
+  await page.getByRole('combobox', { name: '기획서' }).click();
+  await page.getByRole('option', { name: '전체 항목' }).click();
+  await expect(page.getByRole('combobox', { name: '제출 항목' })).toBeVisible();
+  await page.getByRole('combobox', { name: '1 분과' }).click();
+  await page.getByRole('option', { name: '전체 분과' }).click();
+  await expect(page.getByRole('combobox', { name: '분과', exact: true })).toBeVisible();
 });

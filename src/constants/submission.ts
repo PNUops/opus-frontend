@@ -42,7 +42,7 @@ export const SUBMISSION_STATUS_FILTER_OPTIONS: SelectOptions<SubmissionStatusFil
   {
     group: '제출 완료',
     options: [
-      { label: '제출 완료 전체', menuLabel: '정시·지각 제출 전체', value: 'COMPLETED' },
+      { label: '제출 완료 전체', menuLabel: '전체', value: 'COMPLETED' },
       { label: '정시 제출', value: 'SUBMITTED' },
       { label: '지각 제출', value: 'LATE' },
     ],
@@ -50,9 +50,9 @@ export const SUBMISSION_STATUS_FILTER_OPTIONS: SelectOptions<SubmissionStatusFil
   {
     group: '미제출',
     options: [
-      { label: '미제출', menuLabel: '전체 미제출', value: 'MISSING' },
-      { label: '미제출 (기한 남음)', value: 'NOT_SUBMITTED' },
-      { label: '미제출 (기한 지남)', value: 'NOT_SUBMITTED_AFTER_DEADLINE' },
+      { label: '미제출', menuLabel: '전체', value: 'MISSING' },
+      { label: '마감 전 미제출', menuLabel: '마감 전', value: 'NOT_SUBMITTED' },
+      { label: '마감 후 미제출', menuLabel: '마감 후', value: 'NOT_SUBMITTED_AFTER_DEADLINE' },
     ],
   },
 ];
@@ -126,7 +126,7 @@ export const FILE_SIZE_OPTIONS: { label: string; value: number }[] = [
 
 /** 운영 상태 필터 옵션 */
 export const OPERATION_STATUS_FILTER_OPTIONS: SelectOptions<SubmissionOperationStatus | ''> = [
-  { label: '운영 상태', menuLabel: '전체', value: '' },
+  { label: '운영 상태', menuLabel: '전체 상태', value: '' },
   { label: '진행 중', value: 'IN_PROGRESS' },
   { label: '마감', value: 'CLOSED' },
   { label: '예정', value: 'SCHEDULED' },

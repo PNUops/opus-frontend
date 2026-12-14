@@ -38,8 +38,8 @@ const matchesStatus = (status: SubmissionStatus, filter: SubmissionStatusFilter)
   return filter === '' || status === filter;
 };
 
-const toNameOptions = (values: string[], placeholder: string) => [
-  { label: placeholder, value: '' },
+const toNameOptions = (values: string[], label: string, menuLabel: string) => [
+  { label, menuLabel, value: '' },
   ...[...new Set(values)].map((v) => ({ label: v, value: v })),
 ];
 
@@ -107,6 +107,7 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
       toNameOptions(
         submissions.map((s) => s.submissionItemName),
         '제출 항목',
+        '전체 항목',
       ),
     [submissions],
   );
@@ -115,6 +116,7 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
       toNameOptions(
         submissions.map((s) => s.trackName),
         '분과',
+        '전체 분과',
       ),
     [submissions],
   );
