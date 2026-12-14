@@ -7,12 +7,12 @@ import { LuInfo } from 'react-icons/lu';
 
 import { AdminActionButton } from '@components/admin';
 import { DialogClose, DialogContent, DialogTitle } from '@components/ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select';
+import { OptionSelect } from '@components/ui/select';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@components/ToolTip';
 import { useToast } from '@hooks/useToast';
 import { cn } from '@components/lib/utils';
 import { FILE_SIZE_OPTIONS, VISIBILITY_DESCRIPTION, VISIBILITY_LABEL, VISIBILITY_OPTIONS } from '@constants/submission';
-import type { SubmissionItemRequestDto, SubmissionVisibility } from '@dto/submissionDto';
+import type { SubmissionItemRequestDto } from '@dto/submissionDto';
 
 import type { SubmissionFormValues } from '../types/submission';
 import { FileFormatSelect } from './FileFormatSelect';
@@ -142,22 +142,15 @@ export const SubmissionFormModal = ({
         </FormRow>
 
         <FormRow label="대상 분과">
-          <Select
-            value={values.trackId === null ? ALL_TRACKS : String(values.trackId)}
-            onValueChange={(v) => update('trackId', v === ALL_TRACKS ? null : Number(v))}
-          >
-            <SelectTrigger aria-label="대상 분과" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={ALL_TRACKS}>전체</SelectItem>
-              {tracks.map((track) => (
-                <SelectItem key={track.trackId} value={String(track.trackId)}>
-                  {track.trackName}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <OptionSelect<string | number>
+            aria-label="대상 분과"
+            value={values.trackId ?? ALL_TRACKS}
+            options={[
+              { value: ALL_TRACKS, label: '전체' },
+              ...tracks.map((track) => ({ value: track.trackId, label: track.trackName })),
+            ]}
+            onChange={(v) => update('trackId', typeof v === 'number' ? v : null)}
+          />
         </FormRow>
 
         <FormRow label="설명" align="start">
@@ -183,18 +176,12 @@ export const SubmissionFormModal = ({
         </FormRow>
 
         <FormRow label="파일 크기">
-          <Select value={String(values.maxFileSizeMb)} onValueChange={(v) => update('maxFileSizeMb', Number(v))}>
-            <SelectTrigger aria-label="파일 크기" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {FILE_SIZE_OPTIONS.map((option) => (
-                <SelectItem key={option.value} value={String(option.value)}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <OptionSelect
+            aria-label="파일 크기"
+            value={values.maxFileSizeMb}
+            onChange={(v) => update('maxFileSizeMb', v)}
+            options={FILE_SIZE_OPTIONS}
+          />
         </FormRow>
 
         <FormRow label="파일 수">
@@ -222,18 +209,12 @@ export const SubmissionFormModal = ({
         </FormRow>
 
         <FormRow label={<VisibilityLabel />}>
-          <Select value={values.visibility} onValueChange={(v) => update('visibility', v as SubmissionVisibility)}>
-            <SelectTrigger aria-label="공개 범위" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {VISIBILITY_OPTIONS.map((key) => (
-                <SelectItem key={key} value={key}>
-                  {VISIBILITY_LABEL[key]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <OptionSelect
+            aria-label="공개 범위"
+            value={values.visibility}
+            onChange={(v) => update('visibility', v)}
+            options={VISIBILITY_OPTIONS.map((value) => ({ value, label: VISIBILITY_LABEL[value] }))}
+          />
         </FormRow>
       </fieldset>
 

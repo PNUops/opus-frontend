@@ -1,4 +1,4 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select';
+import { OptionSelect } from '@components/ui/select';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { categoryOption } from '@queries/category';
@@ -16,7 +16,7 @@ const CategorySelect = ({ categoryId, onChange }: CategorySelectProps) => {
   const { data: categories } = useSuspenseQuery(categoryOption());
 
   useEffect(() => {
-    if (categories && contests) {
+    if (categories.length && contests) {
       if (!contestId) onChange(categories[0].categoryId.toString());
       else {
         const currentId = contests.find((contest) => contest.contestId === contestId)?.categoryId;
@@ -26,18 +26,13 @@ const CategorySelect = ({ categoryId, onChange }: CategorySelectProps) => {
   }, [contests, categories, contestId]);
 
   return (
-    <Select onValueChange={onChange} value={categoryId}>
-      <SelectTrigger className="w-[250px]">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {categories?.map((category) => (
-          <SelectItem key={category.categoryId} value={`${category.categoryId}`}>
-            {category.categoryName}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+    <OptionSelect
+      aria-label="대회 카테고리"
+      className="w-[250px] max-w-full"
+      value={categoryId}
+      onChange={onChange}
+      options={categories.map((category) => ({ value: String(category.categoryId), label: category.categoryName }))}
+    />
   );
 };
 

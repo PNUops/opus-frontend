@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react';
+import { SelectChevron } from '@components/ui/select';
 import { cn } from '@components/lib/utils';
 import { Button } from '@components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover';
@@ -30,7 +30,7 @@ export const FileFormatSelect = ({ value, onChange, dropdown = false, open, onOp
             variant="unstyled"
             type="button"
             aria-label="파일 형식 선택"
-            className="border-input flex min-h-11 w-full items-center justify-between gap-2 rounded-md border bg-white px-3 text-left text-sm [--button-accent:var(--color-mainBlue)]"
+            className="group/select border-input flex min-h-11 w-full items-center justify-between gap-2 rounded-md border bg-white px-3 text-left text-sm [--button-accent:var(--color-mainBlue)]"
           >
             <span className="flex flex-wrap gap-1">
               {value.length ? (
@@ -43,7 +43,7 @@ export const FileFormatSelect = ({ value, onChange, dropdown = false, open, onOp
                 <span className="text-neutral-500">파일 형식을 선택해 주세요</span>
               )}
             </span>
-            <ChevronDown size={16} className="shrink-0 text-neutral-600" aria-hidden />
+            <SelectChevron className="text-neutral-600" />
           </Button>
         </PopoverTrigger>
         <PopoverContent align="start" className="pointer-events-auto z-[60] w-[var(--radix-popover-trigger-width)] p-2">
