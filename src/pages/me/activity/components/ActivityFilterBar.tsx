@@ -5,6 +5,7 @@ import { getDateRange } from '@pages/me/activity/utils/date';
 import { SortType } from '@pages/me/activity/types/filter';
 import { useEffect, useMemo, useState } from 'react';
 import { TbReload } from 'react-icons/tb';
+import { Button } from '@components/ui/button';
 
 interface ActivityFilterBarProps {
   query: FilterState;
@@ -23,7 +24,6 @@ const ActivityFilterBar = ({
 }: ActivityFilterBarProps) => {
   const { SORT_OPTIONS, DATE_OPTIONS, CATEGORY_OPTIONS, CONTEST_OPTIONS } = useFilterQuery();
   const dateType = query.dateType;
-  const selectedDate = DATE_OPTIONS.find((opt) => opt.value === dateType);
   const today = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const [customStartDate, setCustomStartDate] = useState(query.startDate || today);
   const [customEndDate, setCustomEndDate] = useState(query.endDate || today);
@@ -37,7 +37,6 @@ const ActivityFilterBar = ({
   return (
     <div className="mb-10 flex w-full flex-wrap items-center justify-start gap-4 md:flex-row">
       <FilterDropDown
-        label={SORT_OPTIONS.find((opt) => opt.value === (query.sort || 'latest'))?.label ?? SORT_OPTIONS[0].label}
         value={query.sort || 'latest'}
         options={SORT_OPTIONS}
         onChange={(v) => onQueryChange({ sort: v as SortType, page: '0' })}
@@ -45,7 +44,6 @@ const ActivityFilterBar = ({
 
       <div className="relative">
         <FilterDropDown
-          label={selectedDate?.label ?? DATE_OPTIONS[0].label}
           value={dateType}
           options={DATE_OPTIONS}
           onChange={(v) => {
@@ -93,9 +91,10 @@ const ActivityFilterBar = ({
                 className="border-lightGray rounded-sm border bg-white px-2 py-1 text-sm"
               />
             </div>
-            <button
+            <Button
+              variant="unstyled"
               type="button"
-              className="bg-mainBlue rounded-sm px-2 py-1 text-sm font-medium text-white transition-colors hover:bg-sky-800"
+              className="bg-mainBlue rounded-sm px-2 py-1 text-sm font-medium text-white [--button-accent:var(--color-mainBlue)] hover:bg-sky-800"
               onClick={() =>
                 onQueryChange({
                   dateType: 'custom',
@@ -106,17 +105,13 @@ const ActivityFilterBar = ({
               }
             >
               적용
-            </button>
+            </Button>
           </div>
         )}
       </div>
 
       {showCategory && (
         <FilterDropDown
-          label={
-            CATEGORY_OPTIONS.find((opt) => opt.value === (query.categoryId ? String(query.categoryId) : ''))?.label ??
-            CATEGORY_OPTIONS[0].label
-          }
           value={query.categoryId ? String(query.categoryId) : ''}
           options={CATEGORY_OPTIONS}
           onChange={(v) => onQueryChange({ categoryId: v, page: '0' })}
@@ -125,19 +120,15 @@ const ActivityFilterBar = ({
 
       {showContest && (
         <FilterDropDown
-          label={
-            CONTEST_OPTIONS.find((opt) => opt.value === (query.contestId ? String(query.contestId) : ''))?.label ??
-            CONTEST_OPTIONS[0].label
-          }
           value={query.contestId ? String(query.contestId) : ''}
           options={CONTEST_OPTIONS}
           onChange={(v) => onQueryChange({ contestId: v, page: '0' })}
         />
       )}
 
-      <button onClick={onQueryReset} className="hover:bg-lightGray bg-whiteGray rounded-sm p-1 transition-colors">
+      <Button variant="unstyled" onClick={onQueryReset} className="hover:bg-lightGray bg-whiteGray rounded-sm p-1">
         <TbReload className="size-4" />
-      </button>
+      </Button>
     </div>
   );
 };

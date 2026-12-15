@@ -86,7 +86,7 @@ export const DateTimePicker = ({ label, prevDate, onChange }: DateTimePickerProp
           </PopoverContent>
         </Popover>
         <Input
-          appearance="admin"
+          compact
           type="time"
           id={`${id}-time`}
           value={timeInputValue}

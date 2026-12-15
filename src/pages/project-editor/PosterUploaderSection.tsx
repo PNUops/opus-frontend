@@ -1,3 +1,4 @@
+import { FilePickerButton } from '@components/ui/FilePickerButton';
 import { FiX } from 'react-icons/fi';
 import { MdBrokenImage, MdOutlineFileUpload } from 'react-icons/md';
 import { CgSandClock } from 'react-icons/cg';
@@ -7,6 +8,7 @@ import { PosterResult } from '@apis/projectEditor';
 import { useImageObjectUrl } from '@hooks/useImageBlob';
 import { useToast } from '@hooks/useToast';
 import { imageValidator } from '@utils/image';
+import { Button } from '@components/ui/button';
 
 interface PosterUploaderSectionProps {
   poster: PosterResult | File | undefined;
@@ -97,7 +99,7 @@ const PosterUploaderSection = ({
           <span className="ml-1 inline-flex animate-bounce cursor-help items-center gap-1 rounded-full bg-green-50 px-2 py-1 text-xs text-green-500">
             <HiInformationCircle /> 가이드
           </span>
-          <div className="pointer-events-none absolute top-1/2 right-full z-10 mr-3 w-64 -translate-y-1/2 rounded bg-green-50 p-3 text-xs leading-5 text-green-600 opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-80 group-active:opacity-100 sm:left-full sm:ml-3">
+          <div className="pointer-events-none absolute top-1/2 right-full z-10 mr-3 w-64 -translate-y-1/2 rounded-lg bg-green-50 p-3 text-xs leading-5 text-green-600 opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-80 group-active:opacity-100 sm:left-full sm:ml-3">
             권장 비율: <strong>2:3</strong> (예: 1000×1500)
             <br />
             최대 이미지 개수: <strong>1개</strong>
@@ -112,22 +114,26 @@ const PosterUploaderSection = ({
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-3">
-        <div className="border-lightGray relative h-[260px] w-[160px] overflow-hidden rounded border bg-white">
+        <div className="border-lightGray relative h-[260px] w-[160px] overflow-hidden rounded-lg border bg-white">
           {renderContent()}
           {poster && (
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               onClick={handleRemove}
               className="border-lightGray bg-whiteGray absolute top-2 right-2 rounded-full border p-1"
             >
               <FiX size={13} className="text-midGray" />
-            </button>
+            </Button>
           )}
         </div>
-        <label className="text-mainGreen bg-subGreen inline-flex w-fit cursor-pointer rounded-full px-4 py-2 text-xs font-bold hover:bg-emerald-100">
+        <FilePickerButton
+          accept="image/*"
+          onChange={handleUpload}
+          className="text-mainGreen bg-subGreen inline-flex w-fit cursor-pointer rounded-full px-4 py-2 text-xs font-bold [--button-accent:var(--color-mainGreen)] hover:bg-emerald-100"
+        >
           {poster ? '포스터 변경' : '포스터 업로드'}
-          <input type="file" accept="image/*" className="hidden" onChange={handleUpload} />
-        </label>
+        </FilePickerButton>
       </div>
     </div>
   );

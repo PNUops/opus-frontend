@@ -65,7 +65,7 @@ const ContestCreateForm = () => {
         <div className="flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center">
           <div className="w-[120px] shrink-0 text-neutral-600">대회 이름</div>
           <Input
-            appearance="admin"
+            compact
             aria-label="대회 이름"
             disabled={createContest.isPending}
             value={contestName}
@@ -80,11 +80,11 @@ const ContestCreateForm = () => {
         </AdminActionButton>
         <AdminActionButton
           size="lg"
-          disabled={!contestName || createContest.isPending}
-          aria-busy={createContest.isPending}
+          disabled={!contestName}
+          loading={createContest.isPending}
           onClick={handleCreateContest}
         >
-          {createContest.isPending ? '생성 중…' : '생성하기'}
+          생성하기
         </AdminActionButton>
       </div>
     </div>

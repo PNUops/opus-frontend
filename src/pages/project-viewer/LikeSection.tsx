@@ -1,7 +1,8 @@
 import { ReactNode, useEffect, useId, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { FaHeart, FaSpinner } from 'react-icons/fa';
+import { FaHeart } from 'react-icons/fa';
+import { ButtonLoadingIndicator } from '@components/ui/ButtonLoading';
 import { MdHowToVote } from 'react-icons/md';
 
 import { getMyContestVoteStatus } from '@apis/vote';
@@ -15,6 +16,7 @@ import { useToast } from '@hooks/useToast';
 import { useIsVoteTerm } from '@hooks/useVoteTerm';
 import { invalidateMyLikeActivityQueries, invalidateMyVoteActivityQueries } from '@queries/me';
 import { getApiErrorMessage } from '@utils/error';
+import { Button } from '@components/ui/button';
 
 interface LikeSectionProps {
   contestId: number;
@@ -137,7 +139,8 @@ const LikeSection = ({ contestId, teamId, isLiked, isVoted }: LikeSectionProps) 
             remainingVotesCount={remainingVotesCount}
             maxVotesLimit={maxVotesLimit}
           >
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               aria-pressed={votedState}
               aria-busy={voteMutation.isPending}
@@ -147,19 +150,20 @@ const LikeSection = ({ contestId, teamId, isLiked, isVoted }: LikeSectionProps) 
                 votedState
                   ? 'border-mainGreen bg-subGreen hover:bg-subGreen/70 text-gray-800'
                   : 'border-lightGray hover:border-mainGreen bg-white text-gray-700 hover:text-gray-900'
-              } focus-visible:outline-mainGreen relative inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-wait`}
+              } relative inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium [--button-accent:var(--color-mainGreen)] disabled:cursor-wait`}
             >
               {voteMutation.isPending ? (
-                <FaSpinner aria-hidden size={18} className="animate-spin motion-reduce:animate-none" />
+                <ButtonLoadingIndicator variant="spinner" size={18} />
               ) : (
                 <MdHowToVote aria-hidden size={18} className={votedState ? 'text-mainGreen' : undefined} />
               )}
               <span>투표</span>
-            </button>
+            </Button>
           </VoteCountToolTip>
         </VoteNotice>
       ) : (
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           aria-pressed={likedState}
           aria-busy={likeMutation.isPending}
@@ -169,15 +173,15 @@ const LikeSection = ({ contestId, teamId, isLiked, isVoted }: LikeSectionProps) 
             likedState
               ? 'border-mainGreen bg-subGreen hover:bg-subGreen/70 text-gray-800'
               : 'border-lightGray hover:border-mainGreen bg-white text-gray-700 hover:text-gray-900'
-          } focus-visible:outline-mainGreen relative inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-wait`}
+          } relative inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium [--button-accent:var(--color-mainGreen)] disabled:cursor-wait`}
         >
           {likeMutation.isPending ? (
-            <FaSpinner aria-hidden size={16} className="animate-spin motion-reduce:animate-none" />
+            <ButtonLoadingIndicator variant="spinner" />
           ) : (
             <FaHeart aria-hidden size={16} className={likedState ? 'text-mainGreen' : undefined} />
           )}
           <span>좋아요</span>
-        </button>
+        </Button>
       )}
     </div>
   );
@@ -239,13 +243,14 @@ const VoteNotice = ({ children }: { children: ReactNode }) => {
               </p>
               <p>투표 남용이 의심되는 경우, 경고 없이 제한될 수 있어요.</p>
             </div>
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               onClick={handleConfirm}
-              className="text-mainBlue focus-visible:outline-mainBlue min-h-11 self-end rounded px-3 font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="text-mainBlue min-h-11 self-end rounded px-3 font-medium hover:underline"
             >
               확인
-            </button>
+            </Button>
           </div>
           <PopoverArrow className="fill-white" width={12} height={6} />
         </PopoverContent>

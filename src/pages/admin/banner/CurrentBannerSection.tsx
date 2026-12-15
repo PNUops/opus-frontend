@@ -44,10 +44,10 @@ const CurrentBannerSection = () => {
       <AdminActionButton
         className="ml-auto"
         variant="destructive"
-        disabled={deleteMutation.isPending}
+        loading={deleteMutation.isPending}
         onClick={handleDelete}
       >
-        {deleteMutation.isPending ? '삭제 중...' : '현재 배너 삭제'}
+        현재 배너 삭제
       </AdminActionButton>
     </section>
   );

@@ -42,10 +42,11 @@ export const AssignmentReleaseDialog = ({
     footer={
       <AdminActionButton
         aria-label="배정 해제 후 역할 변경"
-        disabled={pending || unavailable || !consent}
+        disabled={unavailable || !consent}
+        loading={pending}
         onClick={onConfirm}
       >
-        {pending ? '변경 중…' : '해제 후 변경'}
+        해제 후 변경
       </AdminActionButton>
     }
   >

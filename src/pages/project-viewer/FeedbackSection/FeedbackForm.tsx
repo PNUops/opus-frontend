@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { postCommentForm } from '@apis/projectViewer';
 import { useToast } from '@hooks/useToast';
 import { teamCommentKeys } from '@queries/teamComments';
+import { Button } from '@components/ui/button';
 
 const MAX_FEEDBACK_LENGTH = 3000;
 
@@ -52,14 +53,16 @@ const FeedbackForm = ({ teamId }: FeedbackFormProps) => {
       </div>
 
       <div className="mt-2 flex justify-end">
-        <button
+        <Button
+          variant="unstyled"
+          loading={createMutation.isPending}
           type="button"
           onClick={handleSubmit}
           disabled={createMutation.isPending}
-          className="text-mainGreen text-exsm bg-subGreen w-32 rounded-full py-2 font-medium transition-colors duration-200 hover:cursor-pointer hover:bg-[#b2e8cf] focus:bg-[#b2e8cf] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+          className="text-mainGreen text-exsm bg-subGreen w-32 rounded-full py-2 font-medium hover:cursor-pointer hover:bg-[#b2e8cf] focus:bg-[#b2e8cf] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
         >
-          {createMutation.isPending ? '등록 중' : '등록'}
-        </button>
+          등록
+        </Button>
       </div>
     </>
   );

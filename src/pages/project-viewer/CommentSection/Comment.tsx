@@ -10,6 +10,7 @@ import { useToast } from '@hooks/useToast';
 import useAuth from '@hooks/useAuth';
 import { MY_COMMENTS_QUERY_KEY } from '@queries/me';
 import { teamCommentKeys } from '@queries/teamComments';
+import { Button } from '@components/ui/button';
 
 const MAX_COMMENT_LENGTH = 3000;
 
@@ -79,7 +80,8 @@ const Comment = ({ comment, teamId }: CommentProps) => {
           {memberId === currentUserId && (
             <div className="text-midGray bg-whiteGray flex items-center rounded-md">
               <div className="group relative">
-                <button
+                <Button
+                  variant="unstyled"
                   onClick={() => {
                     setIsEditing(true);
                     setEditedDescription(description);
@@ -87,19 +89,20 @@ const Comment = ({ comment, teamId }: CommentProps) => {
                   className={`cursor-pointer px-3 ${isEditing ? 'text-mainGreen' : 'hover:text-mainGreen'} focus:text-mainGreen text-midGray focus:outline-none`}
                 >
                   <RiPencilFill size={18} />
-                </button>
+                </Button>
                 <div className="bg-mainGreen absolute -top-8 left-1/2 -translate-x-1/2 rounded px-2 py-1 text-xs font-normal whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-50">
                   댓글 수정
                 </div>
               </div>
               <div className="bg-lightGray h-4 w-px" />
               <div className="group relative">
-                <button
+                <Button
+                  variant="unstyled"
                   onClick={() => setShowConfirm(true)}
                   className="text-midGray hover:text-mainRed focus:text-mainRed cursor-pointer px-3 focus:outline-none"
                 >
                   <IoRemoveCircle size={18} />
-                </button>
+                </Button>
                 <div className="absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-red-500 px-2 py-1 text-xs font-normal whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-50">
                   댓글 삭제
                 </div>
@@ -126,9 +129,11 @@ const Comment = ({ comment, teamId }: CommentProps) => {
           </div>
 
           <div className="flex justify-end gap-2">
-            <button
+            <Button
+              variant="unstyled"
+              loading={editMutation.isPending}
               type="button"
-              className="bg-mainGreen text-exsm text-whiteGray rounded-full px-5 py-1 transition hover:cursor-pointer hover:bg-emerald-600 focus:bg-emerald-600 focus:outline-none"
+              className="bg-mainGreen text-exsm text-whiteGray rounded-full px-5 py-1 transition [--button-accent:var(--color-mainGreen)] hover:cursor-pointer hover:bg-emerald-600 focus:bg-emerald-600 focus:outline-none"
               disabled={editMutation.isPending}
               onClick={() => {
                 if (!editedDescription.trim()) {
@@ -142,15 +147,16 @@ const Comment = ({ comment, teamId }: CommentProps) => {
                 editMutation.mutate({ commentId, description: editedDescription, teamId });
               }}
             >
-              {editMutation.isPending ? '저장 중' : '저장'}
-            </button>
-            <button
+              저장
+            </Button>
+            <Button
+              variant="unstyled"
               type="button"
               className="text-exsm border-lightGray text-midGray hover:bg-lightGray focus:bg-lightGray rounded-full border px-5 py-1 transition hover:cursor-pointer focus:outline-none"
               onClick={() => setIsEditing(false)}
             >
               취소
-            </button>
+            </Button>
           </div>
         </div>
       ) : (

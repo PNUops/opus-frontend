@@ -19,14 +19,12 @@ export const AccountFilterBar = ({ filters, onChange }: AccountFilterBarProps) =
         onChange={(search) => onChange((current) => ({ ...current, search }))}
       />
       <AdminFilterSelect
-        label={ACCOUNT_STATUS_OPTIONS.find((option) => option.value === filters.status)!.label}
         value={filters.status}
         options={ACCOUNT_STATUS_OPTIONS}
         onChange={(status) => onChange((current) => ({ ...current, status }))}
         className="flex-1 sm:flex-none"
       />
       <AdminFilterSelect
-        label={ACCOUNT_ROLE_OPTIONS.find((option) => option.value === filters.role)!.label}
         value={filters.role}
         options={ACCOUNT_ROLE_OPTIONS}
         onChange={(role) => onChange((current) => ({ ...current, role }))}

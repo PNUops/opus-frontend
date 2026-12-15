@@ -66,7 +66,7 @@ export const ConfirmMemo = ({ memo, onSave, onDelete }: ConfirmMemoProps) => {
             </AdminActionButton>
             <AdminActionButton
               size="sm"
-              className="bg-mainGreen hover:bg-green-700"
+              className="bg-mainGreen [--button-accent:var(--color-mainGreen)] hover:bg-green-700"
               onClick={handleSave}
               disabled={isEmpty}
             >
@@ -83,7 +83,11 @@ export const ConfirmMemo = ({ memo, onSave, onDelete }: ConfirmMemoProps) => {
     return (
       <div className="border-lightGray flex items-center justify-between gap-3 rounded-lg border border-dashed p-3">
         <span className="text-midGray text-sm">작성된 메모가 없어요.</span>
-        <AdminActionButton size="sm" className="bg-mainGreen hover:bg-green-700" onClick={startEdit}>
+        <AdminActionButton
+          size="sm"
+          className="bg-mainGreen [--button-accent:var(--color-mainGreen)] hover:bg-green-700"
+          onClick={startEdit}
+        >
           메모 작성하기
         </AdminActionButton>
       </div>

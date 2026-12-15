@@ -11,6 +11,7 @@ import { bannerOption } from '@queries/banner';
 import { useContestIdOrRedirect } from '@hooks/useId';
 import { AdminActionButton, AdminHeader } from '@components/admin';
 import { getApiErrorMessage } from '@utils/error';
+import { Button } from '@components/ui/button';
 
 const BannerUploadSection = () => {
   const contestId = useContestIdOrRedirect();
@@ -49,8 +50,7 @@ const BannerUploadSection = () => {
 
   const { isDragging, ...dropHandlers } = useFileDrop(setFileAndPreview);
 
-  const handleRemoveFile = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation();
+  const handleRemoveFile = () => {
     setNewBannerFile(null);
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
@@ -78,23 +78,32 @@ const BannerUploadSection = () => {
       <AdminHeader title="신규 배너 등록" />
       <div
         className={cn(
-          'hover:border-mainBlue flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-gray-300 p-10 transition-colors hover:bg-blue-50',
+          'hover:border-mainBlue relative flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-gray-300 p-10 transition-colors hover:bg-blue-50',
           {
             'border-mainBlue bg-blue-50': isDragging,
           },
         )}
         {...dropHandlers}
-        onClick={() => fileInputRef.current?.click()}
       >
+        <Button
+          variant="unstyled"
+          type="button"
+          aria-label="배너 이미지 선택"
+          className="absolute inset-0 rounded-lg [--button-accent:var(--color-mainBlue)]"
+          onClick={() => fileInputRef.current?.click()}
+        />
         {newBannerPreview ? (
-          <div className="relative">
+          <div className="pointer-events-none relative">
             <img src={newBannerPreview} alt="새 배너 미리보기" className="max-h-48 w-auto" />
-            <button
+            <Button
+              variant="unstyled"
+              type="button"
+              aria-label="선택한 배너 이미지 삭제"
               onClick={handleRemoveFile}
-              className="absolute top-[-4px] right-[-4px] rounded-full p-1 hover:bg-gray-200"
+              className="pointer-events-auto absolute top-[-4px] right-[-4px] rounded-full p-1 hover:bg-gray-200"
             >
               <FiX className="stroke-red-600" size={22} />
-            </button>
+            </Button>
           </div>
         ) : (
           <div className="flex flex-col items-center gap-1">
@@ -112,11 +121,12 @@ const BannerUploadSection = () => {
         />
       </div>
       <AdminActionButton
-        disabled={!newBannerFile || uploadMutation.isPending}
+        disabled={!newBannerFile}
+        loading={uploadMutation.isPending}
         className="ml-auto"
         onClick={handleSubmit}
       >
-        {uploadMutation.isPending ? '등록 중...' : '등록하기'}
+        등록하기
       </AdminActionButton>
     </section>
   );

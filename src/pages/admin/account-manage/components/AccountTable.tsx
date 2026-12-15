@@ -14,6 +14,7 @@ import { AdminPermissionDialog } from './AdminPermissionDialog';
 import { WithdrawalDialog } from './WithdrawalDialog';
 import { WithdrawalHistoryDialog } from './WithdrawalHistoryDialog';
 import { getMemberErrorMessage } from '../memberError';
+import { Button } from '@components/ui/button';
 
 type AccountAction = 'roles' | 'permission' | 'withdraw' | 'history';
 type AccountRow = MemberDto & { rowNumber: number };
@@ -122,22 +123,24 @@ const AccountActions = ({
   return (
     <div id={`account-action-${member.memberId}`}>
       {member.status === 'WITHDRAWN' ? (
-        <button
+        <Button
+          variant="unstyled"
           type="button"
-          className="text-mainBlue focus-visible:outline-mainBlue min-h-11 rounded-md px-2 text-sm whitespace-nowrap focus-visible:outline-2"
+          className="text-mainBlue min-h-11 rounded-md px-2 text-sm whitespace-nowrap"
           onClick={() => onAction('history', member)}
         >
           탈퇴 내역
-        </button>
+        </Button>
       ) : (
         <AdminPopoverMenu label={`${member.name} 계정 작업`} open={open} onOpenChange={setOpen}>
           {actions.map(({ kind, label, reason, icon: Icon }) => (
             <div key={kind} className={`max-w-64 ${kind === 'withdraw' ? 'border-lightGray mt-1 border-t pt-1' : ''}`}>
-              <button
+              <Button
+                variant="unstyled"
                 type="button"
                 disabled={!!reason}
                 aria-describedby={reason ? `restriction-${member.memberId}-${kind}` : undefined}
-                className={`hover:bg-whiteGray focus-visible:outline-mainBlue flex min-h-11 w-full items-center gap-2.5 rounded-sm px-2 py-2 text-left text-sm focus-visible:outline-2 disabled:cursor-not-allowed disabled:text-neutral-400 ${kind === 'withdraw' ? 'text-mainRed' : 'text-neutral-700'}`}
+                className={`hover:bg-whiteGray flex min-h-11 w-full items-center gap-2.5 rounded-sm px-2 py-2 text-left text-sm disabled:cursor-not-allowed disabled:text-neutral-400 ${kind === 'withdraw' ? 'text-mainRed' : 'text-neutral-700'}`}
                 onClick={() => {
                   setOpen(false);
                   onAction(kind, member);
@@ -145,7 +148,7 @@ const AccountActions = ({
               >
                 <Icon size={24} aria-hidden className="shrink-0" />
                 {label}
-              </button>
+              </Button>
               {reason && (
                 <p
                   id={`restriction-${member.memberId}-${kind}`}

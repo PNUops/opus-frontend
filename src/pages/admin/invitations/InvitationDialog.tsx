@@ -56,15 +56,17 @@ const IssueForm = ({ submit, busy }: { submit: (data: InvitationRequest) => void
         </div>
         <label>
           이름
-          <Input appearance="admin" name="name" required pattern=".*\S.*" maxLength={255} />
+          <Input compact name="name" required pattern=".*\S.*" maxLength={255} />
         </label>
         <label>
           이메일
-          <Input appearance="admin" type="email" name="email" required maxLength={255} />
+          <Input compact type="email" name="email" required maxLength={255} />
         </label>
         {!contests.data?.length && <p>초대를 발급할 대회가 없습니다.</p>}
         <p>링크는 48시간 동안 유효합니다. 발급 후 복사해 멘토에게 직접 전달해 주세요.</p>
-        <AdminActionButton disabled={busy || !contestId}>{busy ? '발급 중…' : '링크 발급'}</AdminActionButton>
+        <AdminActionButton disabled={!contestId} loading={busy}>
+          링크 발급
+        </AdminActionButton>
       </form>
     </AdminQueryState>
   );
@@ -88,7 +90,7 @@ const IssuedLink = ({ result }: { result: IssuedInvitation }) => {
       <p>창을 닫으면 이 링크를 다시 볼 수 없습니다. 외부멘토에게 직접 전달해 주세요.</p>
       <p>만료 시각 {displayTime(result.expiresAt)}</p>
       <Input
-        appearance="admin"
+        compact
         ref={input}
         autoFocus
         aria-label="초대 링크"
@@ -207,14 +209,11 @@ const InvitationDialog = ({
                 </p>
                 <AdminActionButton
                   variant={action.kind === 'cancel' ? 'destructive' : 'default'}
-                  disabled={busy || (action.kind === 'reissue' && remaining > 0)}
+                  disabled={action.kind === 'reissue' && remaining > 0}
+                  loading={busy}
                   onClick={() => void run()}
                 >
-                  {busy
-                    ? '처리 중…'
-                    : action.kind === 'reissue' && remaining > 0
-                      ? remaining + '초 후 재발급'
-                      : titles[action.kind]}
+                  {action.kind === 'reissue' && remaining > 0 ? remaining + '초 후 재발급' : titles[action.kind]}
                 </AdminActionButton>
               </>
             )}

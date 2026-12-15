@@ -7,6 +7,7 @@ import LiveIndexView, { LiveIndexError, LiveIndexSkeleton } from './LiveIndexVie
 import MainViewTransition, { type MainViewTransitionDirection } from './MainViewTransition';
 import './EditorialHome.css';
 import './LiveIndex.css';
+import { Button } from '@components/ui/button';
 
 type MainView = 'default' | 'live-index';
 
@@ -102,15 +103,16 @@ const MainPage = () => {
         onExploreContests={handleExploreContests}
         statisticsAction={
           view === 'default' && (
-            <button
+            <Button
+              variant="unstyled"
               ref={liveIndexTriggerRef}
               type="button"
-              className="opus-live-index-trigger"
+              className="opus-live-index-trigger shadow-[0_8px_24px_rgba(0,10,31,0.24)] [--button-accent:var(--opus-home-cyan)]"
               onClick={() => moveToView('live-index')}
               disabled={transitionDirection !== null}
             >
               숫자로 보는 OPUS <span aria-hidden="true">↗</span>
-            </button>
+            </Button>
           )
         }
       />
@@ -134,15 +136,16 @@ const MainPage = () => {
           </>
         ) : (
           <section className="opus-live-index-shell" aria-label="OPUS Live Index">
-            <button
+            <Button
+              variant="unstyled"
               ref={liveIndexBackRef}
               type="button"
-              className="opus-live-index__back"
+              className="opus-live-index__back [--button-accent:var(--opus-home-cyan)]"
               onClick={() => moveToView('default')}
               disabled={transitionDirection !== null}
             >
               <span aria-hidden="true">←</span> 콘텐츠로 돌아가기
-            </button>
+            </Button>
             <QueryWrapper
               loadingFallback={<LiveIndexSkeleton />}
               errorFallback={(props) => <LiveIndexError {...props} />}

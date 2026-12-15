@@ -21,6 +21,7 @@ import { ProjectIntroSectionSkeleton, CarouselSectionSkeleton, DetailSectionSkel
 
 import { canEditTeamPage } from '@utils/auth';
 import { useToast } from '@hooks/useToast';
+import { Button } from '@components/ui/button';
 
 const ProjectDetailContent = ({ teamId }: { teamId: number }) => {
   const { isAdmin, isAdvisor, user } = useAuth();
@@ -78,13 +79,14 @@ const ProjectDetailContent = ({ teamId }: { teamId: number }) => {
       <div role="alert" className="py-12 text-center">
         <h1 className="text-xl font-semibold">프로젝트를 불러오지 못했어요.</h1>
         <p className="mt-3 text-sm text-gray-600">잠시 후 다시 시도해 주세요.</p>
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           onClick={() => void refetch()}
-          className="border-lightGray focus-visible:outline-mainGreen mt-4 min-h-11 rounded-md border px-5 text-sm focus-visible:outline-2"
+          className="border-lightGray mt-4 min-h-11 rounded-md border px-5 text-sm [--button-accent:var(--color-mainGreen)]"
         >
           다시 시도
-        </button>
+        </Button>
       </div>
     );
   }

@@ -8,6 +8,7 @@ import { cn } from '@utils/classname';
 import { formatDateTime, formatFileSize } from '../utils/format';
 import { StatusBadge } from './StatusBadge';
 import { SubmissionDetailPanel } from './SubmissionDetailPanel';
+import { Button } from '@components/ui/button';
 
 const GRID_COLS =
   'grid grid-cols-2 items-start gap-3 xl:grid-cols-[minmax(0,1fr)_160px_110px_200px_110px] xl:items-center xl:gap-4';
@@ -87,14 +88,15 @@ export const SubmissionList = ({ contestId, teamId }: { contestId: number; teamI
                       )}
                     </div>
                     <div className="flex items-end justify-end self-end xl:justify-center xl:self-auto">
-                      <button
+                      <Button
+                        variant="unstyled"
                         type="button"
                         onClick={() => handleTogglePanel(item.submissionItemId, isExpanded)}
-                        className="border-mainGreen focus-visible:outline-mainBlue min-h-11 rounded-md border px-3 py-2 text-xs font-medium whitespace-nowrap text-neutral-800 transition-colors hover:bg-green-50 focus-visible:outline-2"
+                        className="border-mainGreen min-h-11 rounded-md border px-3 py-2 text-xs font-medium whitespace-nowrap text-neutral-800 hover:bg-green-50"
                         aria-expanded={isExpanded}
                       >
                         자세히 보기
-                      </button>
+                      </Button>
                     </div>
                   </div>
 

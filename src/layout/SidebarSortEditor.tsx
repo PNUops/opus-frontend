@@ -32,6 +32,7 @@ import { GroupedContestResponseDto, SidebarSortMode } from '@dto/contestsDto';
 import { useToast } from '@hooks/useToast';
 import { cn } from '@utils/classname';
 import { getApiErrorMessage } from '@utils/error';
+import { Button } from '@components/ui/button';
 
 type Tone = 'default' | 'editorial';
 
@@ -216,12 +217,7 @@ const SidebarSortEditor = ({
 
   return (
     <div
-      className={cn(
-        'flex flex-col gap-3 [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2',
-        tone === 'editorial'
-          ? '[&_button:focus-visible]:outline-[#45d6ec]'
-          : '[&_button:focus-visible]:outline-mainBlue',
-      )}
+      className={cn('flex flex-col gap-3', tone === 'editorial' && '[--button-accent:#45d6ec]')}
       aria-label="대회 메뉴 순서 편집"
     >
       <section
@@ -240,36 +236,34 @@ const SidebarSortEditor = ({
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-1">
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               onClick={onCancel}
               disabled={saveMutation.isPending}
               className={cn(
-                'inline-flex size-11 items-center justify-center rounded-lg transition-colors disabled:opacity-50',
+                'inline-flex size-11 items-center justify-center rounded-lg disabled:opacity-50',
                 tone === 'editorial' ? 'text-white/70 hover:bg-white/10' : 'text-neutral-500 hover:bg-white',
               )}
               aria-label="정렬 편집 취소"
             >
               <X className="size-4" aria-hidden />
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="unstyled"
               type="button"
               onClick={() => saveMutation.mutate()}
               disabled={!isReady || !hasChanges || saveMutation.isPending}
+              loading={saveMutation.isPending}
               className={cn(
-                'inline-flex h-11 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+                'inline-flex h-11 items-center gap-1 rounded-lg px-2.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50',
                 tone === 'editorial'
                   ? 'bg-[#bed925] text-[#06172f] hover:bg-[#cde83a]'
-                  : 'bg-mainGreen text-white hover:bg-green-700',
+                  : 'bg-mainGreen text-white [--button-accent:var(--color-mainGreen)] hover:bg-green-700',
               )}
             >
-              {saveMutation.isPending ? (
-                <LoaderCircle className="size-3.5 animate-spin" aria-hidden />
-              ) : (
-                <Check className="size-3.5" aria-hidden />
-              )}
-              저장
-            </button>
+              <Check className="size-3.5" aria-hidden /> 저장
+            </Button>
           </div>
         </div>
 
@@ -288,7 +282,8 @@ const SidebarSortEditor = ({
             <p className={cn('text-xs', tone === 'editorial' ? 'text-white/65' : 'text-neutral-600')}>
               정렬 설정을 불러오지 못했어요.
             </p>
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               onClick={() => settingsQuery.refetch()}
               className={cn(
@@ -298,7 +293,7 @@ const SidebarSortEditor = ({
             >
               <RotateCcw className="size-3" aria-hidden />
               다시 시도
-            </button>
+            </Button>
           </div>
         ) : (
           <SortModePicker value={categoryMode ?? 'ASC'} onChange={handleCategoryModeChange} tone={tone} />
@@ -354,12 +349,13 @@ const SortModePicker = ({
 }) => (
   <div className="grid grid-cols-3 gap-1" role="group" aria-label="정렬 방식">
     {SORT_OPTIONS.map((option) => (
-      <button
+      <Button
+        variant="unstyled"
         key={option.mode}
         type="button"
         onClick={() => onChange(option.mode)}
         className={cn(
-          'min-h-11 rounded-lg border px-1.5 text-center text-xs font-medium transition-colors',
+          'min-h-11 rounded-lg border px-1.5 text-center text-xs font-medium',
           tone === 'editorial' && value === option.mode && 'border-[#45d6ec]/60 bg-[#102d54] text-white',
           tone === 'editorial' && value !== option.mode && 'border-white/10 text-white/60 hover:bg-white/5',
           tone === 'default' && value === option.mode && 'border-mainGreen bg-subGreen/50 text-neutral-900',
@@ -369,7 +365,7 @@ const SortModePicker = ({
         title={option.description}
       >
         {option.label}
-      </button>
+      </Button>
     ))}
   </div>
 );
@@ -418,10 +414,11 @@ const SortableCategory = ({
     >
       <div className="flex min-w-0 items-center gap-1">
         {categoryMode === 'CUSTOM' ? (
-          <button
+          <Button
+            variant="unstyled"
             type="button"
             className={cn(
-              'flex size-11 shrink-0 touch-none items-center justify-center rounded-lg transition-colors',
+              'flex size-11 shrink-0 touch-none items-center justify-center rounded-lg',
               tone === 'editorial'
                 ? 'text-white/40 hover:bg-white/10 hover:text-white'
                 : 'text-neutral-400 hover:bg-neutral-100',
@@ -431,7 +428,7 @@ const SortableCategory = ({
             {...listeners}
           >
             <GripVertical className="size-4" aria-hidden />
-          </button>
+          </Button>
         ) : (
           <span
             className={cn(
@@ -444,11 +441,12 @@ const SortableCategory = ({
           </span>
         )}
 
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           onClick={onToggle}
           className={cn(
-            'flex min-w-0 flex-1 items-center gap-2 rounded-lg py-2 pr-1 text-left text-sm font-semibold transition-colors',
+            'flex min-w-0 flex-1 items-center gap-2 rounded-lg py-2 pr-1 text-left text-sm font-semibold',
             tone === 'editorial' ? 'text-white hover:bg-white/5' : 'text-neutral-900 hover:bg-neutral-50',
           )}
           aria-expanded={isExpanded}
@@ -458,14 +456,15 @@ const SortableCategory = ({
             className={cn('size-3.5 shrink-0 transition-transform', isExpanded && 'rotate-180')}
             aria-hidden
           />
-        </button>
+        </Button>
 
         <Popover modal open={settingsOpen} onOpenChange={setSettingsOpen}>
           <PopoverTrigger asChild>
-            <button
+            <Button
+              variant="unstyled"
               type="button"
               className={cn(
-                'relative flex size-11 shrink-0 items-center justify-center rounded-lg transition-colors',
+                'relative flex size-11 shrink-0 items-center justify-center rounded-lg',
                 tone === 'editorial'
                   ? 'text-white/55 hover:bg-white/10 hover:text-white'
                   : 'hover:text-mainGreen text-neutral-500 hover:bg-neutral-100',
@@ -481,7 +480,7 @@ const SortableCategory = ({
                   )}
                 />
               )}
-            </button>
+            </Button>
           </PopoverTrigger>
           <PopoverContent
             data-sidebar-sort-settings
@@ -578,10 +577,11 @@ const SortableContest = ({
           {position}
         </span>
       ) : (
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           className={cn(
-            'flex size-11 shrink-0 touch-none items-center justify-center rounded-md transition-colors',
+            'flex size-11 shrink-0 touch-none items-center justify-center rounded-md',
             tone === 'editorial'
               ? 'text-white/35 hover:bg-white/10 hover:text-white'
               : 'text-neutral-400 hover:bg-neutral-100',
@@ -591,7 +591,7 @@ const SortableContest = ({
           {...listeners}
         >
           <GripVertical className="size-3.5" aria-hidden />
-        </button>
+        </Button>
       )}
       <span className="min-w-0 flex-1 leading-6 break-words">{contest.contestName}</span>
     </li>

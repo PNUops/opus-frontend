@@ -1,3 +1,4 @@
+import type { SelectOptions } from '@components/ui/select';
 import type {
   SubmissionFileFormat,
   SubmissionOperationStatus,
@@ -28,13 +29,32 @@ export const SUBMISSION_STATUS_META: Record<SubmissionStatus, { label: string; c
   NOT_SUBMITTED_AFTER_DEADLINE: { label: '마감 후 미제출', className: 'bg-red-50 text-mainRed' },
 };
 
-/** 제출 상태 필터 옵션 */
-export const SUBMISSION_STATUS_FILTER_OPTIONS: { label: string; value: SubmissionStatus | '' }[] = [
-  { label: '제출 상태', value: '' },
-  { label: '제출 완료', value: 'SUBMITTED' },
-  { label: '지각 제출', value: 'LATE' },
-  { label: '미제출', value: 'NOT_SUBMITTED' },
-  { label: '마감 후 미제출', value: 'NOT_SUBMITTED_AFTER_DEADLINE' },
+/** COMPLETED와 MISSING은 여러 제출 상태를 묶어 조회하는 화면 전용 필터 */
+export type SubmissionStatusFilter = SubmissionStatus | 'COMPLETED' | 'MISSING' | '';
+
+export const isCompletedSubmission = (status: SubmissionStatusFilter) => status === 'SUBMITTED' || status === 'LATE';
+
+export const isMissingSubmission = (status: SubmissionStatusFilter) =>
+  status === 'NOT_SUBMITTED' || status === 'NOT_SUBMITTED_AFTER_DEADLINE';
+
+export const SUBMISSION_STATUS_FILTER_OPTIONS: SelectOptions<SubmissionStatusFilter> = [
+  { label: '제출 상태', menuLabel: '전체 상태', value: '' },
+  {
+    group: '제출 완료',
+    options: [
+      { label: '제출 완료 전체', menuLabel: '전체', value: 'COMPLETED' },
+      { label: '정시 제출', value: 'SUBMITTED' },
+      { label: '지각 제출', value: 'LATE' },
+    ],
+  },
+  {
+    group: '미제출',
+    options: [
+      { label: '미제출', menuLabel: '전체', value: 'MISSING' },
+      { label: '마감 전 미제출', menuLabel: '마감 전', value: 'NOT_SUBMITTED' },
+      { label: '마감 후 미제출', menuLabel: '마감 후', value: 'NOT_SUBMITTED_AFTER_DEADLINE' },
+    ],
+  },
 ];
 
 /** 피드백 작성자 역할 라벨 ('ROLE_팀장' → '팀장') */
@@ -104,9 +124,9 @@ export const FILE_SIZE_OPTIONS: { label: string; value: number }[] = [
   { label: '1GB', value: 1024 },
 ];
 
-/** 운영 상태 필터 옵션 (FilterDropDown용) */
-export const OPERATION_STATUS_FILTER_OPTIONS: { label: string; value: SubmissionOperationStatus | '' }[] = [
-  { label: '전체', value: '' },
+/** 운영 상태 필터 옵션 */
+export const OPERATION_STATUS_FILTER_OPTIONS: SelectOptions<SubmissionOperationStatus | ''> = [
+  { label: '운영 상태', menuLabel: '전체 상태', value: '' },
   { label: '진행 중', value: 'IN_PROGRESS' },
   { label: '마감', value: 'CLOSED' },
   { label: '예정', value: 'SCHEDULED' },

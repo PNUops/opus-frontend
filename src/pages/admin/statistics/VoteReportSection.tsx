@@ -10,8 +10,7 @@ import StatCardsSection from './StatCardsSection';
 import VoteRankingSection from './VoteRankingSection';
 
 const formatTime = (value: string) => (dayjs(value).isValid() ? dayjs(value).format('YYYY.MM.DD HH:mm') : '—');
-const outlineClass =
-  'min-h-11 text-neutral-700 shadow-none hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mainBlue';
+const outlineClass = 'min-h-11 text-neutral-700 shadow-none hover:shadow-none';
 
 export const VoteReportSection = ({ contestId }: { contestId: number }) => {
   const query = useQuery(voteReportOption(contestId));
@@ -36,16 +35,13 @@ export const VoteReportSection = ({ contestId }: { contestId: number }) => {
               variant="outline"
               size="icon"
               className={`${outlineClass} size-11 shrink-0`}
-              disabled={!report || query.isFetching || pdf.isLoading}
+              disabled={!report || pdf.isLoading}
+              loading={query.isFetching}
               onClick={() => void query.refetch()}
               aria-label="리포트 새로고침"
               title="리포트 새로고침"
             >
-              <RefreshCw
-                size={18}
-                aria-hidden
-                className={query.isFetching ? 'animate-spin motion-reduce:animate-none' : ''}
-              />
+              <RefreshCw size={18} aria-hidden />
             </AdminActionButton>
             <AdminActionButton
               ref={previewTrigger}
@@ -53,23 +49,19 @@ export const VoteReportSection = ({ contestId }: { contestId: number }) => {
               className={outlineClass}
               disabled={!report?.isVoteEnded || pdf.isLoading}
               onClick={() => void pdf.preview()}
+              loading={pdf.state.status === 'loading' && pdf.state.mode === 'preview'}
               aria-describedby="pdf-availability"
             >
               <Eye size={18} aria-hidden /> PDF 미리보기
             </AdminActionButton>
             <AdminActionButton
-              className="focus-visible:outline-mainBlue min-h-11 shadow-none hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="min-h-11 shadow-none hover:shadow-none"
               disabled={!report?.isVoteEnded || pdf.isLoading}
               onClick={() => void pdf.download()}
-              aria-busy={pdf.isLoading && pdf.state.status === 'loading' && pdf.state.mode === 'download'}
+              loading={pdf.state.status === 'loading' && pdf.state.mode === 'download'}
               aria-describedby="pdf-availability"
             >
-              {pdf.isLoading ? (
-                <LoaderCircle size={18} aria-hidden className="animate-spin motion-reduce:animate-none" />
-              ) : (
-                <Download size={18} aria-hidden />
-              )}
-              PDF 다운로드
+              <Download size={18} aria-hidden /> PDF 다운로드
             </AdminActionButton>
           </div>
         </div>

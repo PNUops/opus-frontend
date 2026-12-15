@@ -55,7 +55,7 @@ const VoteLimitSelector = ({ maxVotesLimit, setMaxVotesLimit }: VoteLimitSelecto
         <FiMinus />
       </AdminActionButton>
       <Input
-        appearance="admin"
+        compact
         aria-label="1인당 투표권 수"
         inputMode="numeric"
         value={maxVotesLimit}

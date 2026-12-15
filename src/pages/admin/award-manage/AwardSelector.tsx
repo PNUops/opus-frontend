@@ -11,6 +11,7 @@ import { useToast } from '@hooks/useToast';
 import { invalidateMyActivityQueries } from '@queries/me';
 import { getApiErrorMessage } from '@utils/error';
 import Input from '@components/Input';
+import { Button } from '@components/ui/button';
 
 interface AwardSelectorProps {
   contestId: number;
@@ -116,10 +117,11 @@ const AwardSelector = ({ contestId, teamId, awards }: AwardSelectorProps) => {
         }}
       >
         <PopoverTrigger asChild>
-          <button
+          <Button
+            variant="unstyled"
             type="button"
             aria-label="상훈 선택"
-            className="border-lightGray hover:bg-whiteGray focus-visible:outline-mainBlue flex min-h-11 w-full min-w-0 flex-1 items-center justify-between rounded-md border px-3 py-2 text-left focus-visible:outline-2"
+            className="border-lightGray hover:bg-whiteGray flex min-h-11 w-full min-w-0 flex-1 items-center justify-between rounded-md border px-3 py-2 text-left"
           >
             {awards.length > 0 ? (
               <span className="flex flex-wrap gap-2">
@@ -130,7 +132,7 @@ const AwardSelector = ({ contestId, teamId, awards }: AwardSelectorProps) => {
             ) : (
               <span className="text-neutral-600">해당 팀에 등록된 상이 없습니다.</span>
             )}
-          </button>
+          </Button>
         </PopoverTrigger>
         <PopoverContent
           align="start"
@@ -155,7 +157,7 @@ const AwardSelector = ({ contestId, teamId, awards }: AwardSelectorProps) => {
             )}
             <div className="min-w-0 flex-1 basis-full">
               <Input
-                appearance="admin"
+                compact
                 aria-label="새 상훈 이름"
                 className="w-full min-w-0 text-sm"
                 value={newAwardName}

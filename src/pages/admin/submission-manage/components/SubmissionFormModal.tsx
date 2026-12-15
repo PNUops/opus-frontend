@@ -7,17 +7,18 @@ import { LuInfo } from 'react-icons/lu';
 
 import { AdminActionButton } from '@components/admin';
 import { DialogClose, DialogContent, DialogTitle } from '@components/ui/dialog';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select';
+import { OptionSelect } from '@components/ui/select';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@components/ToolTip';
 import { useToast } from '@hooks/useToast';
 import { cn } from '@components/lib/utils';
 import { FILE_SIZE_OPTIONS, VISIBILITY_DESCRIPTION, VISIBILITY_LABEL, VISIBILITY_OPTIONS } from '@constants/submission';
-import type { SubmissionItemRequestDto, SubmissionVisibility } from '@dto/submissionDto';
+import type { SubmissionItemRequestDto } from '@dto/submissionDto';
 
 import type { SubmissionFormValues } from '../types/submission';
 import { FileFormatSelect } from './FileFormatSelect';
 import { SubmissionDateTimeField } from './SubmissionDateTimeField';
 import dayjs from 'dayjs';
+import { Button } from '@components/ui/button';
 
 const ALL_TRACKS = 'ALL';
 const LOCAL_DATETIME_FORMAT = 'YYYY-MM-DDTHH:mm:ss';
@@ -131,33 +132,25 @@ export const SubmissionFormModal = ({
       <fieldset disabled={isPending} className="flex min-w-0 flex-col gap-4">
         <FormRow label="제출 항목 이름">
           <Input
-            appearance="admin"
+            compact
             aria-label="제출 항목 이름"
             type="text"
             value={values.name}
             onChange={(e) => update('name', e.target.value)}
             placeholder="제출 항목 이름"
-            className="w-full text-base sm:text-sm"
           />
         </FormRow>
 
         <FormRow label="대상 분과">
-          <Select
-            value={values.trackId === null ? ALL_TRACKS : String(values.trackId)}
-            onValueChange={(v) => update('trackId', v === ALL_TRACKS ? null : Number(v))}
-          >
-            <SelectTrigger aria-label="대상 분과" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={ALL_TRACKS}>전체</SelectItem>
-              {tracks.map((track) => (
-                <SelectItem key={track.trackId} value={String(track.trackId)}>
-                  {track.trackName}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <OptionSelect<string | number>
+            aria-label="대상 분과"
+            value={values.trackId ?? ALL_TRACKS}
+            options={[
+              { value: ALL_TRACKS, label: '전체' },
+              ...tracks.map((track) => ({ value: track.trackId, label: track.trackName })),
+            ]}
+            onChange={(v) => update('trackId', typeof v === 'number' ? v : null)}
+          />
         </FormRow>
 
         <FormRow label="설명" align="start">
@@ -183,18 +176,12 @@ export const SubmissionFormModal = ({
         </FormRow>
 
         <FormRow label="파일 크기">
-          <Select value={String(values.maxFileSizeMb)} onValueChange={(v) => update('maxFileSizeMb', Number(v))}>
-            <SelectTrigger aria-label="파일 크기" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {FILE_SIZE_OPTIONS.map((option) => (
-                <SelectItem key={option.value} value={String(option.value)}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <OptionSelect
+            aria-label="파일 크기"
+            value={values.maxFileSizeMb}
+            onChange={(v) => update('maxFileSizeMb', v)}
+            options={FILE_SIZE_OPTIONS}
+          />
         </FormRow>
 
         <FormRow label="파일 수">
@@ -222,18 +209,12 @@ export const SubmissionFormModal = ({
         </FormRow>
 
         <FormRow label={<VisibilityLabel />}>
-          <Select value={values.visibility} onValueChange={(v) => update('visibility', v as SubmissionVisibility)}>
-            <SelectTrigger aria-label="공개 범위" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {VISIBILITY_OPTIONS.map((key) => (
-                <SelectItem key={key} value={key}>
-                  {VISIBILITY_LABEL[key]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <OptionSelect
+            aria-label="공개 범위"
+            value={values.visibility}
+            onChange={(v) => update('visibility', v)}
+            options={VISIBILITY_OPTIONS.map((value) => ({ value, label: VISIBILITY_LABEL[value] }))}
+          />
         </FormRow>
       </fieldset>
 
@@ -244,8 +225,8 @@ export const SubmissionFormModal = ({
             취소
           </AdminActionButton>
         </DialogClose>
-        <AdminActionButton onClick={handleSubmit} disabled={isPending} aria-busy={isPending}>
-          {isPending ? '저장 중…' : mode === 'create' ? '추가' : '수정'}
+        <AdminActionButton onClick={handleSubmit} loading={isPending}>
+          {mode === 'create' ? '추가' : '수정'}
         </AdminActionButton>
       </div>
     </DialogContent>
@@ -274,17 +255,18 @@ const FormRow = ({ label, align = 'center', children }: FormRowProps) => {
 
 const ToggleOption = ({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) => {
   return (
-    <button
+    <Button
+      variant="unstyled"
       type="button"
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'focus-visible:outline-mainBlue min-h-11 flex-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px]',
+        'min-h-11 flex-1 text-sm font-medium focus-visible:ring-offset-0 focus-visible:ring-inset',
         active ? 'text-mainBlue bg-blue-50' : 'bg-white text-neutral-600 hover:bg-gray-50',
       )}
     >
       {children}
-    </button>
+    </Button>
   );
 };
 
@@ -301,7 +283,8 @@ const NumberStepper = ({
 }) => {
   return (
     <div className="border-input flex h-11 w-36 items-center justify-between rounded-md border px-1">
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         aria-label="파일 수 줄이기"
         onClick={() => onChange(Math.max(min, value - 1))}
@@ -309,9 +292,10 @@ const NumberStepper = ({
         disabled={value <= min}
       >
         <Minus size={14} />
-      </button>
+      </Button>
       <span className="text-sm">{value}</span>
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         aria-label="파일 수 늘리기"
         onClick={() => onChange(Math.min(max, value + 1))}
@@ -319,7 +303,7 @@ const NumberStepper = ({
         disabled={value >= max}
       >
         <Plus size={14} />
-      </button>
+      </Button>
     </div>
   );
 };
@@ -330,9 +314,9 @@ const VisibilityLabel = () => {
       공개 범위
       <Tooltip>
         <TooltipTrigger asChild>
-          <button type="button" aria-label="공개 범위 안내">
+          <Button variant="unstyled" type="button" aria-label="공개 범위 안내">
             <LuInfo size={14} className="text-neutral-600" />
-          </button>
+          </Button>
         </TooltipTrigger>
         <TooltipContent
           side="top"

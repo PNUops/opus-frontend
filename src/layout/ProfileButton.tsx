@@ -1,5 +1,6 @@
 import ProfileAvatar from '@components/ProfileAvatar';
 import type { Ref } from 'react';
+import { Button } from '@components/ui/button';
 
 interface ProfileButtonProps {
   onClick?: () => void;
@@ -24,10 +25,11 @@ const ProfileButton = ({
   const unreadNotificationLabel = unreadNotificationCount > 99 ? '99+' : String(unreadNotificationCount);
 
   return (
-    <button
+    <Button
+      variant="unstyled"
       ref={buttonRef}
       type="button"
-      className="focus-visible:ring-mainGreen relative size-8 rounded-full transition hover:ring-2 hover:ring-gray-200 focus-visible:ring-2 focus-visible:outline-none"
+      className="relative size-8 rounded-full transition [--button-accent:var(--color-mainGreen)] hover:ring-2 hover:ring-gray-200"
       onClick={onClick}
       aria-label={
         hasUnreadNotification ? `프로필 메뉴 열기, 읽지 않은 알림 ${unreadNotificationCount}개` : '프로필 메뉴 열기'
@@ -47,7 +49,7 @@ const ProfileButton = ({
           {unreadNotificationLabel}
         </span>
       )}
-    </button>
+    </Button>
   );
 };
 

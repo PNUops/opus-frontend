@@ -25,6 +25,7 @@ import { FiX } from 'react-icons/fi';
 import { AiFillPicture } from 'react-icons/ai';
 import { MdBrokenImage } from 'react-icons/md';
 import { CgSandClock } from 'react-icons/cg';
+import { Button } from '@components/ui/button';
 
 const PREVIEW_BOX_TAGS = ['썸네일', '상세 이미지'];
 export const MAX_IMAGES = 6;
@@ -96,7 +97,7 @@ const SortableImageCard = ({ id, index, children, onRemove }: SortableImageCardP
       style={style}
       {...attributes}
       {...listeners}
-      className={`border-lightGray text-lightGray relative flex aspect-[3/2] w-full items-center justify-center overflow-hidden rounded border text-xs ${
+      className={`border-lightGray text-lightGray relative flex aspect-[3/2] w-full items-center justify-center overflow-hidden rounded-lg border text-xs ${
         isDragging ? 'z-10 cursor-grabbing opacity-80 shadow-md' : 'cursor-grab'
       }`}
     >
@@ -105,7 +106,8 @@ const SortableImageCard = ({ id, index, children, onRemove }: SortableImageCardP
       {index === 0 && (
         <span className="absolute bottom-1 left-1 rounded bg-green-100 px-2 py-0.5 text-xs text-green-600">썸네일</span>
       )}
-      <button
+      <Button
+        variant="unstyled"
         onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => {
           e.stopPropagation();
@@ -114,7 +116,7 @@ const SortableImageCard = ({ id, index, children, onRemove }: SortableImageCardP
         className="border-lightGray bg-whiteGray absolute top-1 right-1 rounded-full border p-1"
       >
         <FiX size={13} className="text-midGray hover:cursor-pointer" />
-      </button>
+      </Button>
     </div>
   );
 };
@@ -126,18 +128,19 @@ interface StaticImageCardProps {
 }
 
 const StaticImageCard = ({ index, children, onRemove }: StaticImageCardProps) => (
-  <div className="border-lightGray text-lightGray relative flex aspect-[3/2] w-full items-center justify-center overflow-hidden rounded border text-xs">
+  <div className="border-lightGray text-lightGray relative flex aspect-[3/2] w-full items-center justify-center overflow-hidden rounded-lg border text-xs">
     {children}
 
     {index === 0 && (
       <span className="absolute bottom-1 left-1 rounded bg-green-100 px-2 py-0.5 text-xs text-green-600">썸네일</span>
     )}
-    <button
+    <Button
+      variant="unstyled"
       onClick={() => onRemove(index)}
       className="border-lightGray bg-whiteGray absolute top-1 right-1 rounded-full border p-1"
     >
       <FiX size={13} className="text-midGray hover:cursor-pointer" />
-    </button>
+    </Button>
   </div>
 );
 
@@ -151,7 +154,7 @@ const EmptyImageSlot = ({ index }: EmptyImageSlotProps) => {
   return (
     <div
       ref={setNodeRef}
-      className={`border-lightGray text-title text-lightGray relative flex aspect-[3/2] w-full items-center justify-center rounded border border-dashed transition-colors ${
+      className={`border-lightGray text-title text-lightGray relative flex aspect-[3/2] w-full items-center justify-center rounded-lg border border-dashed transition-colors ${
         isOver ? 'border-mainGreen bg-subGreen/40' : ''
       }`}
     >
@@ -166,7 +169,7 @@ const EmptyImageSlot = ({ index }: EmptyImageSlotProps) => {
 };
 
 const StaticEmptyImageSlot = ({ index }: EmptyImageSlotProps) => (
-  <div className="border-lightGray text-title text-lightGray relative flex aspect-[3/2] w-full items-center justify-center rounded border border-dashed">
+  <div className="border-lightGray text-title text-lightGray relative flex aspect-[3/2] w-full items-center justify-center rounded-lg border border-dashed">
     <AiFillPicture />
     {index === 0 || index === 1 ? (
       <span className="absolute bottom-1 left-1 rounded bg-green-100 px-2 py-0.5 text-xs text-green-600">

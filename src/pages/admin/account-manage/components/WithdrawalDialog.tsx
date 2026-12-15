@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { deleteMember } from '@apis/admin/member';
 import type { WithdrawalReason } from '@dto/admin/memberDto';
 import { AdminActionButton } from '@components/admin/AdminActionButton';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select';
+import { OptionSelect } from '@components/ui/select';
 import TextArea from '@components/TextArea';
 import { useUserStore } from '@stores/useUserStore';
 import { AccountDialog, type AccountDialogProps } from './AccountDialog';
@@ -37,7 +37,8 @@ export const WithdrawalDialog = ({ member, onClose, refreshMember }: AccountDial
       footer={
         <AdminActionButton
           variant="destructive"
-          disabled={!valid || action.pending || action.unavailable}
+          loading={action.pending}
+          disabled={!valid || action.unavailable}
           onClick={() =>
             void action.run(async () => {
               if (!valid || !reason) return false;
@@ -46,7 +47,7 @@ export const WithdrawalDialog = ({ member, onClose, refreshMember }: AccountDial
             })
           }
         >
-          {action.pending ? '처리 중…' : '탈퇴 처리'}
+          탈퇴 처리
         </AdminActionButton>
       }
     >
@@ -70,24 +71,14 @@ export const WithdrawalDialog = ({ member, onClose, refreshMember }: AccountDial
           <label htmlFor="withdrawal-reason" className="text-sm font-medium">
             탈퇴 사유 (필수)
           </label>
-          <Select
+          <OptionSelect
+            id="withdrawal-reason"
             value={reason}
             disabled={action.pending || action.unavailable || stale}
-            onValueChange={(next) => {
-              setReason(next as WithdrawalReason);
-            }}
-          >
-            <SelectTrigger id="withdrawal-reason">
-              <SelectValue placeholder="탈퇴 사유 선택" />
-            </SelectTrigger>
-            <SelectContent>
-              {options.map((option) => (
-                <SelectItem key={option.value} value={option.value} className="min-h-11">
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            onChange={setReason}
+            placeholder="탈퇴 사유 선택"
+            options={options}
+          />
         </div>
         <div className="space-y-2">
           <label htmlFor="withdrawal-detail" className="text-sm font-medium">

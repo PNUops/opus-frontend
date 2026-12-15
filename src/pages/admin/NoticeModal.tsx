@@ -82,7 +82,7 @@ export const NoticeModal = ({ type, noticeId, isOpen, closeModal }: NoticeModalP
           제목
         </label>
         <Input
-          appearance="admin"
+          compact
           disabled={upsertMutation.isPending}
           id="title"
           placeholder="제목을 입력해주세요"
@@ -127,10 +127,10 @@ export const NoticeModal = ({ type, noticeId, isOpen, closeModal }: NoticeModalP
         <AdminActionButton
           size={'lg'}
           onClick={handleSave}
-          disabled={upsertMutation.isPending || isDescriptionTooLong}
-          aria-busy={upsertMutation.isPending}
+          disabled={isDescriptionTooLong}
+          loading={upsertMutation.isPending}
         >
-          {upsertMutation.isPending ? '저장 중…' : `${type === 'create' ? '추가' : '저장'}하기`}
+          {`${type === 'create' ? '추가' : '저장'}하기`}
         </AdminActionButton>
       </div>
     </DialogContent>

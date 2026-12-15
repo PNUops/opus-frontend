@@ -1,4 +1,5 @@
 import React from 'react';
+import Input from '@components/Input';
 
 import { RiLink } from 'react-icons/ri';
 import { FaGithub, FaYoutube } from 'react-icons/fa';
@@ -40,10 +41,11 @@ const UrlInput = ({
       <div className="flex flex-1 flex-col gap-3">
         <div className="relative w-full">
           <FaGithub className="absolute top-1/2 left-5 -translate-y-1/2 text-gray-500" size={20} />
-          <input
+          <Input
+            color="mainGreen"
             type="url"
             placeholder="https://github.com"
-            className="placeholder-lightGray focus:border-mainGreen border-lightGray w-full truncate rounded border py-3 pr-5 pl-13 text-black duration-300 ease-in-out focus:outline-none"
+            className="truncate py-3 pr-5 pl-13 text-black"
             value={githubUrl}
             onChange={(e) => setGithubUrl(e.target.value)}
           />
@@ -60,10 +62,11 @@ const UrlInput = ({
         </div>
         <div className="relative w-full">
           <FaYoutube className="absolute top-1/2 left-5 -translate-y-1/2 text-red-400" size={20} />
-          <input
+          <Input
+            color="mainGreen"
             type="url"
             placeholder="https://youtube.com"
-            className="placeholder-lightGray focus:border-mainGreen border-lightGray w-full truncate rounded border py-3 pr-5 pl-13 text-black duration-300 ease-in-out focus:outline-none"
+            className="truncate py-3 pr-5 pl-13 text-black"
             value={youtubeUrl}
             onChange={(e) => setYoutubeUrl(e.target.value)}
           />
@@ -80,10 +83,11 @@ const UrlInput = ({
         </div>
         <div className="relative w-full">
           <RiLink className="text-mainGreen/50 absolute top-1/2 left-5 -translate-y-1/2" size={20} />
-          <input
+          <Input
+            color="mainGreen"
             type="url"
             placeholder="https://your-project.com"
-            className="placeholder-lightGray focus:border-mainGreen border-lightGray w-full truncate rounded border py-3 pr-5 pl-13 text-black duration-300 ease-in-out focus:outline-none"
+            className="truncate py-3 pr-5 pl-13 text-black"
             value={productionUrl ?? ''}
             onChange={(e) => setProductionUrl(e.target.value)}
           />
