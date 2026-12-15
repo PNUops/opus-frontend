@@ -98,18 +98,24 @@ const QuickActions = () => {
         {actions.map(({ id, title, description, button, icon: Icon }) => (
           <div
             key={id}
-            className={`border-lightGray flex min-h-24 flex-wrap items-center gap-3 rounded-lg border px-5 py-4 ${id === 'teams' ? 'bg-[#e8f2f7]' : 'bg-white'}`}
+            className={`flex min-h-24 flex-wrap items-center gap-3 rounded-xl border px-5 py-4 ${id === 'teams' ? 'border-[#cce6f1] bg-[#e6f2f8]' : 'border-gray-200 bg-white'}`}
           >
-            <span className="flex size-[46px] shrink-0 items-center justify-center rounded-md bg-blue-50 text-neutral-600">
+            <span
+              className={`flex size-[46px] shrink-0 items-center justify-center rounded-[10px] text-gray-500 ${id === 'teams' ? 'bg-[#cce6f1]' : 'bg-gray-50'}`}
+            >
               <Icon size={24} aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
-              <h3 className="font-semibold text-neutral-900">{title}</h3>
-              <p className="mt-1 text-sm text-neutral-600">{description}</p>
+              <h3 className="text-[17px] font-bold text-gray-900">{title}</h3>
+              <p className="mt-1 text-[13px] text-gray-500">{description}</p>
             </div>
             <AdminActionButton
               variant={id === 'teams' ? 'default' : 'outline'}
-              className={id === 'teams' ? 'min-w-[138px]' : 'border-mainBlue text-mainBlue min-w-[138px]'}
+              className={
+                id === 'teams'
+                  ? 'w-full min-w-[138px] rounded-lg sm:w-auto'
+                  : 'border-mainBlue text-mainBlue w-full min-w-[138px] rounded-lg hover:bg-[#e6f2f8] sm:w-auto'
+              }
               onClick={(event) => {
                 triggerRef.current = event.currentTarget;
                 setContest(null);
