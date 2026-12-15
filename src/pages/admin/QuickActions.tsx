@@ -114,7 +114,7 @@ const QuickActions = () => {
               variant={id === 'teams' ? 'default' : 'outline'}
               className={
                 id === 'teams'
-                  ? 'w-full min-w-[138px] rounded-lg sm:w-auto'
+                  ? 'w-full min-w-[138px] rounded-lg hover:bg-[#007fcc] hover:brightness-100 sm:w-auto'
                   : 'border-mainBlue text-mainBlue w-full min-w-[138px] rounded-lg hover:bg-[#e6f2f8] sm:w-auto'
               }
               onClick={(event) => {
