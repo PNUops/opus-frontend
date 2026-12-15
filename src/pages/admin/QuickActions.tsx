@@ -114,8 +114,8 @@ const QuickActions = () => {
               variant={id === 'teams' ? 'default' : 'outline'}
               className={
                 id === 'teams'
-                  ? 'w-full min-w-[138px] rounded-lg hover:bg-[#007fcc] hover:brightness-100 sm:w-auto'
-                  : 'border-mainBlue text-mainBlue w-full min-w-[138px] rounded-lg hover:bg-[#e6f2f8] sm:w-auto'
+                  ? 'h-[42px] min-h-[42px] w-full min-w-[138px] rounded-lg hover:bg-[#007fcc] hover:brightness-100 sm:w-auto'
+                  : 'border-mainBlue text-mainBlue h-[42px] min-h-[42px] w-full min-w-[138px] rounded-lg hover:bg-[#e6f2f8] sm:w-auto'
               }
               onClick={(event) => {
                 triggerRef.current = event.currentTarget;
@@ -136,7 +136,7 @@ const QuickActions = () => {
         }}
       >
         {action && action !== 'teams' && !contest && (
-          <DialogContent appearance="admin" className="w-[480px]">
+          <DialogContent appearance="admin" className="w-[520px]">
             <div>
               <DialogTitle>{currentAction?.title}</DialogTitle>
               <p className="mt-2 text-sm text-neutral-600">작업할 대회를 선택해 주세요.</p>

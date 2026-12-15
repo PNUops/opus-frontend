@@ -162,6 +162,24 @@ test('제출 항목 폼에 선택한 대회를 표시하고 취소할 수 있다
   await expect(page.getByRole('button', { name: /항목 추가/ })).toBeFocused();
 });
 
+test('모바일 제출 항목에서 파일 형식을 삭제하고 스크롤 중 하단 버튼을 유지한다', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 700 });
+  await page.goto('/admin');
+  await page.getByRole('button', { name: /항목 추가/ }).click();
+  await page.getByRole('button', { name: /제6회PNU창의융합SW해커톤/ }).click();
+  const dialog = page.getByRole('dialog', { name: '제출 항목 추가' });
+  await dialog.getByRole('button', { name: '파일 형식 선택' }).click();
+  await page.getByRole('button', { name: 'PDF .pdf', exact: true }).click();
+  await page.keyboard.press('Escape');
+  await dialog.getByRole('button', { name: 'PDF 파일 형식 삭제' }).click();
+  await expect(dialog.getByRole('button', { name: 'PDF 파일 형식 삭제' })).toHaveCount(0);
+  await expect(dialog.getByText('파일 형식을 선택해 주세요')).toBeVisible();
+  const footer = dialog.getByRole('button', { name: '추가', exact: true });
+  await expect(footer).toBeInViewport();
+  await dialog.getByRole('combobox', { name: '공개 범위', exact: true }).scrollIntoViewIfNeeded();
+  await expect(footer).toBeInViewport();
+});
+
 test('선택한 대회로 제출 항목을 저장하고 실패 시 입력을 유지한다', async ({ page }) => {
   await page.goto('/admin');
   for (const [contestName, contestId, shouldSucceed] of [
