@@ -86,7 +86,7 @@ export const ContestSlots = () => {
               <p className="min-w-0 flex-1 text-base leading-6 font-medium [overflow-wrap:anywhere] text-neutral-800">
                 {contest.contestName}
               </p>
-              <span className="bg-mainBlue shrink-0 rounded-full px-2 py-0.5 text-xs leading-5 font-medium text-white">
+              <span className="shrink-0 rounded-full bg-[#007fcc] px-2 text-sm leading-[22px] font-normal text-white">
                 진행 중
               </span>
               <Button
