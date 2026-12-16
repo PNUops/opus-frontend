@@ -5,6 +5,9 @@
 
 @theme {
   --color-mainBlue: #005baa;
+  --color-brandBrightBlue: #007fcc;
+  --color-brandPaleBlue: #e6f2f8;
+  --color-brandLightBlue: #cce6f1;
   --color-mainGreen: #00a651;
   --color-midGray: #979797;
   --color-lightGray: #e2e2e2;

@@ -12,6 +12,7 @@ import { contestsOption, contestTeamOption } from '@queries/contest';
 import { submissionItemsOption } from '@queries/submission';
 import { useToast } from '@hooks/useToast';
 import { getApiErrorMessage } from '@utils/error';
+import { cn } from '@utils/classname';
 import type { SubmissionItemRequestDto } from '@dto/submissionDto';
 import type { ContestResponseDto } from '@dto/contestsDto';
 import ContestTeamSetting from './team-setting/ContestTeamSetting';
@@ -99,10 +100,16 @@ const QuickActions = () => {
         {actions.map(({ id, title, description, button, icon: Icon }) => (
           <div
             key={id}
-            className={`flex min-h-24 flex-wrap items-center gap-3 rounded-xl border px-5 py-4 ${id === 'teams' ? 'border-[#cce6f1] bg-[#e6f2f8]' : 'border-gray-200 bg-white'}`}
+            className={cn(
+              'flex min-h-24 flex-wrap items-center gap-3 rounded-xl border px-5 py-4',
+              id === 'teams' ? 'border-brandLightBlue bg-brandPaleBlue' : 'border-lightGray bg-white',
+            )}
           >
             <span
-              className={`flex size-[46px] shrink-0 items-center justify-center rounded-[10px] text-gray-500 ${id === 'teams' ? 'bg-[#cce6f1]' : 'bg-gray-50'}`}
+              className={cn(
+                'flex size-[46px] shrink-0 items-center justify-center rounded-[10px] text-gray-500',
+                id === 'teams' ? 'bg-brandLightBlue' : 'bg-whiteGray',
+              )}
             >
               <Icon size={24} aria-hidden />
             </span>
@@ -112,11 +119,12 @@ const QuickActions = () => {
             </div>
             <AdminActionButton
               variant={id === 'teams' ? 'default' : 'outline'}
-              className={
+              className={cn(
+                'h-[42px] min-h-[42px] w-full min-w-[138px] rounded-lg sm:w-auto',
                 id === 'teams'
-                  ? 'h-[42px] min-h-[42px] w-full min-w-[138px] rounded-lg hover:bg-[#007fcc] hover:brightness-100 sm:w-auto'
-                  : 'border-mainBlue text-mainBlue h-[42px] min-h-[42px] w-full min-w-[138px] rounded-lg hover:bg-[#e6f2f8] sm:w-auto'
-              }
+                  ? 'hover:bg-brandBrightBlue hover:brightness-100'
+                  : 'border-mainBlue text-mainBlue hover:bg-brandPaleBlue',
+              )}
               onClick={(event) => {
                 triggerRef.current = event.currentTarget;
                 setContest(null);
