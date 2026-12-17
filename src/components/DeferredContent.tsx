@@ -38,9 +38,7 @@ const DeferredFallback = ({
       </>
     ) : (
       <>
-        <span aria-hidden="true" className="flex size-6 items-center justify-center">
-          <Spinner className="size-6 motion-reduce:animate-none" />
-        </span>
+        <Spinner size={24} className={cn('m-0', tone === 'editorial' && 'text-white')} />
         <p
           className={cn(
             'text-sm leading-relaxed break-keep',

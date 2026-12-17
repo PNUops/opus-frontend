@@ -169,7 +169,7 @@ const NotificationItem = ({
 const NotificationLoading = () => {
   return (
     <div className="flex min-h-36 items-center justify-center">
-      <Spinner className="h-8 w-8" />
+      <Spinner size={32} />
     </div>
   );
 };

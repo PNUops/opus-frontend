@@ -17,7 +17,8 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, ChevronDown, GripVertical, LoaderCircle, RotateCcw, Settings2, X } from 'lucide-react';
+import { Check, ChevronDown, GripVertical, RotateCcw, Settings2, X } from 'lucide-react';
+import Spinner from '@components/Spinner';
 
 import {
   getCategoryContestSort,
@@ -272,7 +273,7 @@ const SidebarSortEditor = ({
               tone === 'editorial' ? 'text-white/60' : 'text-neutral-500',
             )}
           >
-            <LoaderCircle className="size-4 animate-spin" aria-hidden />
+            <Spinner size={16} className={cn('m-0', tone === 'editorial' && 'text-white')} />
             정렬 설정을 불러오는 중
           </div>
         ) : settingsQuery.isError ? (
