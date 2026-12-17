@@ -1,4 +1,4 @@
-import { Info, LayoutGrid, List, Megaphone, Network, UserCog, UserRoundClock } from 'lucide-react';
+import { Info, LayoutGrid, SquareList, Megaphone, Network, UserCog, UserRoundClock } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export interface AdminSidebarLink {
@@ -29,8 +29,8 @@ const adminSidebarSections: AdminSidebarSection[] = [
   {
     title: '대회 관리',
     links: [
+      { label: '대회 목록', to: '/admin#contests', icon: SquareList },
       { label: '대회 카테고리', to: '/admin#contest-categories', icon: Network },
-      { label: '대회 목록', to: '/admin#contests', icon: List },
     ],
   },
   {

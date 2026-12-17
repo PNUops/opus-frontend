@@ -185,7 +185,7 @@ const ContestTeamSetting = ({
                   </>
                 )}
               </span>
-              <span>지원되는 파일 형식: .xlsx{maxFileSizeMb && ` · 최대 ${maxFileSizeMb}MB`}</span>
+              <span className="text-xs">지원되는 파일 형식: .xlsx{maxFileSizeMb && ` · 최대 ${maxFileSizeMb}MB`}</span>
             </Button>
           </>
         )}

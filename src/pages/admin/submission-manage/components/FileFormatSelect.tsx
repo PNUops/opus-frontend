@@ -4,6 +4,7 @@ import { Button } from '@components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover';
 import { FILE_FORMAT_EXTENSION, FILE_FORMAT_OPTIONS } from '@constants/submission';
 import type { SubmissionFileFormat } from '@dto/submissionDto';
+import { X } from 'lucide-react';
 
 interface FileFormatSelectProps {
   value: SubmissionFileFormat[];
@@ -25,27 +26,34 @@ export const FileFormatSelect = ({ value, onChange, dropdown = false, open, onOp
   if (dropdown) {
     return (
       <Popover open={open} onOpenChange={onOpenChange}>
-        <PopoverTrigger asChild>
-          <Button
-            variant="unstyled"
-            type="button"
-            aria-label="파일 형식 선택"
-            className="group/select border-input flex min-h-11 w-full items-center justify-between gap-2 rounded-md border bg-white px-3 text-left text-sm [--button-accent:var(--color-mainBlue)]"
-          >
-            <span className="flex flex-wrap gap-1">
-              {value.length ? (
-                value.map((format) => (
-                  <span key={format} className="rounded bg-gray-50 px-2 py-1">
-                    {format} {FILE_FORMAT_EXTENSION[format]}
-                  </span>
-                ))
-              ) : (
-                <span className="text-neutral-500">파일 형식을 선택해 주세요</span>
-              )}
-            </span>
-            <SelectChevron className="text-neutral-600" />
-          </Button>
-        </PopoverTrigger>
+        <div className="border-input flex min-h-11 w-full items-center gap-2 rounded-md border bg-white px-3 text-sm">
+          <div className="flex min-w-0 flex-wrap gap-1">
+            {value.map((format) => (
+              <span key={format} className="inline-flex items-center gap-1 rounded bg-gray-50 px-2 py-1">
+                {format} {FILE_FORMAT_EXTENSION[format]}
+                <button
+                  type="button"
+                  aria-label={`${format} 파일 형식 삭제`}
+                  onClick={() => toggle(format)}
+                  className="focus-visible:outline-mainBlue rounded p-1 hover:bg-gray-200 focus-visible:outline-2"
+                >
+                  <X size={14} aria-hidden />
+                </button>
+              </span>
+            ))}
+          </div>
+          <PopoverTrigger asChild>
+            <Button
+              variant="unstyled"
+              type="button"
+              aria-label="파일 형식 선택"
+              className="group/select flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 text-left text-sm [--button-accent:var(--color-mainBlue)]"
+            >
+              <span className="text-neutral-500">{value.length === 0 && '파일 형식을 선택해 주세요'}</span>
+              <SelectChevron className="text-neutral-600" />
+            </Button>
+          </PopoverTrigger>
+        </div>
         <PopoverContent align="start" className="pointer-events-auto z-[60] w-[var(--radix-popover-trigger-width)] p-2">
           <div className="grid max-h-60 grid-cols-2 gap-1 overflow-y-auto">
             {FILE_FORMAT_OPTIONS.map((format) => (

@@ -23,12 +23,9 @@ const RecentAdminActivities = () => {
   return (
     <section
       aria-labelledby="recent-admin-activities-title"
-      className="border-lightGray w-full max-w-[720px] rounded-lg border bg-white"
+      className="w-full max-w-[720px] rounded-lg border border-gray-200 bg-white lg:min-h-[424px]"
     >
-      <h2
-        id="recent-admin-activities-title"
-        className="border-lightGray border-b px-5 py-4 text-lg font-semibold text-neutral-900"
-      >
+      <h2 id="recent-admin-activities-title" className="px-5 py-4 text-center text-base font-medium text-gray-900">
         최근 관리 이력
       </h2>
       {query.isPending ? (
@@ -49,28 +46,26 @@ const RecentAdminActivities = () => {
       ) : query.data.length === 0 ? (
         <p className="px-5 py-8 text-sm text-neutral-600">최근 관리 이력이 없습니다.</p>
       ) : (
-        <ul className="divide-lightGray divide-y px-5">
+        <ul className="px-5 pb-4">
           {query.data.slice(0, 4).map((activity) => {
             const date = dayjs(activity.createdAt);
             return (
-              <li key={activity.id} className="flex items-start gap-3 py-4">
-                <span className="bg-mainBlue mt-2 size-2 shrink-0 rounded-full" aria-hidden />
+              <li key={activity.id} className="flex items-start gap-2 py-2">
+                <span className="bg-mainBlue mt-2 size-2.5 shrink-0 rounded-full" aria-hidden />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm leading-6 font-medium break-words text-neutral-900">{activity.summary}</p>
-                  <p className="mt-1 text-xs leading-5 break-words text-neutral-600">
-                    대상: {activity.targetName} · 처리: {activity.actorName}
-                    {activity.contestName && ` · ${activity.contestName}`}
-                  </p>
+                  <p className="text-base leading-[26px] break-words text-gray-900">{activity.summary}</p>
+                  <div className="flex flex-wrap justify-between gap-x-2 text-sm leading-[22px] text-gray-500">
+                    <p className="min-w-0 break-words">
+                      대상: {activity.targetName} · 처리: {activity.actorName}
+                      {activity.contestName && ` · ${activity.contestName}`}
+                    </p>
+                    {date.isValid() && (
+                      <time dateTime={activity.createdAt} title={date.format('YYYY.MM.DD HH:mm')} className="shrink-0">
+                        {date.locale('ko').from(dayjs(now))}
+                      </time>
+                    )}
+                  </div>
                 </div>
-                {date.isValid() && (
-                  <time
-                    dateTime={activity.createdAt}
-                    title={date.format('YYYY.MM.DD HH:mm')}
-                    className="shrink-0 text-xs leading-6 text-neutral-600"
-                  >
-                    {date.locale('ko').from(dayjs(now))}
-                  </time>
-                )}
               </li>
             );
           })}

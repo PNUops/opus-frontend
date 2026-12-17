@@ -12,6 +12,7 @@ import { contestsOption, contestTeamOption } from '@queries/contest';
 import { submissionItemsOption } from '@queries/submission';
 import { useToast } from '@hooks/useToast';
 import { getApiErrorMessage } from '@utils/error';
+import { cn } from '@utils/classname';
 import type { SubmissionItemRequestDto } from '@dto/submissionDto';
 import type { ContestResponseDto } from '@dto/contestsDto';
 import ContestTeamSetting from './team-setting/ContestTeamSetting';
@@ -99,18 +100,29 @@ const QuickActions = () => {
         {actions.map(({ id, title, description, button, icon: Icon }) => (
           <div
             key={id}
-            className={`border-lightGray flex min-h-24 flex-wrap items-center gap-3 rounded-lg border px-5 py-4 ${id === 'teams' ? 'bg-[#e8f2f7]' : 'bg-white'}`}
+            className={cn(
+              'flex min-h-24 flex-wrap items-center gap-3 rounded-xl border px-5 py-4',
+              id === 'teams' ? 'border-mainBlue/20 bg-mainBlue/10' : 'border-lightGray bg-white',
+            )}
           >
-            <span className="flex size-[46px] shrink-0 items-center justify-center rounded-md bg-blue-50 text-neutral-600">
+            <span
+              className={cn(
+                'flex size-[46px] shrink-0 items-center justify-center rounded-[10px] text-gray-500',
+                id === 'teams' ? 'bg-mainBlue/20' : 'bg-whiteGray',
+              )}
+            >
               <Icon size={24} aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
-              <h3 className="font-semibold text-neutral-900">{title}</h3>
-              <p className="mt-1 text-sm text-neutral-600">{description}</p>
+              <h3 className="text-[17px] font-bold text-gray-900">{title}</h3>
+              <p className="mt-1 text-[13px] text-gray-500">{description}</p>
             </div>
             <AdminActionButton
               variant={id === 'teams' ? 'default' : 'outline'}
-              className={id === 'teams' ? 'min-w-[138px]' : 'border-mainBlue text-mainBlue min-w-[138px]'}
+              className={cn(
+                'h-[42px] min-h-[42px] w-full min-w-[138px] rounded-lg sm:w-auto',
+                id === 'teams' ? 'hover:bg-mainBlue' : 'border-mainBlue text-mainBlue hover:bg-mainBlue/10',
+              )}
               onClick={(event) => {
                 triggerRef.current = event.currentTarget;
                 setContest(null);
@@ -130,7 +142,7 @@ const QuickActions = () => {
         }}
       >
         {action && action !== 'teams' && !contest && (
-          <DialogContent appearance="admin" className="w-[480px]">
+          <DialogContent appearance="admin" className="w-[520px]">
             <div>
               <DialogTitle>{currentAction?.title}</DialogTitle>
               <p className="mt-2 text-sm text-neutral-600">작업할 대회를 선택해 주세요.</p>
