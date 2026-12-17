@@ -1,6 +1,7 @@
 import { Suspense, type ReactNode } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import Spinner from '@components/Spinner';
+import { Button } from '@components/ui/button';
 import { cn } from '@utils/classname';
 
 interface DeferredContentProps {
@@ -53,22 +54,17 @@ const DeferredFallback = ({
     {(isError || onCancel) && (
       <div className="flex flex-wrap justify-center gap-2">
         {onCancel && (
-          <button
-            type="button"
-            onClick={onCancel}
-            className="border-lightGray focus-visible:outline-mainBlue min-h-11 rounded-md border bg-white px-4 text-sm text-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2"
-          >
+          <Button variant="outline" onClick={onCancel} className="text-foreground min-h-11">
             취소
-          </button>
+          </Button>
         )}
         {isError && (
-          <button
-            type="button"
+          <Button
             onClick={() => window.location.reload()}
-            className="bg-mainBlue focus-visible:outline-mainBlue min-h-11 rounded-md px-4 text-sm font-medium text-white hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="bg-mainBlue hover:bg-mainBlue/90 min-h-11 [--button-accent:var(--color-mainBlue)]"
           >
             새로고침
-          </button>
+          </Button>
         )}
       </div>
     )}
