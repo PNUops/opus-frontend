@@ -1,22 +1,21 @@
-const TeamCardSkeleton = () => {
-  return (
-    <section className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-8">
-      <div className="flex aspect-[7/8] w-full animate-pulse flex-col overflow-hidden rounded-sm border border-none">
-        <div className="bg-lightGray relative aspect-[3/2] w-full">
-          <div className="absolute top-2 right-2 z-10">
-            <div className="bg-midGray h-[clamp(1.5rem,2vw,1.8rem)] w-[clamp(1.5rem,2vw,1.8rem)] rounded-full" />
-          </div>
-        </div>
+import { Skeleton } from '@components/ui/skeleton';
 
-        <div className="relative flex flex-1 flex-col justify-between p-3">
-          <div className="flex flex-col gap-2">
-            <div className="bg-lightGray h-[clamp(0.85rem,2vw,1.3rem)] w-[clamp(40%,60%,90%)] rounded" />
-            <div className="bg-lightGray h-[clamp(0.8rem,1.8vw,1rem)] w-[clamp(30%,40%,70%)] rounded" />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+const TeamCardSkeleton = () => (
+  <div className="flex aspect-[7/8] min-w-0 flex-col">
+    <div className="bg-lightGray aspect-[3/2] shrink-0 rounded-md" />
+    <div className="space-y-3 p-3">
+      <div className="bg-lightGray mt-2 h-3.5 w-2/5 rounded" />
+      <div className="bg-lightGray h-5 w-4/5 rounded" />
+    </div>
+  </div>
+);
 
-export default TeamCardSkeleton;
+export const TeamCardGridSkeleton = () => (
+  <section role="status" aria-label="프로젝트 목록을 불러오는 중">
+    <Skeleton className="grid grid-cols-2 gap-4 bg-transparent sm:gap-5 md:grid-cols-3 md:gap-6 lg:grid-cols-4 lg:gap-7 xl:gap-8">
+      {Array.from({ length: 8 }, (_, index) => (
+        <TeamCardSkeleton key={index} />
+      ))}
+    </Skeleton>
+  </section>
+);

@@ -17,7 +17,7 @@ import { getRequiredFields } from '@apis/requiredFields';
 import { defaultRequiredFields } from '@constants/requiredFields';
 import { RequiredFieldsDto } from '@dto/requiredFieldsDto';
 
-import { ProjectIntroSectionSkeleton, CarouselSectionSkeleton, DetailSectionSkeleton } from './DetailSkeleton';
+import ProjectDetailPageSkeleton from './ProjectDetailPageSkeleton';
 
 import { canEditTeamPage } from '@utils/auth';
 import { useToast } from '@hooks/useToast';
@@ -64,15 +64,7 @@ const ProjectDetailContent = ({ teamId }: { teamId: number }) => {
     }
   }, [data, posterResult, requiredFields.posterRequired, isEditorOfThisTeam, toast]);
 
-  if (isLoading) {
-    return (
-      <div role="status" aria-label="프로젝트를 불러오는 중" className="flex flex-col gap-8">
-        <ProjectIntroSectionSkeleton />
-        <DetailSectionSkeleton />
-        <CarouselSectionSkeleton />
-      </div>
-    );
-  }
+  if (isLoading) return <ProjectDetailPageSkeleton />;
 
   if (error || !data) {
     return (

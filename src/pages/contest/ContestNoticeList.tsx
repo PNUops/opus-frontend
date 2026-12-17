@@ -119,32 +119,6 @@ const ContestNoticeItem = ({ notice, contestId }: ContestNoticeItemProps) => {
   );
 };
 
-export const ContestNoticeListSkeleton = () => (
-  <section
-    className="grid animate-pulse gap-1 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-5"
-    aria-label="대회 공지사항을 불러오는 중"
-    aria-busy="true"
-  >
-    <div className="px-1 py-1.5 sm:pt-3">
-      <div className="bg-lightGray h-3 w-7 rounded-sm" />
-    </div>
-    <ul className="divide-y divide-neutral-200/80" aria-hidden="true">
-      {Array.from({ length: 3 }).map((_, index) => (
-        <li
-          key={index}
-          className="grid min-h-11 grid-cols-1 items-center gap-x-3 px-1 py-2.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:px-2"
-        >
-          <div className="space-y-2">
-            <div className="bg-lightGray h-3.5 w-full max-w-sm rounded-sm" />
-            <div className="bg-lightGray h-2.5 w-28 rounded-sm sm:hidden" />
-          </div>
-          <div className="bg-lightGray hidden h-3 w-28 rounded-sm sm:block" />
-        </li>
-      ))}
-    </ul>
-  </section>
-);
-
 export const ContestNoticeListError = ({ resetErrorBoundary }: FallbackProps) => (
   <section
     aria-labelledby="contest-notice-error-title"

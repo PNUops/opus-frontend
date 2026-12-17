@@ -5,6 +5,8 @@ import { createBrowserRouter, Navigate, useLocation } from 'react-router-dom';
 import MainLayout from '@layout/MainLayout';
 import AuthLayout from '@layout/AuthLayout';
 
+import ContestPageSkeleton from '@pages/contest/ContestPageSkeleton';
+import ProjectDetailPageSkeleton from '@pages/project-viewer/ProjectDetailPageSkeleton';
 import MainPage from '@pages/main/MainPage';
 import FullContainerLayout from '@layout/FullContainerLayout';
 import AdminLayout from '@layout/admin/AdminLayout';
@@ -26,14 +28,17 @@ const lazyPage = (load: () => Promise<{ default: ComponentType }>, loadingFallba
 };
 
 const ProjectEditPage = lazyPage(() => import('@pages/project-editor/ProjectEditPage'));
-const ProjectDetailPage = lazyPage(() => import('@pages/project-viewer/ProjectDetailPage'));
+const ProjectDetailPage = lazyPage(
+  () => import('@pages/project-viewer/ProjectDetailPage'),
+  <ProjectDetailPageSkeleton />,
+);
 const SignInPage = lazyPage(() => import('@pages/signin/SignInPage'));
 const SignUpPage = lazyPage(() => import('@pages/signup/SignUpPage'));
 const FindPage = lazyPage(() => import('@pages/find/FindPage'));
 const OAuthCallback = lazyPage(() => import('@pages/signin/SocialSignIn/OAuthCallback'));
 const NoticeDetailPage = lazyPage(() => import('@pages/notice/NoticeDetailPage'));
 const NoticeListPage = lazyPage(() => import('@pages/notice/NoticeListPage'));
-const ContestPage = lazyPage(() => import('@pages/contest/ContestPage'));
+const ContestPage = lazyPage(() => import('@pages/contest/ContestPage'), <ContestPageSkeleton />);
 const AdminDashBoardPage = lazyPage(() => import('@pages/admin/AdminDashBoardPage'));
 const AccountManagePage = lazyPage(() => import('@pages/admin/account-manage/AccountManagePage'));
 const InvitationManagePage = lazyPage(() => import('@pages/admin/invitations/InvitationManagePage'));
