@@ -1,3 +1,4 @@
+import { Skeleton } from '@components/ui/skeleton';
 import dayjs from 'dayjs';
 import { Link } from 'react-router-dom';
 import { useSuspenseQuery } from '@tanstack/react-query';
@@ -102,9 +103,9 @@ export const NoticeSignalSkeleton = () => (
     <NoticeSignalHeader />
     <div className="flex flex-col" aria-hidden="true">
       {Array.from({ length: 5 }).map((_, index) => (
-        <span
+        <Skeleton
           key={index}
-          className="block h-[60px] w-full animate-pulse border-b border-[rgba(229,240,252,0.1)] bg-[rgba(229,240,252,0.08)] min-[721px]:h-12"
+          className="h-[60px] w-full rounded-none border-b border-[rgba(229,240,252,0.1)] bg-[rgba(229,240,252,0.08)] min-[721px]:h-12"
         />
       ))}
     </div>

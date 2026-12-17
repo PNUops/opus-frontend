@@ -1,3 +1,4 @@
+import { Skeleton } from '@components/ui/skeleton';
 import { lazy, type PointerEvent as ReactPointerEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation, useMatch } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -24,7 +25,6 @@ const triggerClass =
 const gridClass = 'grid grid-cols-1 items-start gap-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
 const actionClass =
   'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md p-2 text-[13px] hover:bg-(--contest-surface-muted) disabled:opacity-50';
-const skeletonClass = 'animate-pulse rounded-sm bg-(--contest-surface-muted) motion-reduce:animate-none';
 
 const ContestNavigation = ({
   children,
@@ -361,9 +361,9 @@ const ContestNavigation = ({
                 <span className="sr-only">대회 목록을 불러오고 있어요.</span>
                 {Array.from({ length: 3 }, (_, i) => (
                   <div key={i} aria-hidden className="space-y-4 py-3">
-                    <div className={cn(skeletonClass, 'h-12')} />
-                    <div className={cn(skeletonClass, 'h-5 w-4/5')} />
-                    <div className={cn(skeletonClass, 'h-5 w-3/5')} />
+                    <Skeleton className="h-12 rounded-sm bg-(--contest-surface-muted)" />
+                    <Skeleton className="h-5 w-4/5 rounded-sm bg-(--contest-surface-muted)" />
+                    <Skeleton className="h-5 w-3/5 rounded-sm bg-(--contest-surface-muted)" />
                   </div>
                 ))}
               </div>

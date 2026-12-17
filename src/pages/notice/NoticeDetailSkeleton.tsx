@@ -1,10 +1,12 @@
+import { Skeleton } from '@components/ui/skeleton';
+
 interface NoticeDetailSkeletonProps {
   showBackLink?: boolean;
 }
 
 const NoticeDetailSkeleton = ({ showBackLink = true }: NoticeDetailSkeletonProps) => {
   return (
-    <div className="mx-auto w-full max-w-4xl animate-pulse" aria-hidden="true">
+    <Skeleton className="mx-auto w-full max-w-4xl bg-transparent">
       <div className="border-lightGray border-b pb-7 sm:pb-9">
         <div className="space-y-3">
           <div className="bg-lightGray h-8 w-full max-w-3xl rounded-sm" />
@@ -31,7 +33,7 @@ const NoticeDetailSkeleton = ({ showBackLink = true }: NoticeDetailSkeletonProps
           <div className="bg-lightGray h-8 w-48 rounded-sm" />
         </div>
       )}
-    </div>
+    </Skeleton>
   );
 };
 
