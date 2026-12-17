@@ -1,6 +1,6 @@
-import { lazy, type ComponentType } from 'react';
+import { lazy, type ComponentType, type ReactNode } from 'react';
 import DeferredContent from '@components/DeferredContent';
-import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { createBrowserRouter, Navigate, useLocation } from 'react-router-dom';
 
 import MainLayout from '@layout/MainLayout';
 import AuthLayout from '@layout/AuthLayout';
@@ -13,11 +13,12 @@ import FullContainer from '@layout/FullContainer';
 import MyPageLayout from '@layout/me/MyPageLayout';
 import type { AppRouteObject } from './layout';
 
-const lazyPage = (load: () => Promise<{ default: ComponentType }>) => {
+const lazyPage = (load: () => Promise<{ default: ComponentType }>, loadingFallback?: ReactNode) => {
   const Page = lazy(load);
   return function LazyPage() {
+    const { pathname, search } = useLocation();
     return (
-      <DeferredContent>
+      <DeferredContent loadingFallback={loadingFallback} resetKeys={[pathname, search]}>
         <Page />
       </DeferredContent>
     );

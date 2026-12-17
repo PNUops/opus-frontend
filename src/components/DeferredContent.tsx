@@ -1,22 +1,29 @@
-import { Suspense, type ReactNode } from 'react';
+import { Suspense, useEffect, useState, type ReactNode } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import Spinner from '@components/Spinner';
 import { Button } from '@components/ui/button';
 import { cn } from '@utils/classname';
 
-interface DeferredContentProps {
-  children: ReactNode;
+interface FallbackProps {
   loadingMessage?: string;
   onCancel?: () => void;
   tone?: 'default' | 'editorial';
 }
+
+interface DeferredContentProps extends FallbackProps {
+  children: ReactNode;
+  loadingFallback?: ReactNode;
+  resetKeys?: unknown[];
+}
+
+const SPINNER_DELAY_MS = 1000;
 
 const DeferredFallback = ({
   isError = false,
   loadingMessage,
   onCancel,
   tone = 'default',
-}: Omit<DeferredContentProps, 'children'> & { isError?: boolean }) => (
+}: FallbackProps & { isError?: boolean }) => (
   <div
     data-deferred=""
     role={isError ? 'alert' : 'status'}
@@ -70,14 +77,35 @@ const DeferredFallback = ({
   </div>
 );
 
+const DelayedFallback = (props: FallbackProps) => {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setVisible(true), SPINNER_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // 표시를 기다리는 동안에도 레이아웃의 본문 높이를 유지한다.
+  return visible ? <DeferredFallback {...props} /> : <div data-deferred="" className="min-h-40 flex-1" />;
+};
+
 const DeferredContent = ({
   children,
+  resetKeys,
   loadingMessage = '화면을 준비하고 있어요.',
-  ...fallbackProps
-}: DeferredContentProps) => (
-  <ErrorBoundary fallback={<DeferredFallback isError {...fallbackProps} />}>
-    <Suspense fallback={<DeferredFallback loadingMessage={loadingMessage} {...fallbackProps} />}>{children}</Suspense>
-  </ErrorBoundary>
-);
+  onCancel,
+  tone,
+  loadingFallback = onCancel ? (
+    <DeferredFallback loadingMessage={loadingMessage} onCancel={onCancel} tone={tone} />
+  ) : (
+    <DelayedFallback loadingMessage={loadingMessage} tone={tone} />
+  ),
+}: DeferredContentProps) => {
+  return (
+    <ErrorBoundary resetKeys={resetKeys} fallback={<DeferredFallback isError onCancel={onCancel} tone={tone} />}>
+      <Suspense fallback={loadingFallback}>{children}</Suspense>
+    </ErrorBoundary>
+  );
+};
 
 export default DeferredContent;
