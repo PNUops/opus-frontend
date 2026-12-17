@@ -18,9 +18,10 @@ const DeferredFallback = ({
   tone = 'default',
 }: Omit<DeferredContentProps, 'children'> & { isError?: boolean }) => (
   <div
+    data-deferred=""
     role={isError ? 'alert' : 'status'}
     className={cn(
-      'flex min-h-40 flex-col items-center justify-center gap-3 px-4 py-6 text-center',
+      'flex min-h-40 flex-1 flex-col items-center justify-center gap-3 px-4 py-6 text-center',
       tone === 'editorial' ? 'text-white' : 'text-neutral-900',
     )}
   >
@@ -72,13 +73,10 @@ const DeferredFallback = ({
 const DeferredContent = ({
   children,
   loadingMessage = '화면을 준비하고 있어요.',
-  onCancel,
-  tone,
+  ...fallbackProps
 }: DeferredContentProps) => (
-  <ErrorBoundary fallback={<DeferredFallback isError onCancel={onCancel} tone={tone} />}>
-    <Suspense fallback={<DeferredFallback loadingMessage={loadingMessage} onCancel={onCancel} tone={tone} />}>
-      {children}
-    </Suspense>
+  <ErrorBoundary fallback={<DeferredFallback isError {...fallbackProps} />}>
+    <Suspense fallback={<DeferredFallback loadingMessage={loadingMessage} {...fallbackProps} />}>{children}</Suspense>
   </ErrorBoundary>
 );
 

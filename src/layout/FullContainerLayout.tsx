@@ -3,7 +3,7 @@ import FullContainer from './FullContainer';
 
 const FullContainerLayout = () => {
   return (
-    <main className="flex-1">
+    <main className="flex flex-1 flex-col">
       <FullContainer>
         <Outlet />
       </FullContainer>

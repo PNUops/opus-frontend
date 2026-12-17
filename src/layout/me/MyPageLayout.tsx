@@ -36,11 +36,11 @@ const MyPageLayout = () => {
   }
 
   return (
-    <div className="flex w-full flex-col md:flex-row">
+    <div className="flex w-full flex-1 flex-col md:flex-row">
       <div className="w-full md:w-[272px] md:max-w-[272px] md:min-w-[272px]">
         <LayoutSideBar sections={sidebarSections} />
       </div>
-      <div className="min-w-0 flex-1">
+      <div className="flex min-w-0 flex-1 flex-col">
         <FullContainerLayout />
       </div>
     </div>
