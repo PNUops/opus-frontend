@@ -102,13 +102,13 @@ const QuickActions = () => {
             key={id}
             className={cn(
               'flex min-h-24 flex-wrap items-center gap-3 rounded-xl border px-5 py-4',
-              id === 'teams' ? 'border-brandLightBlue bg-brandPaleBlue' : 'border-lightGray bg-white',
+              id === 'teams' ? 'border-mainBlue/20 bg-mainBlue/10' : 'border-lightGray bg-white',
             )}
           >
             <span
               className={cn(
                 'flex size-[46px] shrink-0 items-center justify-center rounded-[10px] text-gray-500',
-                id === 'teams' ? 'bg-brandLightBlue' : 'bg-whiteGray',
+                id === 'teams' ? 'bg-mainBlue/20' : 'bg-whiteGray',
               )}
             >
               <Icon size={24} aria-hidden />
@@ -121,9 +121,7 @@ const QuickActions = () => {
               variant={id === 'teams' ? 'default' : 'outline'}
               className={cn(
                 'h-[42px] min-h-[42px] w-full min-w-[138px] rounded-lg sm:w-auto',
-                id === 'teams'
-                  ? 'hover:bg-brandBrightBlue hover:brightness-100'
-                  : 'border-mainBlue text-mainBlue hover:bg-brandPaleBlue',
+                id === 'teams' ? 'hover:bg-mainBlue' : 'border-mainBlue text-mainBlue hover:bg-mainBlue/10',
               )}
               onClick={(event) => {
                 triggerRef.current = event.currentTarget;
