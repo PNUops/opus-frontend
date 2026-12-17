@@ -7,6 +7,7 @@ import AuthLayout from '@layout/AuthLayout';
 
 import ContestPageSkeleton from '@pages/contest/ContestPageSkeleton';
 import ProjectDetailPageSkeleton from '@pages/project-viewer/ProjectDetailPageSkeleton';
+import { ProjectDetail } from '@pages/project-viewer/projectDetailLink';
 import MainPage from '@pages/main/MainPage';
 import FullContainerLayout from '@layout/FullContainerLayout';
 import AdminLayout from '@layout/admin/AdminLayout';
@@ -15,8 +16,7 @@ import FullContainer from '@layout/FullContainer';
 import MyPageLayout from '@layout/me/MyPageLayout';
 import type { AppRouteObject } from './layout';
 
-const lazyPage = (load: () => Promise<{ default: ComponentType }>, loadingFallback?: ReactNode) => {
-  const Page = lazy(load);
+const deferredPage = (Page: ComponentType, loadingFallback?: ReactNode) => {
   return function LazyPage() {
     const { pathname, search } = useLocation();
     return (
@@ -27,11 +27,11 @@ const lazyPage = (load: () => Promise<{ default: ComponentType }>, loadingFallba
   };
 };
 
+const lazyPage = (load: () => Promise<{ default: ComponentType }>, loadingFallback?: ReactNode) =>
+  deferredPage(lazy(load), loadingFallback);
+
 const ProjectEditPage = lazyPage(() => import('@pages/project-editor/ProjectEditPage'));
-const ProjectDetailPage = lazyPage(
-  () => import('@pages/project-viewer/ProjectDetailPage'),
-  <ProjectDetailPageSkeleton />,
-);
+const ProjectDetailPage = deferredPage(ProjectDetail, <ProjectDetailPageSkeleton />);
 const SignInPage = lazyPage(() => import('@pages/signin/SignInPage'));
 const SignUpPage = lazyPage(() => import('@pages/signup/SignUpPage'));
 const FindPage = lazyPage(() => import('@pages/find/FindPage'));

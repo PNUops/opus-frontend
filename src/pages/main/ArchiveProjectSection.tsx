@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { projectDetailLink } from '@pages/project-viewer/projectDetailLink';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 import { archiveProjectsOption } from '@queries/contest';
@@ -35,7 +36,7 @@ const ArchiveProjectSection = () => {
       <div className="opus-archive-layout" data-layout={compactProjects.length > 0 ? 'split' : 'single'}>
         <article className="opus-archive-feature">
           <Link
-            to={`/contest/${featuredProject.contestId}/teams/view/${featuredProject.teamId}`}
+            {...projectDetailLink(featuredProject.contestId, featuredProject.teamId)}
             viewTransition
             className="opus-archive-feature__link"
             aria-label={`${featuredProject.projectName} 프로젝트 보기`}
@@ -58,7 +59,7 @@ const ArchiveProjectSection = () => {
             {compactProjects.map((project, index) => (
               <li key={project.teamId}>
                 <Link
-                  to={`/contest/${project.contestId}/teams/view/${project.teamId}`}
+                  {...projectDetailLink(project.contestId, project.teamId)}
                   viewTransition
                   className="opus-archive-compact__link"
                   aria-label={`${project.projectName} 프로젝트 보기`}

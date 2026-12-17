@@ -1,5 +1,6 @@
 import type { Ref } from 'react';
 import { Link } from 'react-router-dom';
+import { projectDetailLink } from '@pages/project-viewer/projectDetailLink';
 import { ChevronDown } from 'lucide-react';
 
 import { cn } from '@utils/classname';
@@ -77,7 +78,7 @@ export const AdvisorProjectCard = ({
 
         <div className="flex flex-wrap gap-3 xl:justify-self-end">
           <Link
-            to={`/contest/${contestId}/teams/view/${project.teamId}`}
+            {...projectDetailLink(contestId, project.teamId)}
             className="border-mainBlue text-mainBlue focus-visible:outline-mainBlue inline-flex min-h-11 items-center justify-center rounded-md border px-3 text-center text-sm font-medium transition-colors hover:bg-blue-50 focus-visible:outline-2"
           >
             프로젝트 보기
