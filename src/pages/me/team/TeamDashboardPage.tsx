@@ -323,7 +323,7 @@ const ProjectManageSection = ({
             배포 페이지 열기
           </a>
         ) : (
-          <Button variant="unstyled" type="button" className={cn(outlineButtonClassName, 'opacity-50')} disabled>
+          <Button variant="unstyled" className={cn(outlineButtonClassName, 'opacity-50')} disabled>
             <ExternalLink size={18} />
             배포 페이지 열기
           </Button>
@@ -438,7 +438,6 @@ const TeamDashboardError = ({ onRetry }: { onRetry: () => void }) => {
         <p className="text-mainRed font-bold">팀 대시보드를 불러오지 못했습니다.</p>
         <Button
           variant="unstyled"
-          type="button"
           className="border-lightGray hover:bg-whiteGray inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold text-neutral-800"
           onClick={onRetry}
         >

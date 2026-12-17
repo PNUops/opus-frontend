@@ -81,7 +81,6 @@ const ProjectDetailContent = ({ teamId }: { teamId: number }) => {
         <p className="mt-3 text-sm text-gray-600">잠시 후 다시 시도해 주세요.</p>
         <Button
           variant="unstyled"
-          type="button"
           onClick={() => void refetch()}
           className="border-lightGray mt-4 min-h-11 rounded-md border px-5 text-sm [--button-accent:var(--color-mainGreen)]"
         >

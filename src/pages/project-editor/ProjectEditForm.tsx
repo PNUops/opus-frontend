@@ -134,7 +134,6 @@ const ProjectEditForm = () => {
       <div className="flex flex-col-reverse items-end gap-5 sm:flex-row sm:justify-end sm:gap-10">
         <Button
           variant="unstyled"
-          type="button"
           onClick={() => navigate(-1)}
           className={`${actionButtonClass} border-mainGreen text-mainGreen hover:bg-whiteGray focus:bg-subGreen`}
         >
@@ -142,7 +141,6 @@ const ProjectEditForm = () => {
         </Button>
         <Button
           variant="unstyled"
-          type="button"
           onClick={handleSave}
           disabled={isSaved || !hasEditorChanges() || (!isAdmin && !hasCreatorInputs())}
           className={`${actionButtonClass} bg-mainGreen disabled:bg-lightGray border-transparent text-white enabled:hover:bg-green-700 enabled:focus:bg-green-400 disabled:cursor-not-allowed`}

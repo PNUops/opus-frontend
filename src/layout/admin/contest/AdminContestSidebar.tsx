@@ -92,7 +92,6 @@ const AdminContestSidebarSection = ({
   <section onMouseEnter={onOpen} onMouseLeave={onClose}>
     <Button
       variant="unstyled"
-      type="button"
       className={cn(
         'flex min-h-11 w-full items-center justify-between px-5 text-left text-[13px] lg:min-h-10',
         isActive ? 'text-mainBlue' : 'hover:bg-mainBlue/5 hover:text-gray-700',

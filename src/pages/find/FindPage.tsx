@@ -23,7 +23,6 @@ const FindPage = () => {
         {tabs.map((tab) => (
           <Button
             key={tab.label}
-            type="button"
             variant="unstyled"
             aria-pressed={activeTab === tab}
             onClick={() => setActiveTab(tab)}

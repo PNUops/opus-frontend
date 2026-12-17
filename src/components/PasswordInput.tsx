@@ -31,7 +31,6 @@ const PasswordInput = ({ value, toggleClassName, ...rest }: Props) => {
       <Input ref={inputRef} type={showPassword ? 'text' : 'password'} placeholder="비밀번호" value={value} {...rest} />
       <Button
         variant="unstyled"
-        type="button"
         aria-label={showPassword ? '비밀번호 숨기기' : '비밀번호 표시'}
         aria-pressed={showPassword}
         aria-controls={rest.id}

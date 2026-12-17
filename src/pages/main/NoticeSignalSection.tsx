@@ -120,7 +120,6 @@ export const NoticeSignalError = ({ resetErrorBoundary }: FallbackProps) => (
       </p>
       <Button
         variant="unstyled"
-        type="button"
         onClick={resetErrorBoundary}
         className="border-0 border-b border-[var(--opus-home-cyan)] bg-transparent px-0 py-1.5 text-[0.7rem] font-[750] text-[var(--opus-home-ink)] [--button-accent:var(--opus-home-cyan)] hover:text-[var(--opus-home-cyan)]"
       >

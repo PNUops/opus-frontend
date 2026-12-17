@@ -393,7 +393,6 @@ const AdvisorActivityMessage = ({
     {onRetry && (
       <Button
         variant="unstyled"
-        type="button"
         onClick={onRetry}
         className="border-lightGray hover:bg-whiteGray inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold text-neutral-800"
       >

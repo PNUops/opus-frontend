@@ -191,7 +191,6 @@ export const SubmissionSettingTab = ({ onViewStatus }: SubmissionSettingTabProps
           <>
             <Button
               variant="unstyled"
-              type="button"
               onClick={() => onViewStatus(submission.name)}
               className="border-mainBlue text-mainBlue min-h-11 rounded-md border px-3 py-2 text-xs font-medium whitespace-nowrap hover:bg-blue-50"
             >

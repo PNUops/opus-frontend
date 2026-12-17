@@ -64,7 +64,6 @@ const ArrowButton = ({
   return (
     <Button
       variant="unstyled"
-      type="button"
       aria-label={direction === 'left' ? '이전 프로젝트 자료' : '다음 프로젝트 자료'}
       onClick={onClick}
       className={`${className} hover:text-mainGreen hover:bg-subGreen/20 flex min-h-11 min-w-11 items-center justify-center text-gray-500 [--button-accent:var(--color-mainGreen)]`}
@@ -88,7 +87,6 @@ const IndicatorDots = ({
       <Button
         variant="unstyled"
         key={index}
-        type="button"
         aria-label={`${index + 1}번째 프로젝트 자료`}
         aria-current={currentIndex === index ? 'true' : undefined}
         onClick={() => onClick(index)}

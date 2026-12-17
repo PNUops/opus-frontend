@@ -120,7 +120,6 @@ const MetricButton = ({
   return (
     <Button
       variant="unstyled"
-      type="button"
       className="opus-live-metric [--button-accent:var(--metric-accent,var(--opus-home-cyan))]"
       data-metric={metric.key}
       data-accent={metric.accent}
@@ -269,12 +268,7 @@ export const LiveIndexError = ({ resetErrorBoundary }: FallbackProps) => (
   <div className="opus-live-index opus-live-index--error" role="alert">
     <p>LIVE INDEX</p>
     <h1>OPUS의 기록을 불러오지 못했습니다.</h1>
-    <Button
-      variant="unstyled"
-      type="button"
-      onClick={resetErrorBoundary}
-      className="[--button-accent:var(--opus-home-cyan)]"
-    >
+    <Button variant="unstyled" onClick={resetErrorBoundary} className="[--button-accent:var(--opus-home-cyan)]">
       다시 불러오기 ↗
     </Button>
   </div>

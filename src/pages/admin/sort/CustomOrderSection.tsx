@@ -118,7 +118,6 @@ const TeamRow = ({ team }: { team: TeamListItemResponseDto }) => {
       </div>
       <Button
         variant="unstyled"
-        type="button"
         {...attributes}
         {...listeners}
         aria-label={`${teamName} 순서 변경`}

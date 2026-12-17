@@ -27,7 +27,6 @@ const AwardTag = ({ awardName, awardColor, onClick, onRemove }: AwardTagProps) =
         {onClick ? (
           <Button
             variant="unstyled"
-            type="button"
             onClick={onClick}
             className="hover:bg-whiteGray inline-flex min-h-9 min-w-0 items-center gap-1.5 rounded-sm px-2 py-1"
           >
@@ -39,7 +38,6 @@ const AwardTag = ({ awardName, awardColor, onClick, onRemove }: AwardTagProps) =
         {onRemove && (
           <Button
             variant="unstyled"
-            type="button"
             aria-label={`${awardName} 삭제`}
             onClick={onRemove}
             className="hover:bg-whiteGray flex size-8 shrink-0 items-center justify-center rounded-sm text-neutral-600"
@@ -65,7 +63,6 @@ const AwardTag = ({ awardName, awardColor, onClick, onRemove }: AwardTagProps) =
       <span className="award-shimmer" />
       {onClick ? (
         <Button
-          type="button"
           variant="unstyled"
           onClick={onClick}
           className="relative z-10 inline-flex min-w-0 items-center rounded-full px-4 py-0.5 hover:brightness-90 focus-visible:ring-inset"
@@ -78,7 +75,6 @@ const AwardTag = ({ awardName, awardColor, onClick, onRemove }: AwardTagProps) =
       {onRemove && (
         <Button
           variant="unstyled"
-          type="button"
           aria-label={`${awardName} 삭제`}
           onClick={onRemove}
           className="relative z-10 mr-2 shrink-0 rounded-full bg-white/40 p-1 hover:bg-white/70"

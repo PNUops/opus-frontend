@@ -25,7 +25,6 @@ const GoogleSignInButton = ({ invitation }: { invitation?: string | null }) => {
 
   return (
     <Button
-      type="button"
       variant="outline"
       onClick={handleGoogleSignIn}
       className="h-15 w-full gap-3 rounded-lg px-6 py-2.5 text-xl shadow-none"

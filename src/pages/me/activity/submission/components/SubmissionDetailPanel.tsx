@@ -124,7 +124,6 @@ export const SubmissionDetailPanel = ({ contestId, teamId, item }: SubmissionDet
           </div>
           <Button
             variant="unstyled"
-            type="button"
             disabled={!setting || (item.submissionId !== null && !isDetailReady)}
             onClick={() => setUploadOpen(true)}
             className="border-mainGreen text-mainGreen min-h-11 shrink-0 rounded-md border px-3 py-1.5 text-sm font-medium [--button-accent:var(--color-mainGreen)] hover:bg-green-50 disabled:cursor-not-allowed disabled:opacity-50"

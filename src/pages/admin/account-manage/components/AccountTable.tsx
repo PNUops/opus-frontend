@@ -125,7 +125,6 @@ const AccountActions = ({
       {member.status === 'WITHDRAWN' ? (
         <Button
           variant="unstyled"
-          type="button"
           className="text-mainBlue min-h-11 rounded-md px-2 text-sm whitespace-nowrap"
           onClick={() => onAction('history', member)}
         >
@@ -137,7 +136,6 @@ const AccountActions = ({
             <div key={kind} className={`max-w-64 ${kind === 'withdraw' ? 'border-lightGray mt-1 border-t pt-1' : ''}`}>
               <Button
                 variant="unstyled"
-                type="button"
                 disabled={!!reason}
                 aria-describedby={reason ? `restriction-${member.memberId}-${kind}` : undefined}
                 className={`hover:bg-whiteGray flex min-h-11 w-full items-center gap-2.5 rounded-sm px-2 py-2 text-left text-sm disabled:cursor-not-allowed disabled:text-neutral-400 ${kind === 'withdraw' ? 'text-mainRed' : 'text-neutral-700'}`}

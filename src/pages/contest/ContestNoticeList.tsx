@@ -58,7 +58,6 @@ const ContestNoticeList = () => {
 
             <Button
               variant="unstyled"
-              type="button"
               aria-expanded={isExpanded}
               aria-controls="contest-additional-notices"
               onClick={() => setIsExpanded((expanded) => !expanded)}
@@ -160,7 +159,6 @@ export const ContestNoticeListError = ({ resetErrorBoundary }: FallbackProps) =>
       <p className="text-midGray text-xs">공지사항을 불러오지 못했습니다.</p>
       <Button
         variant="unstyled"
-        type="button"
         onClick={resetErrorBoundary}
         className="text-midGray hover:text-mainBlue inline-flex shrink-0 items-center gap-1 rounded-sm px-1.5 py-1 text-xs font-semibold"
       >

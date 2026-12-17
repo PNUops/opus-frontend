@@ -46,7 +46,7 @@ interface ProfileMenuButtonProps {
 
 const ProfileMenuButton = ({ icon, children, onClick, rightContent }: ProfileMenuButtonProps) => {
   return (
-    <Button variant="unstyled" type="button" role="menuitem" className={profileMenuItemClass} onClick={onClick}>
+    <Button variant="unstyled" role="menuitem" className={profileMenuItemClass} onClick={onClick}>
       {icon}
       <span>{children}</span>
       {rightContent && <span className="ml-auto shrink-0">{rightContent}</span>}
@@ -283,7 +283,6 @@ const Header = () => {
             </NotificationOverlay>
           ) : (
             <Button
-              type="button"
               variant="outline"
               onClick={isSignedIn ? handleSignout : () => navigate('/signin', { viewTransition: isHomeRoute })}
               className={`h-auto cursor-pointer rounded-full bg-transparent font-normal shadow-none ${

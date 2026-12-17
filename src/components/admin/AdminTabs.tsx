@@ -17,7 +17,6 @@ export const AdminTabs = <T extends string>({
       <Button
         variant="unstyled"
         key={tab.key}
-        type="button"
         aria-pressed={tab.key === activeTab}
         onClick={() => onChange(tab.key)}
         className={cn(

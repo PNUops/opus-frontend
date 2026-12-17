@@ -163,7 +163,6 @@ const ContestNavigation = ({
             <PopoverTrigger asChild>
               <Button
                 variant="unstyled"
-                type="button"
                 className={triggerClass}
                 aria-label={open ? '대회 탐색 닫기' : '대회 탐색 열기'}
                 aria-controls={open ? 'contest-mega-menu' : undefined}
@@ -193,7 +192,6 @@ const ContestNavigation = ({
                   <Button
                     variant="unstyled"
                     key={group.categoryId}
-                    type="button"
                     className={triggerClass}
                     data-selected={selected || undefined}
                     aria-expanded={open && selectedCategoryId === group.categoryId}
@@ -304,7 +302,6 @@ const ContestNavigation = ({
                 <Button
                   variant="unstyled"
                   ref={sortButtonRef}
-                  type="button"
                   className={actionClass}
                   onClick={() => {
                     setSortCategoryId(activeCategoryId ?? groups[0]?.categoryId ?? null);
@@ -316,7 +313,6 @@ const ContestNavigation = ({
               )}
               <Button
                 variant="unstyled"
-                type="button"
                 aria-label="대회 탐색 닫기"
                 className={actionClass}
                 onClick={() => {
@@ -335,7 +331,6 @@ const ContestNavigation = ({
                 <p>{query.data ? '목록을 새로 불러오지 못했어요.' : '대회 목록을 불러오지 못했어요.'}</p>
                 <Button
                   variant="unstyled"
-                  type="button"
                   className={cn(actionClass, 'underline underline-offset-4')}
                   disabled={query.isFetching}
                   onClick={() => void query.refetch()}
@@ -462,7 +457,6 @@ const ContestCategory = ({
       {remaining > 0 && (
         <Button
           variant="unstyled"
-          type="button"
           className="mt-1 flex min-h-11 items-center gap-1.5 rounded-md px-4 py-2.5 text-xs hover:bg-(--contest-surface-muted)"
           onClick={onExpand}
         >

@@ -132,7 +132,6 @@ const Comment = ({ comment, teamId }: CommentProps) => {
             <Button
               variant="unstyled"
               loading={editMutation.isPending}
-              type="button"
               className="bg-mainGreen text-exsm text-whiteGray rounded-full px-5 py-1 transition [--button-accent:var(--color-mainGreen)] hover:cursor-pointer hover:bg-emerald-600 focus:bg-emerald-600 focus:outline-none"
               disabled={editMutation.isPending}
               onClick={() => {
@@ -151,7 +150,6 @@ const Comment = ({ comment, teamId }: CommentProps) => {
             </Button>
             <Button
               variant="unstyled"
-              type="button"
               className="text-exsm border-lightGray text-midGray hover:bg-lightGray focus:bg-lightGray rounded-full border px-5 py-1 transition hover:cursor-pointer focus:outline-none"
               onClick={() => setIsEditing(false)}
             >

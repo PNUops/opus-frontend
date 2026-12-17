@@ -21,7 +21,7 @@ function ButtonExample({ title, children, ...props }: ButtonExampleProps) {
   return (
     <li className="border-lightGray flex min-h-28 flex-col items-start justify-between gap-3 rounded-lg border bg-white p-4">
       <span className="text-sm text-neutral-600">{title}</span>
-      <Button {...props} type="button" loading={loading} onClick={() => setLoading(true)}>
+      <Button {...props} loading={loading} onClick={() => setLoading(true)}>
         {children}
       </Button>
     </li>

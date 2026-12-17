@@ -38,9 +38,7 @@ export const RoleAssignmentFilterBar = ({
         </div>
       </div>
 
-      <AdminActionButton type="button" onClick={onAssignClick}>
-        + {activeLabel} 배정
-      </AdminActionButton>
+      <AdminActionButton onClick={onAssignClick}>+ {activeLabel} 배정</AdminActionButton>
     </div>
   );
 };

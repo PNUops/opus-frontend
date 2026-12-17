@@ -24,7 +24,6 @@ export const AdvisorFileList = ({ files, onDownload, onRemove }: AdvisorFileList
         >
           <Button
             variant="unstyled"
-            type="button"
             onClick={() => onDownload(file)}
             title={file.fileName}
             aria-label={`${file.fileName} 다운로드 (${formatFileSize(file.fileSize)})`}
@@ -40,7 +39,6 @@ export const AdvisorFileList = ({ files, onDownload, onRemove }: AdvisorFileList
           {onRemove && (
             <Button
               variant="unstyled"
-              type="button"
               onClick={() => onRemove(file)}
               aria-label={`${file.fileName} 첨부 제거`}
               className="hover:text-mainRed flex size-11 shrink-0 items-center justify-center rounded-r-md text-neutral-600"

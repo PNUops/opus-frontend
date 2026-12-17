@@ -106,7 +106,6 @@ const MainPage = () => {
             <Button
               variant="unstyled"
               ref={liveIndexTriggerRef}
-              type="button"
               className="opus-live-index-trigger shadow-[0_8px_24px_rgba(0,10,31,0.24)] [--button-accent:var(--opus-home-cyan)]"
               onClick={() => moveToView('live-index')}
               disabled={transitionDirection !== null}
@@ -139,7 +138,6 @@ const MainPage = () => {
             <Button
               variant="unstyled"
               ref={liveIndexBackRef}
-              type="button"
               className="opus-live-index__back [--button-accent:var(--opus-home-cyan)]"
               onClick={() => moveToView('default')}
               disabled={transitionDirection !== null}

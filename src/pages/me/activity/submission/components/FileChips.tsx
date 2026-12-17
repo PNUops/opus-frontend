@@ -22,7 +22,6 @@ export const FileChips = ({ files, onDownload }: FileChipsProps) => {
         <Button
           variant="unstyled"
           key={file.fileId}
-          type="button"
           onClick={() => onDownload(file)}
           className="bg-whiteGray hover:bg-lightGray flex max-w-xs items-center gap-2 rounded-md px-3 py-2"
         >

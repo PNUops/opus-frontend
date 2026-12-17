@@ -45,7 +45,6 @@ const VoteLimitSelector = ({ maxVotesLimit, setMaxVotesLimit }: VoteLimitSelecto
   return (
     <div className="flex items-center gap-2">
       <AdminActionButton
-        type="button"
         variant="outline"
         size="icon"
         aria-label="투표권 수 줄이기"
@@ -63,7 +62,6 @@ const VoteLimitSelector = ({ maxVotesLimit, setMaxVotesLimit }: VoteLimitSelecto
         className="h-11 w-14 px-2 text-center"
       />
       <AdminActionButton
-        type="button"
         variant="outline"
         size="icon"
         aria-label="투표권 수 늘리기"

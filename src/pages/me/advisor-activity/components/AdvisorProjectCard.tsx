@@ -84,7 +84,6 @@ export const AdvisorProjectCard = ({
           </Link>
           <Button
             variant="unstyled"
-            type="button"
             onClick={onToggle}
             className="border-mainBlue text-mainBlue inline-flex min-h-11 items-center justify-center rounded-md border px-3 text-center text-sm font-medium hover:bg-blue-50"
             aria-expanded={expanded}

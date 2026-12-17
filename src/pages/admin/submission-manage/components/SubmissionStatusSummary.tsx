@@ -79,7 +79,6 @@ export const SubmissionStatusSummary = ({ submissions, value, onChange }: Props)
         {cards.map(({ filter, label, count, description, icon: Icon, iconClass }) => (
           <Button
             key={filter}
-            type="button"
             variant="ghost"
             aria-pressed={selected === filter || (selected === 'COMPLETED' && isCompletedSubmission(filter))}
             onClick={() => onChange(filter)}

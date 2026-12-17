@@ -141,7 +141,6 @@ const LikeSection = ({ contestId, teamId, isLiked, isVoted }: LikeSectionProps) 
           >
             <Button
               variant="unstyled"
-              type="button"
               aria-pressed={votedState}
               aria-busy={voteMutation.isPending}
               onClick={handleVoteClick}
@@ -164,7 +163,6 @@ const LikeSection = ({ contestId, teamId, isLiked, isVoted }: LikeSectionProps) 
       ) : (
         <Button
           variant="unstyled"
-          type="button"
           aria-pressed={likedState}
           aria-busy={likeMutation.isPending}
           onClick={handleLikeClick}
@@ -245,7 +243,6 @@ const VoteNotice = ({ children }: { children: ReactNode }) => {
             </div>
             <Button
               variant="unstyled"
-              type="button"
               onClick={handleConfirm}
               className="text-mainBlue min-h-11 self-end rounded px-3 font-medium hover:underline"
             >
