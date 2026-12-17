@@ -1,3 +1,4 @@
+import { Skeleton } from '@components/ui/skeleton';
 import { ReactNode, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { CalendarDays, Clock, Eye, FileCheck } from 'lucide-react';
@@ -124,7 +125,6 @@ export const SubmissionDetailPanel = ({ contestId, teamId, item }: SubmissionDet
           </div>
           <Button
             variant="unstyled"
-            type="button"
             disabled={!setting || (item.submissionId !== null && !isDetailReady)}
             onClick={() => setUploadOpen(true)}
             className="border-mainGreen text-mainGreen min-h-11 shrink-0 rounded-md border px-3 py-1.5 text-sm font-medium [--button-accent:var(--color-mainGreen)] hover:bg-green-50 disabled:cursor-not-allowed disabled:opacity-50"
@@ -188,7 +188,7 @@ export const SubmissionDetailPanel = ({ contestId, teamId, item }: SubmissionDet
         <h4 className="text-darkGray text-base font-bold">확인 메모 (선택)</h4>
         <p className="text-midGray text-sm">피드백을 확인하고 메모로 정리해 프로젝트 개선에 활용해보세요.</p>
         {isMemoLoading ? (
-          <div className="bg-lightGray h-16 w-full animate-pulse rounded-lg" />
+          <Skeleton className="h-16 w-full rounded-lg" />
         ) : (
           <ConfirmMemo memo={memo} onSave={handleSaveMemo} onDelete={() => deleteMemoMutation.mutate()} />
         )}

@@ -50,7 +50,6 @@ const InvitationList = ({ data, page, onPageChange, open, emptyText }: Invitatio
           {row.status === 'ACCEPTED' ? (
             <Button
               variant="link"
-              type="button"
               aria-label={row.name + ' 배정 상세'}
               className="text-mainBlue h-auto w-fit max-w-full justify-start p-0 text-left whitespace-normal underline"
               onClick={() => open({ kind: 'assignment', row })}
@@ -97,7 +96,6 @@ const InvitationList = ({ data, page, onPageChange, open, emptyText }: Invitatio
                 <Button
                   variant="ghost"
                   size="sm"
-                  type="button"
                   className="text-destructive min-h-9 px-2 text-sm hover:underline"
                   onClick={() => open({ kind: 'cancel', row })}
                 >

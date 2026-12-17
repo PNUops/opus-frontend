@@ -27,7 +27,6 @@ export const AdminCardCreateButton = ({ children, className, ...props }: React.C
   return (
     <Button
       variant="unstyled"
-      type="button"
       className={cn(
         'text-mainBlue hover:bg-whiteGray inline-flex min-h-11 shrink-0 items-center justify-center rounded-md px-3 py-2 text-sm font-medium',
         className,

@@ -18,7 +18,6 @@ export const AdminPopoverMenu = ({
       <PopoverTrigger asChild>
         <Button
           variant="unstyled"
-          type="button"
           aria-label={label}
           className="hover:bg-whiteGray flex size-11 shrink-0 items-center justify-center rounded-md text-neutral-600"
         >
@@ -40,7 +39,6 @@ export const AdminPopoverEditButton = ({ onEdit }: { onEdit: () => void }) => {
   return (
     <Button
       variant="unstyled"
-      type="button"
       className="hover:bg-whiteGray focus-visible:bg-whiteGray flex min-h-11 items-center gap-2.5 rounded-sm px-3 py-2 text-sm text-neutral-700"
       onClick={onEdit}
     >
@@ -54,7 +52,6 @@ export const AdminPopoverDeleteButton = ({ onDelete }: { onDelete: () => void })
   return (
     <Button
       variant="unstyled"
-      type="button"
       className="text-destructive flex min-h-11 items-center gap-2.5 rounded-sm px-3 py-2 text-sm [--button-accent:var(--destructive)] hover:bg-red-50 focus-visible:bg-red-50"
       onClick={onDelete}
     >

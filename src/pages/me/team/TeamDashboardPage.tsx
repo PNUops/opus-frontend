@@ -1,3 +1,4 @@
+import { Skeleton } from '@components/ui/skeleton';
 import { type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -323,7 +324,7 @@ const ProjectManageSection = ({
             배포 페이지 열기
           </a>
         ) : (
-          <Button variant="unstyled" type="button" className={cn(outlineButtonClassName, 'opacity-50')} disabled>
+          <Button variant="unstyled" className={cn(outlineButtonClassName, 'opacity-50')} disabled>
             <ExternalLink size={18} />
             배포 페이지 열기
           </Button>
@@ -337,19 +338,15 @@ const ProjectManageSection = ({
   );
 };
 
-const SkeletonBlock = ({ className }: { className: string }) => {
-  return <div className={cn('animate-pulse rounded-md bg-neutral-200', className)} />;
-};
-
 const ProjectDashboardHeroSkeleton = () => {
   return (
     <header className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
       <div className="flex min-w-0 flex-col gap-3">
-        <SkeletonBlock className="h-8 w-3/4 max-w-xl" />
+        <Skeleton className="h-8 w-3/4 max-w-xl" />
         <div className="flex flex-wrap gap-2">
-          <SkeletonBlock className="h-6 w-28 rounded-full" />
-          <SkeletonBlock className="h-6 w-24 rounded-full" />
-          <SkeletonBlock className="h-6 w-32 rounded-full" />
+          <Skeleton className="h-6 w-28 rounded-full" />
+          <Skeleton className="h-6 w-24 rounded-full" />
+          <Skeleton className="h-6 w-32 rounded-full" />
         </div>
       </div>
 
@@ -364,10 +361,10 @@ const ProjectDashboardHeroSkeleton = () => {
 const HeroMetricSkeleton = () => {
   return (
     <article className="border-mainGreen/20 flex min-h-24 flex-col justify-center border-l-4 pl-6">
-      <SkeletonBlock className="h-5 w-24" />
-      <SkeletonBlock className="mt-3 h-8 w-20" />
-      <SkeletonBlock className="mt-4 h-3 w-28" />
-      <SkeletonBlock className="mt-2 h-3 w-full" />
+      <Skeleton className="h-5 w-24" />
+      <Skeleton className="mt-3 h-8 w-20" />
+      <Skeleton className="mt-4 h-3 w-28" />
+      <Skeleton className="mt-2 h-3 w-full" />
     </article>
   );
 };
@@ -377,17 +374,17 @@ const UpcomingSubmissionTableSkeleton = () => {
     <div className="border-lightGray overflow-hidden rounded-lg border bg-white">
       <div className="border-lightGray bg-whiteGray hidden grid-cols-[1.25fr_1fr_1fr_0.85fr_0.75fr] border-b px-6 py-4 md:grid">
         {Array.from({ length: 5 }).map((_, index) => (
-          <SkeletonBlock key={index} className="h-4 w-20" />
+          <Skeleton key={index} className="h-4 w-20" />
         ))}
       </div>
       <div className="divide-lightGray divide-y">
         {Array.from({ length: 3 }).map((_, index) => (
           <div key={index} className="grid gap-4 px-6 py-5 md:grid-cols-[1.25fr_1fr_1fr_0.85fr_0.75fr] md:items-center">
-            <SkeletonBlock className="h-5 w-40" />
-            <SkeletonBlock className="h-4 w-28" />
-            <SkeletonBlock className="h-4 w-28" />
-            <SkeletonBlock className="h-9 w-24 md:mx-auto" />
-            <SkeletonBlock className="h-11 w-24" />
+            <Skeleton className="h-5 w-40" />
+            <Skeleton className="h-4 w-28" />
+            <Skeleton className="h-4 w-28" />
+            <Skeleton className="h-9 w-24 md:mx-auto" />
+            <Skeleton className="h-11 w-24" />
           </div>
         ))}
       </div>
@@ -402,17 +399,17 @@ const LatestFeedbackSkeleton = () => {
         <div className="flex min-w-0">
           <div className="flex min-w-0 flex-1 flex-col gap-3">
             <div className="flex flex-wrap gap-2">
-              <SkeletonBlock className="h-5 w-20" />
-              <SkeletonBlock className="h-7 w-16" />
+              <Skeleton className="h-5 w-20" />
+              <Skeleton className="h-7 w-16" />
             </div>
-            <SkeletonBlock className="h-4 w-full" />
-            <SkeletonBlock className="h-4 w-4/5" />
-            <SkeletonBlock className="h-4 w-2/3" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-4/5" />
+            <Skeleton className="h-4 w-2/3" />
           </div>
         </div>
         <div className="flex flex-col items-start gap-6 lg:items-end">
-          <SkeletonBlock className="h-4 w-10" />
-          <SkeletonBlock className="h-12 w-36" />
+          <Skeleton className="h-4 w-10" />
+          <Skeleton className="h-12 w-36" />
         </div>
       </div>
     </article>
@@ -422,10 +419,10 @@ const LatestFeedbackSkeleton = () => {
 const ProjectManageSectionSkeleton = () => {
   return (
     <section className="flex flex-col gap-6">
-      <SkeletonBlock className="h-8 w-36" />
+      <Skeleton className="h-8 w-36" />
       <div className="flex flex-wrap gap-4">
-        <SkeletonBlock className="h-12 w-40" />
-        <SkeletonBlock className="h-12 w-40" />
+        <Skeleton className="h-12 w-40" />
+        <Skeleton className="h-12 w-40" />
       </div>
     </section>
   );
@@ -438,7 +435,6 @@ const TeamDashboardError = ({ onRetry }: { onRetry: () => void }) => {
         <p className="text-mainRed font-bold">팀 대시보드를 불러오지 못했습니다.</p>
         <Button
           variant="unstyled"
-          type="button"
           className="border-lightGray hover:bg-whiteGray inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold text-neutral-800"
           onClick={onRetry}
         >

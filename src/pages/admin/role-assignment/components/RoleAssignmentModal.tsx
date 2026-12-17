@@ -308,7 +308,6 @@ export const RoleAssignmentModal = ({ contestId, defaultRole, assignment, onClos
                 <PopoverTrigger asChild>
                   <Button
                     variant="unstyled"
-                    type="button"
                     disabled={isSubmitting}
                     aria-label="담당 팀 선택"
                     className={cn(
@@ -374,17 +373,11 @@ export const RoleAssignmentModal = ({ contestId, defaultRole, assignment, onClos
         />
         <div className="flex justify-end gap-3 pt-1">
           <DialogClose asChild>
-            <AdminActionButton
-              type="button"
-              variant="outline"
-              className="min-w-[100px]"
-              onClick={onClose}
-              disabled={isSubmitting}
-            >
+            <AdminActionButton variant="outline" className="min-w-[100px]" onClick={onClose} disabled={isSubmitting}>
               취소
             </AdminActionButton>
           </DialogClose>
-          <AdminActionButton type="button" className="min-w-[100px]" onClick={handleSubmit} loading={isSubmitting}>
+          <AdminActionButton className="min-w-[100px]" onClick={handleSubmit} loading={isSubmitting}>
             {submitButtonText}
           </AdminActionButton>
         </div>
@@ -439,7 +432,6 @@ const MemberChip = ({ member, onRemove }: { member: AssignableMember; onRemove?:
       {onRemove && (
         <Button
           variant="unstyled"
-          type="button"
           className="text-mainBlue shrink-0 rounded-full p-0.5 hover:bg-white/60"
           onClick={onRemove}
           aria-label={`${member.email} 선택 해제`}
@@ -461,7 +453,6 @@ const MemberOption = ({ member, selected, onToggle }: MemberOptionProps) => {
   return (
     <Button
       variant="unstyled"
-      type="button"
       onClick={onToggle}
       className={cn(
         'flex min-h-12 w-full items-center gap-3 rounded-md px-3 py-2 text-left',
@@ -493,7 +484,6 @@ const TeamChip = ({ team, onRemove, disabled }: { team: AssignableTeam; onRemove
       <span className="min-w-0 truncate">{teamName}</span>
       <Button
         variant="unstyled"
-        type="button"
         className="pointer-events-auto shrink-0 rounded-full p-0.5 text-neutral-600 hover:bg-white"
         disabled={disabled}
         onClick={onRemove}
@@ -519,7 +509,6 @@ const TeamOption = ({
   return (
     <Button
       variant="unstyled"
-      type="button"
       onClick={onToggle}
       className={cn(
         'flex min-h-10 w-full items-center gap-3 rounded-md px-4 text-left',

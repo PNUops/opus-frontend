@@ -1,6 +1,7 @@
 import { ReactNode, Suspense } from 'react';
 import { ErrorBoundary, FallbackProps } from 'react-error-boundary';
 import { QueryErrorResetBoundary } from '@tanstack/react-query';
+import { Skeleton } from '@components/ui/skeleton';
 import { cn } from '@components/lib/utils';
 import { AdminActionButton } from '@components/admin';
 import { useAdminUi } from '@components/admin/AdminUiContext';
@@ -37,7 +38,7 @@ const QueryWrapper = ({
   children,
   loadingStyle,
   errorStyle,
-  loadingFallback = <LoadingFallback className={loadingStyle} />,
+  loadingFallback = <Skeleton className={cn('my-3 flex w-full rounded-none', loadingStyle)} />,
   errorFallback = (props) => <ErrorFallback {...props} className={errorStyle} />,
   resetKeys,
 }: QueryWrapperProps) => {
@@ -53,10 +54,6 @@ const QueryWrapper = ({
 };
 
 export default QueryWrapper;
-
-const LoadingFallback = ({ className }: { className?: string }) => {
-  return <div className={cn('bg-lightGray my-3 flex w-full animate-pulse', className)}></div>;
-};
 
 const ErrorFallback = ({ resetErrorBoundary, className }: FallbackProps & { className?: string }) => {
   const isAdminUi = useAdminUi();

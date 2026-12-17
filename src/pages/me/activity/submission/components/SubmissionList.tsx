@@ -90,7 +90,6 @@ export const SubmissionList = ({ contestId, teamId }: { contestId: number; teamI
                     <div className="flex items-end justify-end self-end xl:justify-center xl:self-auto">
                       <Button
                         variant="unstyled"
-                        type="button"
                         onClick={() => handleTogglePanel(item.submissionItemId, isExpanded)}
                         className="border-mainGreen min-h-11 rounded-md border px-3 py-2 text-xs font-medium whitespace-nowrap text-neutral-800 hover:bg-green-50"
                         aria-expanded={isExpanded}

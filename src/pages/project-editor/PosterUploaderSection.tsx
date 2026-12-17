@@ -119,7 +119,6 @@ const PosterUploaderSection = ({
           {poster && (
             <Button
               variant="unstyled"
-              type="button"
               onClick={handleRemove}
               className="border-lightGray bg-whiteGray absolute top-2 right-2 rounded-full border p-1"
             >

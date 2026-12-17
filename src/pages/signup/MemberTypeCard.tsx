@@ -34,7 +34,6 @@ const MemberTypeCard = ({ label, mascots, color, autoFocus, onClick }: Props) =>
 
   return (
     <Button
-      type="button"
       variant="unstyled"
       autoFocus={autoFocus}
       onClick={onClick}

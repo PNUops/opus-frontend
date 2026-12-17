@@ -60,7 +60,7 @@ function DialogContent({
               'hover:bg-whiteGray flex size-11 items-center justify-center rounded-md text-neutral-600 opacity-100',
           )}
         >
-          <Button variant="unstyled" type="button" disabled={closeDisabled}>
+          <Button variant="unstyled" disabled={closeDisabled}>
             <RxCross2 size={20} />
             <span className="sr-only">{appearance === 'admin' ? '닫기' : 'Close'}</span>
           </Button>

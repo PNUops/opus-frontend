@@ -106,7 +106,6 @@ const FeedbackItem = ({ feedback, teamId }: FeedbackItemProps) => {
               <div className="group relative">
                 <Button
                   variant="unstyled"
-                  type="button"
                   aria-label="피드백 수정"
                   onClick={() => {
                     setEditedDescription(description);
@@ -124,7 +123,6 @@ const FeedbackItem = ({ feedback, teamId }: FeedbackItemProps) => {
               <div className="group relative">
                 <Button
                   variant="unstyled"
-                  type="button"
                   aria-label="피드백 삭제"
                   onClick={() => setShowConfirm(true)}
                   className="text-midGray hover:text-mainRed focus:text-mainRed cursor-pointer px-3 focus:outline-none"
@@ -159,7 +157,6 @@ const FeedbackItem = ({ feedback, teamId }: FeedbackItemProps) => {
             <Button
               variant="unstyled"
               loading={editMutation.isPending}
-              type="button"
               onClick={handleEdit}
               disabled={editMutation.isPending}
               className="bg-mainGreen text-exsm text-whiteGray rounded-full px-5 py-1 transition [--button-accent:var(--color-mainGreen)] hover:cursor-pointer hover:bg-emerald-600 focus:bg-emerald-600 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
@@ -168,7 +165,6 @@ const FeedbackItem = ({ feedback, teamId }: FeedbackItemProps) => {
             </Button>
             <Button
               variant="unstyled"
-              type="button"
               onClick={() => setIsEditing(false)}
               disabled={editMutation.isPending}
               className="text-exsm border-lightGray text-midGray hover:bg-lightGray focus:bg-lightGray rounded-full border px-5 py-1 transition hover:cursor-pointer focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"

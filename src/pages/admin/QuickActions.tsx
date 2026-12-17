@@ -154,7 +154,6 @@ const QuickActions = () => {
                     <li key={item.contestId}>
                       <Button
                         variant="unstyled"
-                        type="button"
                         onClick={() => setContest(item)}
                         className="border-lightGray flex min-h-11 w-full items-center justify-between gap-3 rounded-md border px-4 py-3 text-left text-sm [--button-accent:var(--color-mainBlue)] hover:bg-blue-50"
                       >

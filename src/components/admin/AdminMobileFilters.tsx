@@ -50,7 +50,6 @@ export const AdminMobileFilters = ({
       <SheetTrigger asChild>
         <Button
           variant="unstyled"
-          type="button"
           className="border-lightGray text-mainBlue flex min-h-11 shrink-0 items-center gap-2 rounded-md border bg-white px-3 text-sm"
         >
           <SlidersHorizontal size={16} aria-hidden />
@@ -69,7 +68,6 @@ export const AdminMobileFilters = ({
           <SheetClose asChild>
             <Button
               variant="unstyled"
-              type="button"
               aria-label="필터 닫기"
               className="hover:bg-whiteGray flex size-11 items-center justify-center rounded-md text-neutral-600"
             >
@@ -102,7 +100,6 @@ export const AdminMobileFilters = ({
         <div className="flex shrink-0 gap-3 border-t px-5 pt-4 pb-[max(16px,env(safe-area-inset-bottom))]">
           <Button
             variant="unstyled"
-            type="button"
             onClick={onReset}
             className="border-lightGray min-h-11 rounded-md border px-5 text-sm text-neutral-700"
           >
@@ -111,7 +108,6 @@ export const AdminMobileFilters = ({
           <SheetClose asChild>
             <Button
               variant="unstyled"
-              type="button"
               className="bg-mainBlue min-h-11 flex-1 rounded-md px-5 text-sm font-medium text-white [--button-accent:var(--color-mainBlue)]"
             >
               결과 보기

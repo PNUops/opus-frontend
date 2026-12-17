@@ -17,7 +17,7 @@ import { getRequiredFields } from '@apis/requiredFields';
 import { defaultRequiredFields } from '@constants/requiredFields';
 import { RequiredFieldsDto } from '@dto/requiredFieldsDto';
 
-import { ProjectIntroSectionSkeleton, CarouselSectionSkeleton, DetailSectionSkeleton } from './DetailSkeleton';
+import ProjectDetailPageSkeleton from './ProjectDetailPageSkeleton';
 
 import { canEditTeamPage } from '@utils/auth';
 import { useToast } from '@hooks/useToast';
@@ -64,15 +64,7 @@ const ProjectDetailContent = ({ teamId }: { teamId: number }) => {
     }
   }, [data, posterResult, requiredFields.posterRequired, isEditorOfThisTeam, toast]);
 
-  if (isLoading) {
-    return (
-      <div role="status" aria-label="프로젝트를 불러오는 중" className="flex flex-col gap-8">
-        <ProjectIntroSectionSkeleton />
-        <DetailSectionSkeleton />
-        <CarouselSectionSkeleton />
-      </div>
-    );
-  }
+  if (isLoading) return <ProjectDetailPageSkeleton />;
 
   if (error || !data) {
     return (
@@ -81,7 +73,6 @@ const ProjectDetailContent = ({ teamId }: { teamId: number }) => {
         <p className="mt-3 text-sm text-gray-600">잠시 후 다시 시도해 주세요.</p>
         <Button
           variant="unstyled"
-          type="button"
           onClick={() => void refetch()}
           className="border-lightGray mt-4 min-h-11 rounded-md border px-5 text-sm [--button-accent:var(--color-mainGreen)]"
         >

@@ -141,7 +141,6 @@ const EmailBlock = ({
             onBlur={onBlur}
           />
           <Button
-            type="button"
             variant="outline"
             onClick={handleSend}
             loading={send.isPending}

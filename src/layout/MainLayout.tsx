@@ -23,7 +23,15 @@ const MainLayout = () => {
     <AxiosInterceptorProvider>
       <div className={cn('flex min-h-dvh min-w-[350px] flex-col', background === 'dark' && 'bg-[#06172f]')}>
         {showHeader && <Header />}
-        <div className="flex flex-1 flex-col">
+        <div
+          className={cn(
+            'flex flex-1 flex-col',
+            showHeader &&
+              'min-h-[calc(100dvh-var(--spacing-footer))] sm:min-h-[calc(100dvh-var(--spacing-header)-var(--spacing-footer))]',
+            // 푸터가 없는 인증 화면도 로딩 중에는 일반 페이지와 같은 높이를 사용한다.
+            showHeader && !showFooter && 'has-[[data-deferred]]:flex-none',
+          )}
+        >
           <Outlet />
         </div>
         {showFooter && <Footer />}

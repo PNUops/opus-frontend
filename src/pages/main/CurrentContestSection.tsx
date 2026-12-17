@@ -36,7 +36,7 @@ export const ContestGridError = ({ resetErrorBoundary }: FallbackProps) => (
       !
     </p>
     <h2 id="contest-error-title">대회 정보를 불러오지 못했습니다.</h2>
-    <Button variant="unstyled" type="button" onClick={resetErrorBoundary}>
+    <Button variant="unstyled" onClick={resetErrorBoundary}>
       다시 시도 ↗
     </Button>
   </section>

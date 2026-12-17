@@ -1,3 +1,4 @@
+import { Skeleton } from '@components/ui/skeleton';
 import dayjs from 'dayjs';
 import { AiOutlineNotification } from 'react-icons/ai';
 import { Link } from 'react-router-dom';
@@ -93,22 +94,22 @@ export const NoticeListNoData = ({ variant = 'card' }: { variant?: NoticeListVar
 export const NoticeListSkeleton = ({ variant = 'card' }: { variant?: NoticeListVariant }) => {
   if (variant === 'document') {
     return (
-      <ul className="divide-lightGray animate-pulse divide-y" aria-hidden="true">
+      <Skeleton className="divide-lightGray divide-y rounded-none bg-transparent">
         {Array.from({ length: 4 }).map((_, index) => (
-          <li
+          <div
             key={index}
             className="grid min-h-20 grid-cols-1 gap-3 px-1 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-3"
           >
             <div className="bg-lightGray h-5 w-full max-w-xl rounded-sm" />
             <div className="bg-lightGray h-4 w-28 rounded-sm" />
-          </li>
+          </div>
         ))}
-      </ul>
+      </Skeleton>
     );
   }
 
   return (
-    <div className="animate-pulse rounded-xl bg-white px-5 py-2.5 shadow-md">
+    <Skeleton className="rounded-xl bg-white px-5 py-2.5 shadow-md">
       <ul className="space-y-3">
         {Array.from({ length: 3 }).map((_, index) => (
           <li key={index} className="flex items-center justify-between">
@@ -119,6 +120,6 @@ export const NoticeListSkeleton = ({ variant = 'card' }: { variant?: NoticeListV
           </li>
         ))}
       </ul>
-    </div>
+    </Skeleton>
   );
 };

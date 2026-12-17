@@ -78,7 +78,6 @@ const OnboardingNotice = ({ children }: OnboardingNoticeProps) => {
             <Button
               variant="unstyled"
               onClick={handleConfirm}
-              type="button"
               className="text-mainBlue min-h-11 self-end rounded px-3 font-medium hover:underline"
             >
               확인

@@ -95,7 +95,6 @@ const AdminMobileNavigation = ({ contestId }: { contestId: number | null }) => {
                   variant="unstyled"
                   ref={triggerRef}
                   id="admin-menu-trigger"
-                  type="button"
                   aria-label="관리자 메뉴 열기"
                   aria-controls="admin-mobile-navigation"
                   className="text-mainBlue hover:bg-mainBlue/5 inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium"
@@ -144,7 +143,6 @@ const AdminMobileNavigation = ({ contestId }: { contestId: number | null }) => {
               <h2 className="text-lg font-semibold text-gray-900">관리 메뉴</h2>
               <Button
                 variant="unstyled"
-                type="button"
                 aria-label="관리자 메뉴 닫기"
                 onClick={closeAndFocusTrigger}
                 className="hover:bg-whiteGray inline-flex size-11 items-center justify-center rounded-md text-gray-600"

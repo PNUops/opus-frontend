@@ -1,3 +1,4 @@
+import { Skeleton } from '@components/ui/skeleton';
 import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { GoCommentDiscussion } from 'react-icons/go';
@@ -75,13 +76,13 @@ const FeedbackStatus = ({ children, className = 'text-midGray' }: FeedbackStatus
 );
 
 const FeedbackLoading = () => (
-  <div className="animate-pulse border-b border-gray-100 p-5">
+  <Skeleton className="rounded-none border-b border-gray-100 bg-transparent p-5">
     <div className="flex items-center justify-between gap-3">
       <div className="h-4 w-32 rounded bg-gray-200" />
       <div className="h-3 w-28 rounded bg-gray-200" />
     </div>
     <div className="mt-3 h-4 w-3/4 rounded bg-gray-200" />
-  </div>
+  </Skeleton>
 );
 
 export default FeedbackSection;

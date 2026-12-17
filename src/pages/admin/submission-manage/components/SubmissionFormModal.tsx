@@ -257,7 +257,6 @@ const ToggleOption = ({ active, onClick, children }: { active: boolean; onClick:
   return (
     <Button
       variant="unstyled"
-      type="button"
       onClick={onClick}
       aria-pressed={active}
       className={cn(
@@ -285,7 +284,6 @@ const NumberStepper = ({
     <div className="border-input flex h-11 w-36 items-center justify-between rounded-md border px-1">
       <Button
         variant="unstyled"
-        type="button"
         aria-label="파일 수 줄이기"
         onClick={() => onChange(Math.max(min, value - 1))}
         className="hover:text-darkGray flex size-11 items-center justify-center text-neutral-600 disabled:opacity-40"
@@ -296,7 +294,6 @@ const NumberStepper = ({
       <span className="text-sm">{value}</span>
       <Button
         variant="unstyled"
-        type="button"
         aria-label="파일 수 늘리기"
         onClick={() => onChange(Math.min(max, value + 1))}
         className="hover:text-darkGray flex size-11 items-center justify-center text-neutral-600 disabled:opacity-40"
@@ -314,7 +311,7 @@ const VisibilityLabel = () => {
       공개 범위
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button variant="unstyled" type="button" aria-label="공개 범위 안내">
+          <Button variant="unstyled" aria-label="공개 범위 안내">
             <LuInfo size={14} className="text-neutral-600" />
           </Button>
         </TooltipTrigger>

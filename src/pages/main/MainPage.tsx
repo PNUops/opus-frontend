@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { mainStatsOption } from '@queries/statistics';
 import QueryWrapper from '@providers/QueryWrapper';
 import CurrentContestSection, { ContestGridError, ContestGridSkeleton } from './CurrentContestSection';
 import Masthead from './Masthead';
@@ -15,21 +17,21 @@ const VIEW_SWAP_DELAY = 450;
 const VIEW_TRANSITION_DURATION = 900;
 
 const MainPage = () => {
+  const queryClient = useQueryClient();
   const contestSectionRef = useRef<HTMLDivElement>(null);
-  const liveIndexBackRef = useRef<HTMLButtonElement>(null);
-  const liveIndexTriggerRef = useRef<HTMLButtonElement>(null);
+  const viewButtonRef = useRef<HTMLButtonElement>(null);
   const pendingViewFocusRef = useRef(false);
   const previousScrollPositionRef = useRef(0);
-  const swapTimerRef = useRef<number | null>(null);
-  const transitionTimerRef = useRef<number | null>(null);
+  const swapTimerRef = useRef<number | undefined>(undefined);
+  const transitionTimerRef = useRef<number | undefined>(undefined);
   const [view, setView] = useState<MainView>('default');
   const [transitionDirection, setTransitionDirection] = useState<MainViewTransitionDirection | null>(null);
   const [transitionTop, setTransitionTop] = useState(0);
 
   useEffect(
     () => () => {
-      if (swapTimerRef.current !== null) window.clearTimeout(swapTimerRef.current);
-      if (transitionTimerRef.current !== null) window.clearTimeout(transitionTimerRef.current);
+      window.clearTimeout(swapTimerRef.current);
+      window.clearTimeout(transitionTimerRef.current);
     },
     [],
   );
@@ -37,51 +39,48 @@ const MainPage = () => {
   useEffect(() => {
     if (!pendingViewFocusRef.current || transitionDirection !== null) return;
 
-    const focusTarget = view === 'live-index' ? liveIndexBackRef.current : liveIndexTriggerRef.current;
-    focusTarget?.focus({ preventScroll: true });
+    viewButtonRef.current?.focus({ preventScroll: true });
     pendingViewFocusRef.current = false;
   }, [view, transitionDirection]);
+
+  const scrollToRegion = (behavior: ScrollBehavior) => {
+    contestSectionRef.current?.scrollIntoView({ behavior, block: 'start' });
+  };
 
   const moveToView = (nextView: MainView, returnToContest = false) => {
     if (nextView === view || transitionDirection) return;
 
     pendingViewFocusRef.current = true;
 
-    if (nextView === 'live-index') previousScrollPositionRef.current = window.scrollY;
+    const showStats = nextView === 'live-index';
+    if (showStats) {
+      previousScrollPositionRef.current = window.scrollY;
+      void queryClient.prefetchQuery(mainStatsOption);
+    }
 
-    const regionTop = contestSectionRef.current?.getBoundingClientRect().top ?? 0;
-    setTransitionTop(Math.max(0, Math.min(window.innerHeight, regionTop)));
-
-    const updateView = (reduceMotion = false) => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const updateView = () => {
       setView(nextView);
-      window.requestAnimationFrame(() => {
-        if (nextView === 'live-index') {
-          if (reduceMotion) contestSectionRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
-          return;
-        }
+      if (showStats && !reduceMotion) return;
 
-        if (returnToContest) {
-          contestSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.requestAnimationFrame(() => {
+        if (showStats || returnToContest) {
+          scrollToRegion(reduceMotion ? 'auto' : 'smooth');
         } else {
           window.scrollTo({ top: previousScrollPositionRef.current, behavior: 'auto' });
         }
       });
     };
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      updateView(true);
-      return;
-    }
+    if (reduceMotion) return updateView();
 
-    setTransitionDirection(nextView === 'live-index' ? 'forward' : 'backward');
+    const regionTop = contestSectionRef.current?.getBoundingClientRect().top ?? 0;
+    setTransitionTop(Math.max(0, Math.min(window.innerHeight, regionTop)));
+    setTransitionDirection(showStats ? 'forward' : 'backward');
     swapTimerRef.current = window.setTimeout(updateView, VIEW_SWAP_DELAY);
     transitionTimerRef.current = window.setTimeout(() => {
       setTransitionDirection(null);
-      if (nextView === 'live-index') {
-        window.requestAnimationFrame(() => {
-          contestSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      }
+      if (showStats) window.requestAnimationFrame(() => scrollToRegion('smooth'));
     }, VIEW_TRANSITION_DURATION);
   };
 
@@ -91,10 +90,7 @@ const MainPage = () => {
       return;
     }
 
-    contestSectionRef.current?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-    });
+    scrollToRegion('smooth');
   };
 
   return (
@@ -105,8 +101,7 @@ const MainPage = () => {
           view === 'default' && (
             <Button
               variant="unstyled"
-              ref={liveIndexTriggerRef}
-              type="button"
+              ref={viewButtonRef}
               className="opus-live-index-trigger shadow-[0_8px_24px_rgba(0,10,31,0.24)] [--button-accent:var(--opus-home-cyan)]"
               onClick={() => moveToView('live-index')}
               disabled={transitionDirection !== null}
@@ -138,8 +133,7 @@ const MainPage = () => {
           <section className="opus-live-index-shell" aria-label="OPUS Live Index">
             <Button
               variant="unstyled"
-              ref={liveIndexBackRef}
-              type="button"
+              ref={viewButtonRef}
               className="opus-live-index__back [--button-accent:var(--opus-home-cyan)]"
               onClick={() => moveToView('default')}
               disabled={transitionDirection !== null}

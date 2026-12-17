@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { FaSpinner } from 'react-icons/fa';
+import Spinner from '@components/Spinner';
 import { cn } from '@components/lib/utils';
 
 type LoadingVariant = 'spinner' | 'pulse' | 'flashing';
@@ -11,7 +11,7 @@ export interface ButtonLoadingProps {
 
 export function ButtonLoadingIndicator({ variant, size = 16 }: { variant: LoadingVariant; size?: number }) {
   if (variant === 'spinner') {
-    return <FaSpinner aria-hidden size={size} className="shrink-0 animate-spin motion-reduce:animate-none" />;
+    return <Spinner size={size} className="m-0 text-current" />;
   }
 
   return (

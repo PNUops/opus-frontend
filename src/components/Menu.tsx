@@ -1,3 +1,4 @@
+import { Skeleton } from '@components/ui/skeleton';
 import { OptionSelect, type SelectOption } from '@components/ui/select';
 
 interface MenuProps<T extends string | number> {
@@ -20,7 +21,7 @@ const Menu = <T extends string | number>({
   emptyMessage = '다시 시도해주세요.',
 }: MenuProps<T>) => {
   if (loading) {
-    return <div className="border-lightGray h-[50px] w-full animate-pulse rounded-lg border bg-gray-100 sm:h-[46px]" />;
+    return <Skeleton className="border-lightGray h-[50px] w-full rounded-lg border bg-gray-100 sm:h-[46px]" />;
   }
 
   if (error) {

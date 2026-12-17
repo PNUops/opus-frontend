@@ -62,7 +62,6 @@ const ProjectDiscussionSection = ({ teamId, canViewFeedback }: ProjectDiscussion
         <Button
           variant="unstyled"
           ref={commentTabRef}
-          type="button"
           id="comment-form-tab"
           role="tab"
           aria-selected={activeTab === 'comments'}
@@ -79,7 +78,6 @@ const ProjectDiscussionSection = ({ teamId, canViewFeedback }: ProjectDiscussion
         <Button
           variant="unstyled"
           ref={feedbackTabRef}
-          type="button"
           id="feedback-form-tab"
           role="tab"
           aria-selected={activeTab === 'feedback'}

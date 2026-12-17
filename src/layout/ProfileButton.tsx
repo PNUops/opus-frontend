@@ -28,7 +28,6 @@ const ProfileButton = ({
     <Button
       variant="unstyled"
       ref={buttonRef}
-      type="button"
       className="relative size-8 rounded-full transition [--button-accent:var(--color-mainGreen)] hover:ring-2 hover:ring-gray-200"
       onClick={onClick}
       aria-label={

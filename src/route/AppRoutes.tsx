@@ -1,50 +1,70 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { lazy, type ComponentType, type ReactNode } from 'react';
+import DeferredContent from '@components/DeferredContent';
+import { createBrowserRouter, Navigate, useLocation } from 'react-router-dom';
 
 import MainLayout from '@layout/MainLayout';
 import AuthLayout from '@layout/AuthLayout';
 
+import ContestPageSkeleton from '@pages/contest/ContestPageSkeleton';
+import ProjectDetailPageSkeleton from '@pages/project-viewer/ProjectDetailPageSkeleton';
+import { ProjectDetail } from '@pages/project-viewer/projectDetailLink';
 import MainPage from '@pages/main/MainPage';
-import ProjectEditPage from '@pages/project-editor/ProjectEditPage';
-import ProjectDetailPage from '@pages/project-viewer/ProjectDetailPage';
-import SignInPage from '@pages/signin/SignInPage';
-import SignUpPage from '@pages/signup/SignUpPage';
-import FindPage from '@pages/find/FindPage';
-import OAuthCallback from '@pages/signin/SocialSignIn/OAuthCallback';
-import NoticeDetailPage from '@pages/notice/NoticeDetailPage';
-import NoticeListPage from '@pages/notice/NoticeListPage';
-import ContestPage from '@pages/contest/ContestPage';
 import FullContainerLayout from '@layout/FullContainerLayout';
 import AdminLayout from '@layout/admin/AdminLayout';
 import AdminContestLayout from '@layout/admin/contest/AdminContestLayout';
 import FullContainer from '@layout/FullContainer';
-import AdminDashBoardPage from '@pages/admin/AdminDashBoardPage';
-import AccountManagePage from '@pages/admin/account-manage/AccountManagePage';
-import InvitationManagePage from '@pages/admin/invitations/InvitationManagePage';
-import InvitationPage from '@pages/invitations/InvitationPage';
-import ProjectManagePage from '@pages/admin/project-manage/ProjectManagePage';
-import SortManagePage from '@pages/admin/sort/SortManagePage';
-import RequiredFieldsPage from '@pages/admin/required-field/RequiredFieldsPage';
-import TrackManagePage from '@pages/admin/track-manage/TrackManagePage';
-import NoticeManagePage from '@pages/admin/notice-manage/NoticeManagePage';
-import AwardManagePage from '@pages/admin/award-manage/AwardManagePage';
-import ContestCreatePage from '@pages/admin/create/ContestCreatePage';
-import BannerManagePage from '@pages/admin/banner/BannerManagePage';
-import NotFoundPage from '@pages/common/NotFoundPage';
-import VoteManagePage from '@pages/admin/votes/VoteManagePage';
-import ContestManagePage from '@pages/admin/contest-manage/ContestManagePage';
-import ContestStatisticsPage from '@pages/admin/statistics/ContestStatisticsPage';
-import TeamSettingPage from '@pages/admin/team-setting/TeamSettingPage';
 import MyPageLayout from '@layout/me/MyPageLayout';
-import ActivityPage from '@pages/me/activity/ActivityPage';
-import AccountPage from '@pages/me/account/AccountPage';
-import MyLikePage from '@pages/me/activity/sub/MyLikePage';
-import MyCommentPage from '@pages/me/activity/sub/MyCommentPage';
-import MySubmissionPage from '@pages/me/activity/submission/MySubmissionPage';
-import SubmissionManagePage from '@pages/admin/submission-manage/SubmissionManagePage';
-import TeamDashboardPage from '@pages/me/team/TeamDashboardPage';
-import RoleAssignmentPage from '@pages/admin/role-assignment/RoleAssignmentPage';
-import AdvisorActivityPage from '@pages/me/advisor-activity/AdvisorActivityPage';
 import type { AppRouteObject } from './layout';
+
+const deferredPage = (Page: ComponentType, loadingFallback?: ReactNode) => {
+  return function LazyPage() {
+    const { pathname, search } = useLocation();
+    return (
+      <DeferredContent loadingFallback={loadingFallback} resetKeys={[pathname, search]}>
+        <Page />
+      </DeferredContent>
+    );
+  };
+};
+
+const lazyPage = (load: () => Promise<{ default: ComponentType }>, loadingFallback?: ReactNode) =>
+  deferredPage(lazy(load), loadingFallback);
+
+const ProjectEditPage = lazyPage(() => import('@pages/project-editor/ProjectEditPage'));
+const ProjectDetailPage = deferredPage(ProjectDetail, <ProjectDetailPageSkeleton />);
+const SignInPage = lazyPage(() => import('@pages/signin/SignInPage'));
+const SignUpPage = lazyPage(() => import('@pages/signup/SignUpPage'));
+const FindPage = lazyPage(() => import('@pages/find/FindPage'));
+const OAuthCallback = lazyPage(() => import('@pages/signin/SocialSignIn/OAuthCallback'));
+const NoticeDetailPage = lazyPage(() => import('@pages/notice/NoticeDetailPage'));
+const NoticeListPage = lazyPage(() => import('@pages/notice/NoticeListPage'));
+const ContestPage = lazyPage(() => import('@pages/contest/ContestPage'), <ContestPageSkeleton />);
+const AdminDashBoardPage = lazyPage(() => import('@pages/admin/AdminDashBoardPage'));
+const AccountManagePage = lazyPage(() => import('@pages/admin/account-manage/AccountManagePage'));
+const InvitationManagePage = lazyPage(() => import('@pages/admin/invitations/InvitationManagePage'));
+const InvitationPage = lazyPage(() => import('@pages/invitations/InvitationPage'));
+const ProjectManagePage = lazyPage(() => import('@pages/admin/project-manage/ProjectManagePage'));
+const SortManagePage = lazyPage(() => import('@pages/admin/sort/SortManagePage'));
+const RequiredFieldsPage = lazyPage(() => import('@pages/admin/required-field/RequiredFieldsPage'));
+const TrackManagePage = lazyPage(() => import('@pages/admin/track-manage/TrackManagePage'));
+const NoticeManagePage = lazyPage(() => import('@pages/admin/notice-manage/NoticeManagePage'));
+const AwardManagePage = lazyPage(() => import('@pages/admin/award-manage/AwardManagePage'));
+const ContestCreatePage = lazyPage(() => import('@pages/admin/create/ContestCreatePage'));
+const BannerManagePage = lazyPage(() => import('@pages/admin/banner/BannerManagePage'));
+const NotFoundPage = lazyPage(() => import('@pages/common/NotFoundPage'));
+const VoteManagePage = lazyPage(() => import('@pages/admin/votes/VoteManagePage'));
+const ContestManagePage = lazyPage(() => import('@pages/admin/contest-manage/ContestManagePage'));
+const ContestStatisticsPage = lazyPage(() => import('@pages/admin/statistics/ContestStatisticsPage'));
+const TeamSettingPage = lazyPage(() => import('@pages/admin/team-setting/TeamSettingPage'));
+const ActivityPage = lazyPage(() => import('@pages/me/activity/ActivityPage'));
+const AccountPage = lazyPage(() => import('@pages/me/account/AccountPage'));
+const MyLikePage = lazyPage(() => import('@pages/me/activity/sub/MyLikePage'));
+const MyCommentPage = lazyPage(() => import('@pages/me/activity/sub/MyCommentPage'));
+const MySubmissionPage = lazyPage(() => import('@pages/me/activity/submission/MySubmissionPage'));
+const SubmissionManagePage = lazyPage(() => import('@pages/admin/submission-manage/SubmissionManagePage'));
+const TeamDashboardPage = lazyPage(() => import('@pages/me/team/TeamDashboardPage'));
+const RoleAssignmentPage = lazyPage(() => import('@pages/admin/role-assignment/RoleAssignmentPage'));
+const AdvisorActivityPage = lazyPage(() => import('@pages/me/advisor-activity/AdvisorActivityPage'));
 
 const AppRoutes = () =>
   createBrowserRouter([
@@ -53,19 +73,6 @@ const AppRoutes = () =>
       element: <MainLayout />,
       children: [
         { index: true, element: <MainPage />, handle: { layout: { background: 'dark' } } },
-        ...(import.meta.env.DEV
-          ? [
-              {
-                path: 'dev/buttons',
-                lazy: async () => ({ Component: (await import('@pages/dev/ButtonPreviewPage')).default }),
-                handle: { layout: { showHeader: false, showFooter: false } },
-              },
-            ]
-          : []),
-        {
-          element: <FullContainerLayout />,
-          children: [{ path: 'contest/:contestId', element: <ContestPage /> }],
-        },
         {
           element: <AuthLayout />,
           handle: { layout: { showFooter: false } },
@@ -78,8 +85,8 @@ const AppRoutes = () =>
         {
           element: <FullContainerLayout />,
           children: [
+            { path: 'contest/:contestId', element: <ContestPage /> },
             { path: 'contest/:contestId/teams/edit/:teamId', element: <ProjectEditPage /> },
-
             { path: 'oauth/callback', element: <OAuthCallback /> },
             {
               path: 'invitations/:token',
@@ -107,7 +114,6 @@ const AppRoutes = () =>
             { path: 'activity', element: <ActivityPage /> },
             { path: 'activity/likes', element: <MyLikePage /> },
             { path: 'activity/comments', element: <MyCommentPage /> },
-            { path: 'activity/:teamId/submission', element: <MySubmissionPage /> },
             { path: 'advisor-activity', element: <AdvisorActivityPage /> },
             { path: 'advisor-activity/contests/:contestId', element: <AdvisorActivityPage /> },
             {

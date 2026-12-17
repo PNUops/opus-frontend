@@ -28,7 +28,7 @@ const IdTab = () => {
             {lookup.isSuccess ? lookup.data.email : '회원을 찾을 수 없습니다.'}
           </strong>
         </div>
-        <Button type="button" variant="outline" className={authSecondaryButtonClass} onClick={() => lookup.reset()}>
+        <Button variant="outline" className={authSecondaryButtonClass} onClick={() => lookup.reset()}>
           다시 찾기
         </Button>
       </div>

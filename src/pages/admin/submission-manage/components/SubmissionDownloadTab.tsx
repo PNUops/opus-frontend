@@ -142,7 +142,6 @@ export const SubmissionDownloadTab = () => {
             <AdminFilterSelect value={trackFilter} options={trackOptions} onChange={setTrackFilter} />
             <Button
               variant="unstyled"
-              type="button"
               onClick={handleReset}
               aria-label="필터 초기화"
               className="border-lightGray hover:bg-whiteGray flex size-11 items-center justify-center rounded-md border text-neutral-600"

@@ -1,3 +1,4 @@
+import { Skeleton } from '@components/ui/skeleton';
 import dayjs from 'dayjs';
 import { Link } from 'react-router-dom';
 import { useSuspenseQuery } from '@tanstack/react-query';
@@ -102,9 +103,9 @@ export const NoticeSignalSkeleton = () => (
     <NoticeSignalHeader />
     <div className="flex flex-col" aria-hidden="true">
       {Array.from({ length: 5 }).map((_, index) => (
-        <span
+        <Skeleton
           key={index}
-          className="block h-[60px] w-full animate-pulse border-b border-[rgba(229,240,252,0.1)] bg-[rgba(229,240,252,0.08)] min-[721px]:h-12"
+          className="h-[60px] w-full rounded-none border-b border-[rgba(229,240,252,0.1)] bg-[rgba(229,240,252,0.08)] min-[721px]:h-12"
         />
       ))}
     </div>
@@ -120,7 +121,6 @@ export const NoticeSignalError = ({ resetErrorBoundary }: FallbackProps) => (
       </p>
       <Button
         variant="unstyled"
-        type="button"
         onClick={resetErrorBoundary}
         className="border-0 border-b border-[var(--opus-home-cyan)] bg-transparent px-0 py-1.5 text-[0.7rem] font-[750] text-[var(--opus-home-ink)] [--button-accent:var(--opus-home-cyan)] hover:text-[var(--opus-home-cyan)]"
       >
