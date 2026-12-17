@@ -321,6 +321,7 @@ test.describe('대회 조회 중', () => {
     await expect(sidebar.locator('nav .animate-pulse')).toBeVisible();
     await expect(page).toHaveURL('/admin/contest/1/projects');
     await expect(page.getByRole('heading', { name: '프로젝트 관리', exact: true })).toHaveCount(0);
+    await page.evaluate(() => window.dispatchEvent(new Event('resolve-sidebar-contests')));
     await expect(sidebar.getByRole('combobox', { name: '관리할 대회' })).toBeVisible();
     await expect(page.getByRole('heading', { name: '프로젝트 관리', exact: true })).toBeVisible();
   });
