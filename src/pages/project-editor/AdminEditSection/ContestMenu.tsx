@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { getAllContests } from '@apis/contest';
-import Menu, { MenuOption } from '@components/Menu';
-import { ContestResponseDto } from '@dto/contestsDto';
+import { contestsOption } from '@queries/contest';
+import Menu from '@components/Menu';
+import type { SelectOption } from '@components/ui/select';
 
 interface ContestMenuProps {
   value: number | null;
@@ -10,16 +10,9 @@ interface ContestMenuProps {
 }
 
 const ContestMenu = ({ value, onChange }: ContestMenuProps) => {
-  const {
-    data: contests,
-    isLoading,
-    isError,
-  } = useQuery<ContestResponseDto[]>({
-    queryKey: ['contests'],
-    queryFn: async () => getAllContests(),
-  });
+  const { data: contests, isLoading, isError } = useQuery(contestsOption());
 
-  const options: MenuOption<number>[] = (contests ?? []).map((contest) => ({
+  const options: SelectOption<number>[] = (contests ?? []).map((contest) => ({
     value: contest.contestId,
     label: contest.contestName,
   }));

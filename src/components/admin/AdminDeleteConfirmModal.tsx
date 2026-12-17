@@ -26,14 +26,8 @@ export const AdminDeleteConfirmModal = ({
             {'닫기'}
           </AdminActionButton>
         </DialogClose>
-        <AdminActionButton
-          variant={'destructive'}
-          size={'lg'}
-          onClick={onDelete}
-          disabled={isPending}
-          aria-busy={isPending}
-        >
-          {isPending ? '삭제 중…' : '삭제'}
+        <AdminActionButton variant={'destructive'} size={'lg'} onClick={onDelete} loading={isPending}>
+          삭제
         </AdminActionButton>
       </div>
     </DialogContent>

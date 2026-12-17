@@ -1,10 +1,10 @@
 import { ContestAwardDto } from '@dto/awardsDto';
-import { MemberType } from 'types/MemberType';
+import type { TeamMemberRoleType } from 'types/MemberRoleType';
 
 export interface TeamMemberDto {
   memberId: number;
   teamMemberName: string;
-  roleType: MemberType;
+  roleType: TeamMemberRoleType;
 }
 
 export interface TeamBioDto {

@@ -12,6 +12,7 @@ import { teamDetailOption } from '@queries/team';
 import { teamDashboardSummaryOption, upcomingSubmissionsOption } from '@queries/teamDashboard';
 import type { TeamDetailDto } from '@dto/teams/teamsDto';
 import type { UpcomingSubmissionItemResponseDto, UpcomingSubmissionStatus } from '@dto/teamDashboardDto';
+import { Button } from '@components/ui/button';
 
 const formatDateTime = (value?: string | null) => {
   if (!value) {
@@ -322,10 +323,10 @@ const ProjectManageSection = ({
             배포 페이지 열기
           </a>
         ) : (
-          <button type="button" className={cn(outlineButtonClassName, 'opacity-50')} disabled>
+          <Button variant="unstyled" type="button" className={cn(outlineButtonClassName, 'opacity-50')} disabled>
             <ExternalLink size={18} />
             배포 페이지 열기
-          </button>
+          </Button>
         )}
         <Link to={`/contest/${contestId}/teams/edit/${teamId}`} className={outlineButtonClassName}>
           <PencilLine size={18} />
@@ -435,14 +436,15 @@ const TeamDashboardError = ({ onRetry }: { onRetry: () => void }) => {
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-16 sm:px-8 md:px-12">
       <div className="border-lightGray flex min-h-80 flex-col items-center justify-center gap-4 rounded-lg border">
         <p className="text-mainRed font-bold">팀 대시보드를 불러오지 못했습니다.</p>
-        <button
+        <Button
+          variant="unstyled"
           type="button"
-          className="border-lightGray hover:bg-whiteGray inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold text-neutral-800 transition-colors"
+          className="border-lightGray hover:bg-whiteGray inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold text-neutral-800"
           onClick={onRetry}
         >
           <RefreshCw size={16} />
           다시 시도
-        </button>
+        </Button>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { useToast } from '@hooks/useToast';
 import useAuth from '@hooks/useAuth';
+import { consumeOAuthReturn } from '@utils/invitation';
 import { OAUTH_ERROR_MESSAGES, DEFAULT_OAUTH_ERROR_MESSAGE } from '@constants/oauth';
 
 const parseErrorCode = (error: string): string => {
@@ -25,11 +26,12 @@ const OAuthCallback = () => {
     const key = `${token ?? ''}|${error ?? ''}`;
     if (lastProcessedKeyRef.current === key) return;
     lastProcessedKeyRef.current = key;
+    const invitation = consumeOAuthReturn();
 
     if (token) {
       signIn(token);
       toast('구글 로그인 성공!', 'success');
-      navigate('/', { replace: true });
+      navigate(invitation ?? '/', { replace: true });
       return;
     }
 
@@ -41,7 +43,7 @@ const OAuthCallback = () => {
       toast(DEFAULT_OAUTH_ERROR_MESSAGE, 'error');
     }
 
-    navigate('/signin', { replace: true });
+    navigate(invitation ?? '/signin', { replace: true });
   }, [token, error, signIn, toast, navigate]);
 
   return <div className="p-10 text-center text-lg font-semibold">로그인 중입니다...</div>;

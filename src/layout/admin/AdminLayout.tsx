@@ -1,11 +1,20 @@
-import { Outlet } from 'react-router-dom';
+import { useMediaQuery } from '@react-hookz/web';
+import { Outlet, useMatches } from 'react-router-dom';
 
 import useAuth from '@hooks/useAuth';
-import AdminSidebar from './AdminSidebar';
+import { parsePositiveId } from '@utils/id';
+import AdminSidebar from './sidebar/AdminSidebar';
+import AdminMobileNavigation from './AdminMobileNavigation';
 import { AdminUiProvider } from '@components/admin/AdminUiContext';
 
 const AdminLayout = () => {
+  const isDesktop = useMediaQuery('(min-width: 1024px)') ?? false;
   const { isAdmin } = useAuth();
+  const contestMatch = useMatches().find(({ handle }) => {
+    if (typeof handle !== 'object' || handle === null || !('adminSidebar' in handle)) return false;
+    return handle.adminSidebar === 'contest';
+  });
+  const contestId = contestMatch ? parsePositiveId(contestMatch.params.contestId) : null;
 
   if (!isAdmin) {
     return (
@@ -17,9 +26,10 @@ const AdminLayout = () => {
 
   return (
     <AdminUiProvider>
-      <div className="min-h-[calc(100vh_-_var(--h-header))] bg-white">
-        <AdminSidebar />
-        <main className="min-h-[calc(100vh_-_var(--h-header))] min-w-0 bg-white lg:ml-[272px]">
+      <div className="flex flex-1 flex-col bg-white">
+        {isDesktop && <AdminSidebar contestId={contestId} />}
+        <main className="min-w-0 flex-1 bg-white lg:ml-[272px]">
+          {!isDesktop && <AdminMobileNavigation contestId={contestId} />}
           <Outlet />
         </main>
       </div>

@@ -19,7 +19,7 @@ const ContestCategorySection = () => {
   const [createOpen, setCreateOpen] = useState<boolean>(false);
 
   return (
-    <AdminCard>
+    <AdminCard id="contest-categories">
       <AdminCardTop>
         <h2 className="text-2xl font-bold">대회 카테고리</h2>
         <Dialog open={createOpen} onOpenChange={setCreateOpen}>

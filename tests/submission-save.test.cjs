@@ -212,6 +212,7 @@ function createModal(overrides = {}, save = async () => 10) {
     },
     'lucide-react': {},
     '@components/admin': { AdminActionButton: 'AdminActionButton' },
+    '@components/ui/button': { Button: 'button' },
     '@components/ui/dialog': { DialogContent: 'DialogContent', DialogClose: 'DialogClose', DialogTitle: 'DialogTitle' },
     '@hooks/useToast': { useToast: () => (message) => notices.push(message) },
     '@queries/submission': {

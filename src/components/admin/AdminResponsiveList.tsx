@@ -20,9 +20,10 @@ interface AdminResponsiveListProps<T> {
   actions?: (item: T) => ReactNode;
   emptyText: string;
   tableClassName?: string;
+  compactLayout?: 'list' | 'table';
 }
 
-/** 같은 데이터와 액션을 넓은 화면의 표, 좁은 화면의 이름·값 목록으로 표현합니다. */
+/** 좁은 화면에서는 이름·값 목록 또는 가로 스크롤 표를 선택할 수 있습니다. */
 export const AdminResponsiveList = <T,>({
   label,
   items,
@@ -32,11 +33,12 @@ export const AdminResponsiveList = <T,>({
   actions,
   emptyText,
   tableClassName,
+  compactLayout = 'list',
 }: AdminResponsiveListProps<T>) => {
   const isCompact = useMediaQuery('(max-width: 1023px)');
   const primary = columns.find((column) => column.key === primaryKey);
 
-  if (isCompact) {
+  if (isCompact && compactLayout === 'list') {
     if (items.length === 0) return <p className="py-10 text-center text-sm text-neutral-600">{emptyText}</p>;
     return (
       <ul aria-label={label} className="border-lightGray divide-lightGray divide-y border-y">
@@ -65,7 +67,12 @@ export const AdminResponsiveList = <T,>({
   }
 
   return (
-    <div className="overflow-x-auto">
+    <div
+      className="focus-visible:outline-mainBlue max-w-full min-w-0 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2"
+      role={isCompact && compactLayout === 'table' ? 'region' : undefined}
+      aria-label={isCompact && compactLayout === 'table' ? `${label} 가로 스크롤` : undefined}
+      tabIndex={isCompact && compactLayout === 'table' ? 0 : undefined}
+    >
       <AdminTable className={cn('w-full min-w-[860px] border-collapse text-sm', tableClassName)}>
         <caption className="sr-only">{label}</caption>
         <thead className="bg-whiteGray">

@@ -1,11 +1,11 @@
 import { AdminFormError } from '@components/admin/AdminFormError';
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, ChevronDown, X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 
 import { getContestTeams } from '@apis/contest';
 import { createContestStaffBatch, updateContestStaff } from '@apis/contestStaff';
-import { searchAdminMembers } from '@apis/member';
+import { searchAdminMembers } from '@apis/admin/member';
 import { AdminActionButton } from '@components/admin';
 import { cn } from '@components/lib/utils';
 import { DialogClose, DialogContent, DialogTitle } from '@components/ui/dialog';
@@ -22,6 +22,8 @@ import type {
   RoleAssignmentFormValues,
   RoleType,
 } from '../types/roleAssignment';
+import { SelectChevron } from '@components/ui/select';
+import { Button } from '@components/ui/button';
 
 type FocusedField = 'member' | 'role' | 'team';
 
@@ -43,7 +45,6 @@ const createSelectedMember = (assignment: RoleAssignment): AssignableMember => (
   memberId: assignment.memberId,
   name: assignment.name,
   email: assignment.email,
-  roleType: assignment.roleType,
 });
 
 export const RoleAssignmentModal = ({ contestId, defaultRole, assignment, onClose }: RoleAssignmentModalProps) => {
@@ -201,7 +202,6 @@ export const RoleAssignmentModal = ({ contestId, defaultRole, assignment, onClos
     ? `${assignment?.name ?? ''}님의 담당 팀을 수정할 수 있어요.`
     : `이메일로 ${roleLabel}의 담당 팀을 배정할 수 있어요.`;
   const submitButtonText = isEditMode ? '수정' : '일괄 배정';
-  const submittingButtonText = isEditMode ? '수정 중' : '배정 중';
 
   return (
     <DialogContent
@@ -304,43 +304,36 @@ export const RoleAssignmentModal = ({ contestId, defaultRole, assignment, onClos
                 setFocusedField(open ? 'team' : null);
               }}
             >
-              <PopoverTrigger asChild>
-                <div
-                  className={cn(
-                    'border-lightGray flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-md border bg-white px-3 py-2 text-left transition-colors duration-300 ease-in-out focus:outline-none',
-                    (focusedField === 'team' || isTeamDropdownOpen) && 'border-mainBlue',
-                  )}
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={isTeamDropdownOpen}
-                  aria-label="담당 팀 선택"
-                  aria-disabled={isSubmitting}
-                  onKeyDown={(event) => {
-                    if (isSubmitting) return;
-                    if (event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
-                      event.preventDefault();
-                      setIsTeamDropdownOpen((open) => !open);
-                    }
-                  }}
-                >
-                  <div className="flex min-h-7 min-w-0 flex-1 flex-wrap gap-2">
-                    {selectedTeams.length === 0 ? (
-                      <span className="flex h-7 items-center text-sm text-neutral-600">팀 이름</span>
-                    ) : (
-                      selectedTeams.map((team) => (
-                        <TeamChip key={team.teamId} team={team} onRemove={() => toggleTeam(team.teamId)} />
-                      ))
-                    )}
-                  </div>
-                  <ChevronDown
+              <div className="relative flex min-h-11 items-center py-2 pr-9 pl-3">
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="unstyled"
+                    type="button"
+                    disabled={isSubmitting}
+                    aria-label="담당 팀 선택"
                     className={cn(
-                      'size-4 shrink-0 text-neutral-600 transition-transform',
-                      isTeamDropdownOpen && 'rotate-180',
+                      'group/select border-lightGray absolute inset-0 flex items-center justify-end rounded-md border bg-white px-3 [--button-accent:var(--color-mainBlue)]',
+                      (focusedField === 'team' || isTeamDropdownOpen) && 'border-mainBlue',
                     )}
-                    aria-hidden
-                  />
+                  >
+                    <SelectChevron className="text-neutral-600" />
+                  </Button>
+                </PopoverTrigger>
+                <div className="pointer-events-none relative flex min-h-7 min-w-0 flex-1 flex-wrap gap-2">
+                  {selectedTeams.length === 0 ? (
+                    <span className="flex h-7 items-center text-sm text-neutral-600">팀 이름</span>
+                  ) : (
+                    selectedTeams.map((team) => (
+                      <TeamChip
+                        key={team.teamId}
+                        team={team}
+                        onRemove={() => toggleTeam(team.teamId)}
+                        disabled={isSubmitting}
+                      />
+                    ))
+                  )}
                 </div>
-              </PopoverTrigger>
+              </div>
 
               <PopoverContent
                 align="start"
@@ -391,14 +384,8 @@ export const RoleAssignmentModal = ({ contestId, defaultRole, assignment, onClos
               취소
             </AdminActionButton>
           </DialogClose>
-          <AdminActionButton
-            type="button"
-            className="min-w-[100px]"
-            onClick={handleSubmit}
-            disabled={isSubmitting}
-            aria-busy={isSubmitting}
-          >
-            {isSubmitting ? submittingButtonText : submitButtonText}
+          <AdminActionButton type="button" className="min-w-[100px]" onClick={handleSubmit} loading={isSubmitting}>
+            {submitButtonText}
           </AdminActionButton>
         </div>
       </div>
@@ -450,14 +437,15 @@ const MemberChip = ({ member, onRemove }: { member: AssignableMember; onRemove?:
       <span className="shrink-0 font-medium">{member.name}</span>
       <span className="min-w-0 truncate">{member.email}</span>
       {onRemove && (
-        <button
+        <Button
+          variant="unstyled"
           type="button"
           className="text-mainBlue shrink-0 rounded-full p-0.5 hover:bg-white/60"
           onClick={onRemove}
           aria-label={`${member.email} 선택 해제`}
         >
           <X size={14} />
-        </button>
+        </Button>
       )}
     </span>
   );
@@ -471,11 +459,12 @@ interface MemberOptionProps {
 
 const MemberOption = ({ member, selected, onToggle }: MemberOptionProps) => {
   return (
-    <button
+    <Button
+      variant="unstyled"
       type="button"
       onClick={onToggle}
       className={cn(
-        'flex min-h-12 w-full items-center gap-3 rounded-md px-3 py-2 text-left transition-colors',
+        'flex min-h-12 w-full items-center gap-3 rounded-md px-3 py-2 text-left',
         selected ? 'bg-whiteGray' : 'hover:bg-whiteGray',
       )}
     >
@@ -492,27 +481,26 @@ const MemberOption = ({ member, selected, onToggle }: MemberOptionProps) => {
         <span className="text-darkGray truncate text-sm font-medium">{member.name}</span>
         <span className="truncate text-sm text-neutral-600">{member.email}</span>
       </span>
-    </button>
+    </Button>
   );
 };
 
-const TeamChip = ({ team, onRemove }: { team: AssignableTeam; onRemove: () => void }) => {
+const TeamChip = ({ team, onRemove, disabled }: { team: AssignableTeam; onRemove: () => void; disabled: boolean }) => {
   const teamName = getTrimmedValue(team.teamName);
 
   return (
     <span className="inline-flex h-7 max-w-full items-center gap-2 rounded-full bg-sky-50 px-3 text-sm text-neutral-800">
       <span className="min-w-0 truncate">{teamName}</span>
-      <button
+      <Button
+        variant="unstyled"
         type="button"
-        className="shrink-0 rounded-full p-0.5 text-neutral-600 hover:bg-white"
-        onClick={(event) => {
-          event.stopPropagation();
-          onRemove();
-        }}
+        className="pointer-events-auto shrink-0 rounded-full p-0.5 text-neutral-600 hover:bg-white"
+        disabled={disabled}
+        onClick={onRemove}
         aria-label={`${teamName} 선택 해제`}
       >
         <X size={13} />
-      </button>
+      </Button>
     </span>
   );
 };
@@ -529,16 +517,17 @@ const TeamOption = ({
   const teamName = getTrimmedValue(team.teamName);
 
   return (
-    <button
+    <Button
+      variant="unstyled"
       type="button"
       onClick={onToggle}
       className={cn(
-        'flex min-h-10 w-full items-center gap-3 rounded-md px-4 text-left transition-colors',
+        'flex min-h-10 w-full items-center gap-3 rounded-md px-4 text-left',
         selected ? 'bg-whiteGray' : 'hover:bg-whiteGray',
       )}
     >
       <span className="min-w-0 flex-1 truncate text-sm font-medium text-neutral-800">{teamName}</span>
       <Check className={cn('text-mainBlue size-4 shrink-0', !selected && 'invisible')} aria-hidden />
-    </button>
+    </Button>
   );
 };

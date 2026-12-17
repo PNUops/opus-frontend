@@ -27,7 +27,7 @@ export const RoleAssignmentFilterBar = ({
         <div className="relative min-w-0 flex-1 md:max-w-[390px]">
           <Search size={18} className="absolute top-1/2 left-3 -translate-y-1/2 text-neutral-500" />
           <Input
-            appearance="admin"
+            compact
             type="search"
             aria-label={`${activeLabel} 이름 또는 담당 팀 검색`}
             value={search}

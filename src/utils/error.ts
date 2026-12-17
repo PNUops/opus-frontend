@@ -4,6 +4,8 @@ export type ApiErrorBody = {
   message?: unknown;
 };
 
+export const getApiErrorStatus = (error: unknown) => (axios.isAxiosError(error) ? error.response?.status : undefined);
+
 export const getApiErrorMessage = (err: unknown, fallback: string): string => {
   if (!axios.isAxiosError<ApiErrorBody>(err)) {
     if (err instanceof Error && err.message) {

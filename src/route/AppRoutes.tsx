@@ -11,6 +11,7 @@ import AdminLayout from '@layout/admin/AdminLayout';
 import AdminContestLayout from '@layout/admin/contest/AdminContestLayout';
 import FullContainer from '@layout/FullContainer';
 import MyPageLayout from '@layout/me/MyPageLayout';
+import type { AppRouteObject } from './layout';
 
 const lazyPage = (load: () => Promise<{ default: ComponentType }>) => {
   const Page = lazy(load);
@@ -33,6 +34,9 @@ const NoticeDetailPage = lazyPage(() => import('@pages/notice/NoticeDetailPage')
 const NoticeListPage = lazyPage(() => import('@pages/notice/NoticeListPage'));
 const ContestPage = lazyPage(() => import('@pages/contest/ContestPage'));
 const AdminDashBoardPage = lazyPage(() => import('@pages/admin/AdminDashBoardPage'));
+const AccountManagePage = lazyPage(() => import('@pages/admin/account-manage/AccountManagePage'));
+const InvitationManagePage = lazyPage(() => import('@pages/admin/invitations/InvitationManagePage'));
+const InvitationPage = lazyPage(() => import('@pages/invitations/InvitationPage'));
 const ProjectManagePage = lazyPage(() => import('@pages/admin/project-manage/ProjectManagePage'));
 const SortManagePage = lazyPage(() => import('@pages/admin/sort/SortManagePage'));
 const RequiredFieldsPage = lazyPage(() => import('@pages/admin/required-field/RequiredFieldsPage'));
@@ -62,24 +66,40 @@ const AppRoutes = () =>
       path: '/',
       element: <MainLayout />,
       children: [
-        { index: true, element: <MainPage /> },
+        { index: true, element: <MainPage />, handle: { layout: { background: 'dark' } } },
+        ...(import.meta.env.DEV
+          ? [
+              {
+                path: 'dev/buttons',
+                lazy: async () => ({ Component: (await import('@pages/dev/ButtonPreviewPage')).default }),
+                handle: { layout: { showHeader: false, showFooter: false } },
+              },
+            ]
+          : []),
         {
           element: <FullContainerLayout />,
           children: [{ path: 'contest/:contestId', element: <ContestPage /> }],
         },
         {
           element: <AuthLayout />,
+          handle: { layout: { showFooter: false } },
           children: [
             { path: 'signin', element: <SignInPage /> },
             { path: 'signup', element: <SignUpPage /> },
+            { path: 'find', element: <FindPage /> },
           ],
         },
         {
           element: <FullContainerLayout />,
           children: [
             { path: 'contest/:contestId/teams/edit/:teamId', element: <ProjectEditPage /> },
-            { path: 'find', element: <FindPage /> },
+
             { path: 'oauth/callback', element: <OAuthCallback /> },
+            {
+              path: 'invitations/:token',
+              element: <InvitationPage />,
+              handle: { layout: { showHeader: false, showFooter: false } },
+            },
             { path: 'notices', element: <NoticeListPage /> },
             { path: 'notices/:noticeId', element: <NoticeDetailPage /> },
             { path: 'notices/:contestId/:noticeId', element: <NoticeDetailPage /> },
@@ -88,7 +108,7 @@ const AppRoutes = () =>
         {
           path: 'contest/:contestId/teams/view/:teamId',
           element: (
-            <FullContainer fillViewport={false}>
+            <FullContainer>
               <ProjectDetailPage />
             </FullContainer>
           ),
@@ -116,19 +136,36 @@ const AppRoutes = () =>
         {
           path: 'admin',
           element: <AdminLayout />,
+          handle: { layout: { showHeader: false, showFooter: false } },
           children: [
             {
               index: true,
               element: (
-                <FullContainer>
+                <FullContainer className="my-0 py-10">
                   <AdminDashBoardPage />
+                </FullContainer>
+              ),
+            },
+            {
+              path: 'invitations',
+              element: (
+                <FullContainer className="my-0 py-10">
+                  <InvitationManagePage />
+                </FullContainer>
+              ),
+            },
+            {
+              path: 'accounts',
+              element: (
+                <FullContainer className="my-0 py-10">
+                  <AccountManagePage />
                 </FullContainer>
               ),
             },
             {
               path: 'contest/create',
               element: (
-                <FullContainer>
+                <FullContainer className="my-0 py-10">
                   <ContestCreatePage />
                 </FullContainer>
               ),
@@ -136,6 +173,7 @@ const AppRoutes = () =>
             {
               path: 'contest/:contestId',
               element: <AdminContestLayout />,
+              handle: { adminSidebar: 'contest' },
               children: [
                 { index: true, element: <Navigate to="projects" replace /> },
                 // 프로젝트
@@ -164,6 +202,6 @@ const AppRoutes = () =>
         { path: '*', element: <NotFoundPage /> },
       ],
     },
-  ]);
+  ] satisfies AppRouteObject[]);
 
 export default AppRoutes;

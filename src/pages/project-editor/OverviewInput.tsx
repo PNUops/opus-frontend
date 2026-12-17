@@ -37,7 +37,7 @@ const OverviewInput = ({ overview, setOverview, required = true }: OverviewInput
         <textarea
           ref={textareaRef}
           placeholder={`Overview를 입력해주세요. (최대 ${MAX_OVERVIEW}자)`}
-          className="placeholder-lightGray border-lightGray focus:border-mainGreen h-40 max-h-40 min-h-40 w-full resize-none overflow-auto rounded border px-4 py-3 transition-all duration-300 ease-in-out focus:outline-none"
+          className="border-lightGray focus:border-mainGreen h-40 max-h-40 min-h-40 w-full resize-none overflow-auto rounded-lg border px-5 py-3 transition-all duration-300 ease-in-out placeholder:text-neutral-500 focus:outline-none"
           value={overview ?? ''}
           onChange={handleOverviewChange}
           onBlur={handleOverviewBlur}

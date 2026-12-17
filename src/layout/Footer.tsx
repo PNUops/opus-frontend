@@ -3,6 +3,7 @@ import { ArrowUp, ArrowUpRight, MessageSquareShare } from 'lucide-react';
 import { EXTERNAL_LINKS } from '@constants/external-links';
 import useAuth from '@hooks/useAuth';
 import { cn } from '@utils/classname';
+import { Button } from '@components/ui/button';
 
 const headingClass = 'mb-3 text-sm leading-[1.8] font-semibold';
 const descriptionClass =
@@ -136,7 +137,8 @@ const Footer = () => {
 
         <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-(--footer-line) pt-3 text-(--footer-muted)">
           <small className="text-xs leading-[1.8]">© {new Date().getFullYear()} PNUops. All rights reserved.</small>
-          <button
+          <Button
+            variant="unstyled"
             type="button"
             className="ml-auto inline-flex min-h-11 items-center justify-center gap-2 py-2 text-xs leading-normal hover:text-(--footer-ink)"
             onClick={() => {
@@ -145,7 +147,7 @@ const Footer = () => {
             }}
           >
             맨 위로 <ArrowUp size={15} aria-hidden />
-          </button>
+          </Button>
         </div>
       </div>
     </footer>

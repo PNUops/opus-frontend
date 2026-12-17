@@ -13,6 +13,7 @@ import { getFileFormatExtensions, VISIBILITY_LABEL } from '@constants/submission
 import type { SubmissionFileResponseDto, SubmissionItemSettingResponseDto } from '@dto/submissionDto';
 
 import { saveSubmissionChanges } from '../utils/saveSubmissionChanges';
+import { Button } from '@components/ui/button';
 
 const getExtension = (fileName: string) => {
   const dotIndex = fileName.lastIndexOf('.');
@@ -224,7 +225,8 @@ export const SubmissionUploadModal = ({
       </ul>
 
       {/* 드래그 앤 드롭 */}
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         disabled={isSaving}
         onClick={() => inputRef.current?.click()}
@@ -233,11 +235,11 @@ export const SubmissionUploadModal = ({
           e.preventDefault();
           addFiles(e.dataTransfer.files);
         }}
-        className="border-lightGray text-midGray hover:border-mainGreen flex flex-col items-center gap-2 rounded-lg border border-dashed py-8 transition-colors"
+        className="border-lightGray text-midGray hover:border-mainGreen flex flex-col items-center gap-2 rounded-lg border border-dashed py-8"
       >
         <UploadCloud size={28} className="text-gray-400" />
         <span className="text-sm">파일을 여기로 드래그하거나 클릭하여 업로드 하세요.</span>
-      </button>
+      </Button>
       <input
         ref={inputRef}
         type="file"
@@ -301,11 +303,12 @@ export const SubmissionUploadModal = ({
           </AdminActionButton>
         </DialogClose>
         <AdminActionButton
-          className="bg-mainGreen hover:bg-green-700"
+          className="bg-mainGreen [--button-accent:var(--color-mainGreen)] hover:bg-green-700"
           onClick={handleSave}
           disabled={isSaving || isReplacementBlocked || totalCount === 0}
+          loading={isSaving}
         >
-          {isSaving ? '저장 중...' : '저장'}
+          저장
         </AdminActionButton>
       </div>
     </DialogContent>
@@ -338,7 +341,8 @@ const FileRow = ({
       <FileText size={18} className="text-midGray shrink-0" />
       <span className="text-darkGray flex-1 truncate text-sm">{name}</span>
       <span className="text-midGray shrink-0 text-xs">{size}</span>
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         onClick={onRemove}
         disabled={disabled}
@@ -346,7 +350,7 @@ const FileRow = ({
         className="text-midGray hover:text-darkGray shrink-0"
       >
         <X size={16} />
-      </button>
+      </Button>
     </div>
   );
 };

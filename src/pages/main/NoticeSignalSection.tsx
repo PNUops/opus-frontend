@@ -6,6 +6,7 @@ import { noticeOption } from '@queries/notices';
 import type { NoticeListDto } from '@dto/noticeDto';
 import { NoticeNewIndicator } from '@components/notice';
 import { getNoticePath, isRecentNotice } from '@utils/notice';
+import { Button } from '@components/ui/button';
 
 const signalSectionClassName = 'm-0 min-w-0 w-full min-[721px]:m-2.5 min-[721px]:w-[min(100%,40rem)]';
 const signalHeaderClassName = 'flex items-center justify-between gap-3 border-b border-[rgba(229,240,252,0.2)] pb-2.5';
@@ -51,7 +52,7 @@ const NoticeSignalHeader = ({ titleId, showMore = false }: NoticeSignalHeaderPro
         viewTransition
         className="inline-flex items-center border-b border-[var(--opus-home-cyan)] py-1 text-[0.72rem] font-[780] text-[var(--opus-home-ink)] no-underline transition-colors hover:text-[var(--opus-home-cyan)] focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[var(--opus-home-cyan)]"
       >
-        전체 공지 보기
+        전체 보기
       </Link>
     )}
   </header>
@@ -117,13 +118,14 @@ export const NoticeSignalError = ({ resetErrorBoundary }: FallbackProps) => (
       <p className="m-0 text-[0.82rem] text-[var(--opus-home-muted)] min-[721px]:text-[0.7rem]">
         공지를 불러오지 못했습니다.
       </p>
-      <button
+      <Button
+        variant="unstyled"
         type="button"
         onClick={resetErrorBoundary}
-        className="border-0 border-b border-[var(--opus-home-cyan)] bg-transparent px-0 py-1.5 text-[0.7rem] font-[750] text-[var(--opus-home-ink)] transition-colors hover:text-[var(--opus-home-cyan)] focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[var(--opus-home-cyan)]"
+        className="border-0 border-b border-[var(--opus-home-cyan)] bg-transparent px-0 py-1.5 text-[0.7rem] font-[750] text-[var(--opus-home-ink)] [--button-accent:var(--opus-home-cyan)] hover:text-[var(--opus-home-cyan)]"
       >
         다시 시도
-      </button>
+      </Button>
     </div>
   </section>
 );

@@ -24,7 +24,7 @@ const Pagination = ({ currentPage, totalPages, pagesPerGroup = 5, onPageChange }
 
   return (
     <PaginationWrapper>
-      <PaginationContent>
+      <PaginationContent className="flex-wrap justify-center">
         {hasPreviousGroup && (
           <>
             <PaginationItem>

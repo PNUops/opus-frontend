@@ -1,4 +1,5 @@
 import { cn } from '@components/lib/utils';
+import { Button } from '@components/ui/button';
 
 export const AdminCard = ({ children, className, ...props }: React.ComponentProps<'div'>) => {
   return (
@@ -24,16 +25,17 @@ export const AdminCardTop = ({ children, className, ...props }: React.ComponentP
 
 export const AdminCardCreateButton = ({ children, className, ...props }: React.ComponentProps<'button'>) => {
   return (
-    <button
+    <Button
+      variant="unstyled"
       type="button"
       className={cn(
-        'text-mainBlue hover:bg-whiteGray focus-visible:outline-mainBlue inline-flex min-h-11 shrink-0 items-center justify-center rounded-md px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2',
+        'text-mainBlue hover:bg-whiteGray inline-flex min-h-11 shrink-0 items-center justify-center rounded-md px-3 py-2 text-sm font-medium',
         className,
       )}
       {...props}
     >
       {children}
-    </button>
+    </Button>
   );
 };
 

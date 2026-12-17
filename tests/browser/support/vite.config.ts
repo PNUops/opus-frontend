@@ -1,14 +1,10 @@
 import { defineConfig, mergeConfig } from 'vite';
-import appConfig from '../../../vite.config';
+import mockConfig from '../../../vite.mock.config';
 
 // This entry point is used only by Playwright. Normal dev/build use src/main.tsx.
 export default mergeConfig(
-  appConfig,
+  mockConfig,
   defineConfig({
-    define: {
-      'import.meta.env.VITE_USE_MSW': JSON.stringify('true'),
-      'import.meta.env.VITE_API_BASE_URL': JSON.stringify(''),
-    },
     server: { host: '127.0.0.1', strictPort: true, proxy: {} },
     plugins: [
       {

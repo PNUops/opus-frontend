@@ -1,17 +1,7 @@
-import { useRef, useState } from 'react';
-import { FaChevronDown } from 'react-icons/fa';
+import { OptionSelect, type SelectOption } from '@components/ui/select';
 
-import { useOutsideClick } from '@hooks/useOutsideClick';
-
-export type MenuValue = number | string;
-
-export interface MenuOption<T extends MenuValue = MenuValue> {
-  label: string;
-  value: T;
-}
-
-interface MenuProps<T extends MenuValue = MenuValue> {
-  options: MenuOption<T>[];
+interface MenuProps<T extends string | number> {
+  options: SelectOption<T>[];
   value: T | null;
   onChange: (value: T) => void;
   placeholder?: string;
@@ -20,7 +10,7 @@ interface MenuProps<T extends MenuValue = MenuValue> {
   emptyMessage?: string;
 }
 
-const Menu = <T extends MenuValue>({
+const Menu = <T extends string | number>({
   options,
   value,
   onChange,
@@ -29,15 +19,8 @@ const Menu = <T extends MenuValue>({
   error,
   emptyMessage = '다시 시도해주세요.',
 }: MenuProps<T>) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLUListElement | null>(null);
-
-  const selected = options.find((option) => option.value === value);
-
-  useOutsideClick(dropdownRef, () => setIsOpen(false));
-
   if (loading) {
-    return <div className="border-lightGray h-12 w-full animate-pulse rounded border bg-gray-100" />;
+    return <div className="border-lightGray h-[50px] w-full animate-pulse rounded-lg border bg-gray-100 sm:h-[46px]" />;
   }
 
   if (error) {
@@ -53,38 +36,13 @@ const Menu = <T extends MenuValue>({
   }
 
   return (
-    <div className="text-exsm relative w-full max-w-sm sm:text-sm">
-      <button
-        type="button"
-        className="border-lightGray focus:ring-subGreen focus:border-mainGreen flex w-full items-center justify-between rounded border px-5 py-3 text-left duration-150 hover:cursor-pointer focus:outline-none"
-        onClick={() => setIsOpen((prev) => !prev)}
-      >
-        <span className={selected ? '' : 'text-midGray'}>{selected?.label ?? placeholder}</span>
-        <FaChevronDown className={`${isOpen ? 'text-mainGreen' : 'text-lightGray'}`} />
-      </button>
-
-      {isOpen && (
-        <ul
-          className="border-lightGray absolute z-10 mt-4 max-h-60 w-full overflow-auto rounded-md border bg-white shadow-sm"
-          ref={dropdownRef}
-        >
-          {options.map((option) => (
-            <li
-              key={String(option.value)}
-              className={`border-whiteGray cursor-pointer border-b-1 p-4 transition-colors duration-200 ease-in-out ${
-                option.value === value ? 'bg-whiteGray text-mainGreen' : 'hover:bg-whiteGray'
-              }`}
-              onClick={() => {
-                onChange(option.value);
-                setIsOpen(false);
-              }}
-            >
-              {option.label}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <OptionSelect
+      options={options}
+      value={value}
+      onChange={onChange}
+      placeholder={placeholder}
+      className="hover:border-mainGreen/40 focus-visible:border-mainGreen focus-visible:outline-mainGreen h-auto gap-2 rounded-lg px-5 py-3 text-left sm:leading-5"
+    />
   );
 };
 

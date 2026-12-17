@@ -1,7 +1,7 @@
-import { MemberType } from './MemberType';
+import type { MemberRoleType, TeamMemberRoleType } from './MemberRoleType';
 
 export type User = {
   id: number;
   name: string;
-  roles: MemberType[];
+  roles: (MemberRoleType | TeamMemberRoleType)[];
 };

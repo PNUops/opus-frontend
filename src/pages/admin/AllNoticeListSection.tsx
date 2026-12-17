@@ -20,9 +20,9 @@ const AllNoticeListSection = () => {
   const [createOpen, setCreateOpen] = useState<boolean>(false);
 
   return (
-    <AdminCard>
+    <AdminCard id="notices">
       <AdminCardTop>
-        <h2 className="text-2xl font-bold">전체 공지사항 목록</h2>
+        <h2 className="text-2xl font-bold">대표 공지사항 목록</h2>
         <Dialog open={createOpen} onOpenChange={setCreateOpen}>
           <DialogTrigger asChild>
             <AdminCardCreateButton>+ 새 공지</AdminCardCreateButton>

@@ -63,7 +63,7 @@ const ContestEdit = () => {
         <div className="flex items-center gap-2.5">
           <div className="w-[120px] shrink-0 text-neutral-600">대회 이름</div>
           <Input
-            appearance="admin"
+            compact
             aria-label="대회 이름"
             value={contestName}
             onChange={(e) => setContestName(e.target.value)}

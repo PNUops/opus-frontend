@@ -1,4 +1,4 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select';
+import { OptionSelect } from '@components/ui/select';
 import { sortOptions } from '@constants/contest';
 import { useMutation, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { putTeamSort } from '@apis/contest';
@@ -33,18 +33,14 @@ const SortSelect = () => {
   };
 
   return (
-    <Select onValueChange={handleChange} value={currentSortOption || sortOptions[0].value} disabled={isPending}>
-      <SelectTrigger appearance="admin" className="w-fit min-w-[200px] gap-3">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {sortOptions.map(({ label, value }) => (
-          <SelectItem key={value} value={value}>
-            {label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+    <OptionSelect
+      aria-label="프로젝트 정렬"
+      className="w-fit min-w-[200px] gap-3"
+      value={currentSortOption || sortOptions[0].value}
+      onChange={handleChange}
+      disabled={isPending}
+      options={sortOptions}
+    />
   );
 };
 

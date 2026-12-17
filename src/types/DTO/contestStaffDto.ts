@@ -1,6 +1,6 @@
-import { MemberType } from 'types/MemberType';
+import type { MemberRoleType } from 'types/MemberRoleType';
 
-export type ContestStaffMemberType = Extract<MemberType, 'ROLE_교수' | 'ROLE_외부멘토'>;
+export type ContestStaffMemberType = Extract<MemberRoleType, 'ROLE_교수' | 'ROLE_외부멘토'>;
 
 export interface ContestStaff {
   contestMemberId: number;

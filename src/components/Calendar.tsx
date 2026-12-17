@@ -15,7 +15,7 @@ function Calendar({
   components,
   ...props
 }: React.ComponentProps<typeof DayPicker> & {
-  buttonVariant?: React.ComponentProps<typeof Button>['variant'];
+  buttonVariant?: Exclude<React.ComponentProps<typeof Button>['variant'], 'unstyled'>;
 }) {
   const defaultClassNames = getDefaultClassNames();
 

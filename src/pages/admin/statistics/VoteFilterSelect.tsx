@@ -1,4 +1,4 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@components/ui/select';
+import { OptionSelect } from '@components/ui/select';
 import type { VoteReportRankingDto } from '@dto/voteReportDto';
 
 interface VoteFilterSelectProps {
@@ -10,28 +10,17 @@ interface VoteFilterSelectProps {
 const VoteFilterSelect = ({ selectedFilter, onChange, rankings }: VoteFilterSelectProps) => {
   const tracks = Array.from(new Set(rankings.map((r) => r.trackName)));
   return (
-    <Select value={selectedFilter} onValueChange={onChange}>
-      <SelectTrigger appearance="admin" aria-label="순위 보기" className="w-full max-w-64 gap-3">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent className="max-h-[min(20rem,var(--radix-select-content-available-height))] max-w-[calc(100vw-32px)]">
-        <SelectItem value="all" className="min-h-11">
-          전체
-        </SelectItem>
-        <SelectItem value="grouped" className="min-h-11">
-          분과별 묶어보기
-        </SelectItem>
-        {tracks.map((track) => (
-          <SelectItem
-            key={JSON.stringify(track)}
-            value={`track:${JSON.stringify(track)}`}
-            className="min-h-11 break-words"
-          >
-            {track ?? '분과 미지정'}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+    <OptionSelect
+      aria-label="순위 보기"
+      className="max-w-64 gap-3"
+      value={selectedFilter}
+      onChange={onChange}
+      options={[
+        { value: 'all', label: '전체' },
+        { value: 'grouped', label: '분과별 묶어보기' },
+        ...tracks.map((track) => ({ value: `track:${JSON.stringify(track)}`, label: track ?? '분과 미지정' })),
+      ]}
+    />
   );
 };
 

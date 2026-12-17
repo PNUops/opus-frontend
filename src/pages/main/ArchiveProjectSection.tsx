@@ -3,6 +3,7 @@ import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 import { archiveProjectsOption } from '@queries/contest';
 import SectionScrollHeader from './SectionScrollHeader';
+import { Button } from '@components/ui/button';
 
 const ArchiveGeometry = () => (
   <span className="opus-archive-feature__geometry" aria-hidden="true">
@@ -106,9 +107,9 @@ export const ArchiveProjectSkeleton = () => (
 export const ArchiveProjectError = ({ resetErrorBoundary }: FallbackProps) => (
   <section className="opus-archive-section opus-archive-section--error" role="alert">
     <p>과거 프로젝트를 불러오지 못했습니다.</p>
-    <button type="button" onClick={resetErrorBoundary}>
+    <Button variant="unstyled" type="button" onClick={resetErrorBoundary}>
       다시 시도 ↗
-    </button>
+    </Button>
   </section>
 );
 

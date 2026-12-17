@@ -6,6 +6,7 @@ import CommentFormSection from './CommentSection/CommentFormSection';
 import CommentSection from './CommentSection/CommentSection';
 import FeedbackForm from './FeedbackSection/FeedbackForm';
 import FeedbackSection from './FeedbackSection/FeedbackSection';
+import { Button } from '@components/ui/button';
 
 interface ProjectDiscussionSectionProps {
   teamId: number;
@@ -58,7 +59,8 @@ const ProjectDiscussionSection = ({ teamId, canViewFeedback }: ProjectDiscussion
   return (
     <div>
       <div role="tablist" aria-label="작성 유형 전환" className="mb-5 flex items-center gap-1 overflow-x-auto">
-        <button
+        <Button
+          variant="unstyled"
           ref={commentTabRef}
           type="button"
           id="comment-form-tab"
@@ -68,13 +70,14 @@ const ProjectDiscussionSection = ({ teamId, canViewFeedback }: ProjectDiscussion
           tabIndex={activeTab === 'comments' ? 0 : -1}
           onClick={() => selectTab('comments')}
           onKeyDown={handleTabKeyDown}
-          className={`shrink-0 cursor-pointer rounded-full px-5 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-300 ${
+          className={`shrink-0 cursor-pointer rounded-full px-5 py-2 text-sm font-medium focus:outline-none ${
             activeTab === 'comments' ? 'text-darkGray bg-gray-100' : 'text-midGray hover:bg-gray-50 hover:text-gray-600'
           }`}
         >
           댓글 작성
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="unstyled"
           ref={feedbackTabRef}
           type="button"
           id="feedback-form-tab"
@@ -84,12 +87,12 @@ const ProjectDiscussionSection = ({ teamId, canViewFeedback }: ProjectDiscussion
           tabIndex={activeTab === 'feedback' ? 0 : -1}
           onClick={() => selectTab('feedback')}
           onKeyDown={handleTabKeyDown}
-          className={`shrink-0 cursor-pointer rounded-full px-5 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-300 ${
+          className={`shrink-0 cursor-pointer rounded-full px-5 py-2 text-sm font-medium focus:outline-none ${
             activeTab === 'feedback' ? 'text-darkGray bg-gray-100' : 'text-midGray hover:bg-gray-50 hover:text-gray-600'
           }`}
         >
           피드백 작성
-        </button>
+        </Button>
       </div>
 
       <div

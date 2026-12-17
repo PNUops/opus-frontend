@@ -6,7 +6,7 @@ import { Download, RefreshCw } from 'lucide-react';
 
 import { AdminActionButton } from '@components/admin';
 import Checkbox from '@components/ui/Checkbox';
-import { AdminFilterSelect as FilterDropDown } from '@components/admin/AdminFilterSelect';
+import { AdminFilterSelect } from '@components/admin/AdminFilterSelect';
 import { useToast } from '@hooks/useToast';
 import { useContestIdOrRedirect } from '@hooks/useId';
 import { postSubmissionDownloads } from '@apis/submission';
@@ -14,6 +14,7 @@ import { submissionDownloadsOption } from '@queries/submission';
 import { downloadFromResponse } from '@utils/download';
 import { getApiErrorMessage } from '@utils/error';
 import type { SubmissionArchiveResponseDto, SubmissionDownloadTargetDto } from '@dto/submissionDto';
+import { Button } from '@components/ui/button';
 
 const rowKey = (archive: SubmissionArchiveResponseDto) => `${archive.submissionTypeId}-${archive.trackId}`;
 
@@ -137,28 +138,17 @@ export const SubmissionDownloadTab = () => {
               { id: 'track', label: '분과', value: trackFilter, options: trackOptions, onChange: setTrackFilter },
             ]}
           >
-            <FilterDropDown
-              variant="select"
-              label={typeOptions.find((o) => o.value === typeFilter)?.label ?? '제출 항목'}
-              value={typeFilter}
-              options={typeOptions}
-              onChange={setTypeFilter}
-            />
-            <FilterDropDown
-              variant="select"
-              label={trackOptions.find((o) => o.value === trackFilter)?.label ?? '분과'}
-              value={trackFilter}
-              options={trackOptions}
-              onChange={setTrackFilter}
-            />
-            <button
+            <AdminFilterSelect value={typeFilter} options={typeOptions} onChange={setTypeFilter} />
+            <AdminFilterSelect value={trackFilter} options={trackOptions} onChange={setTrackFilter} />
+            <Button
+              variant="unstyled"
               type="button"
               onClick={handleReset}
               aria-label="필터 초기화"
-              className="border-lightGray hover:bg-whiteGray focus-visible:outline-mainBlue flex size-11 items-center justify-center rounded-md border text-neutral-600 transition-colors focus-visible:outline-2"
+              className="border-lightGray hover:bg-whiteGray flex size-11 items-center justify-center rounded-md border text-neutral-600"
             >
               <RefreshCw size={16} />
-            </button>
+            </Button>
           </AdminMobileFilters>
         </div>
         <AdminActionButton

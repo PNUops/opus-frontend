@@ -10,14 +10,14 @@ import type {
 } from '@dto/projectViewerDto';
 import { mockTeamComments } from '../data/teamComments';
 import { mockTeamDetail } from '../data/teams';
-import type { MemberType } from 'types/MemberType';
+import type { MemberRoleType } from 'types/MemberRoleType';
 
 const MAX_COMMENT_LENGTH = 3000;
 
 interface MockMember {
   id: number;
   name: string;
-  roles: MemberType[];
+  roles: MemberRoleType[];
 }
 
 interface CommentUpdateRequest {
@@ -37,7 +37,7 @@ const getRequestMember = (request: Request): MockMember | null => {
     return {
       id: Number(payload.sub),
       name: String(payload.name),
-      roles: roles as MemberType[],
+      roles: roles as MemberRoleType[],
     };
   } catch {
     return null;
