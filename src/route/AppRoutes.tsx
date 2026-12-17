@@ -67,19 +67,6 @@ const AppRoutes = () =>
       element: <MainLayout />,
       children: [
         { index: true, element: <MainPage />, handle: { layout: { background: 'dark' } } },
-        ...(import.meta.env.DEV
-          ? [
-              {
-                path: 'dev/buttons',
-                lazy: async () => ({ Component: (await import('@pages/dev/ButtonPreviewPage')).default }),
-                handle: { layout: { showHeader: false, showFooter: false } },
-              },
-            ]
-          : []),
-        {
-          element: <FullContainerLayout />,
-          children: [{ path: 'contest/:contestId', element: <ContestPage /> }],
-        },
         {
           element: <AuthLayout />,
           handle: { layout: { showFooter: false } },
@@ -92,8 +79,8 @@ const AppRoutes = () =>
         {
           element: <FullContainerLayout />,
           children: [
+            { path: 'contest/:contestId', element: <ContestPage /> },
             { path: 'contest/:contestId/teams/edit/:teamId', element: <ProjectEditPage /> },
-
             { path: 'oauth/callback', element: <OAuthCallback /> },
             {
               path: 'invitations/:token',
@@ -121,7 +108,6 @@ const AppRoutes = () =>
             { path: 'activity', element: <ActivityPage /> },
             { path: 'activity/likes', element: <MyLikePage /> },
             { path: 'activity/comments', element: <MyCommentPage /> },
-            { path: 'activity/:teamId/submission', element: <MySubmissionPage /> },
             { path: 'advisor-activity', element: <AdvisorActivityPage /> },
             { path: 'advisor-activity/contests/:contestId', element: <AdvisorActivityPage /> },
             {
