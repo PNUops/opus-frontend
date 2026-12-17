@@ -1,3 +1,4 @@
+import { Skeleton } from '@components/ui/skeleton';
 import { cn } from '@components/lib/utils';
 
 export const ActivityEmptyState = ({ message, className }: { message: string; className?: string }) => {
@@ -17,7 +18,7 @@ export const ActivityPreviewSkeleton = ({ count = 3 }: { count?: number }) => {
   return (
     <div className="flex min-h-55 w-full gap-4 overflow-hidden py-2 sm:gap-5">
       {Array.from({ length: count }).map((_, index) => (
-        <div key={index} className="h-48 min-w-55 animate-pulse rounded-lg bg-neutral-200 sm:min-w-55" />
+        <Skeleton key={index} className="h-48 min-w-55 rounded-lg" />
       ))}
     </div>
   );

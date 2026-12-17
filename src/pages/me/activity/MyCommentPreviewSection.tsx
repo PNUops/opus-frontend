@@ -1,3 +1,4 @@
+import { Skeleton } from '@components/ui/skeleton';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { MyPageSection } from '../mypageSection';
@@ -30,7 +31,7 @@ const MyCommentPreviewSection = () => {
       {(isLoading || !hasComments) && (
         <MyPageSection.Body>
           {isLoading ? (
-            <div className="h-16 animate-pulse rounded-lg bg-neutral-200" />
+            <Skeleton className="h-16 rounded-lg" />
           ) : (
             <ActivityEmptyState message="작성한 댓글이 아직 없어요." />
           )}

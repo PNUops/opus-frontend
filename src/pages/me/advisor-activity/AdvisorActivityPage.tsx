@@ -1,3 +1,4 @@
+import { Skeleton } from '@components/ui/skeleton';
 import { useId, useMemo, useRef, useState } from 'react';
 import { useMutation, useMutationState, useQuery, useQueryClient } from '@tanstack/react-query';
 import { RefreshCw } from 'lucide-react';
@@ -407,21 +408,21 @@ const AdvisorActivitySkeleton = () => (
   <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
     <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
       <div className="flex flex-col gap-3">
-        <div className="h-8 w-48 animate-pulse rounded-md bg-neutral-200" />
+        <Skeleton className="h-8 w-48" />
         <div className="flex gap-2">
-          <div className="h-6 w-20 animate-pulse rounded-full bg-neutral-200" />
-          <div className="h-6 w-24 animate-pulse rounded-full bg-neutral-200" />
+          <Skeleton className="h-6 w-20 rounded-full" />
+          <Skeleton className="h-6 w-24 rounded-full" />
         </div>
       </div>
       <div className="grid grid-cols-2 gap-6 lg:min-w-[24rem] lg:gap-10">
-        <div className="h-24 animate-pulse rounded-md bg-neutral-200" />
-        <div className="h-24 animate-pulse rounded-md bg-neutral-200" />
+        <Skeleton className="h-24" />
+        <Skeleton className="h-24" />
       </div>
     </div>
     <section className="flex flex-col gap-5">
-      <div className="h-8 w-36 animate-pulse rounded-md bg-neutral-200" />
+      <Skeleton className="h-8 w-36" />
       {Array.from({ length: 3 }).map((_, index) => (
-        <div key={index} className="h-20 animate-pulse rounded-lg bg-neutral-200" />
+        <Skeleton key={index} className="h-20 rounded-lg" />
       ))}
     </section>
   </div>
