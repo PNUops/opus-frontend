@@ -12,7 +12,6 @@ import { contestsOption, contestTeamOption } from '@queries/contest';
 import { submissionItemsOption } from '@queries/submission';
 import { useToast } from '@hooks/useToast';
 import { getApiErrorMessage } from '@utils/error';
-import { cn } from '@utils/classname';
 import type { SubmissionItemRequestDto } from '@dto/submissionDto';
 import type { ContestResponseDto } from '@dto/contestsDto';
 import ContestTeamSetting from './team-setting/ContestTeamSetting';
@@ -100,17 +99,9 @@ const QuickActions = () => {
         {actions.map(({ id, title, description, button, icon: Icon }) => (
           <div
             key={id}
-            className={cn(
-              'flex min-h-24 flex-wrap items-center gap-3 rounded-xl border px-5 py-4',
-              id === 'teams' ? 'border-mainBlue/20 bg-mainBlue/10' : 'border-lightGray bg-white',
-            )}
+            className="group border-lightGray hover:border-mainBlue/20 hover:bg-mainBlue/10 flex min-h-24 flex-wrap items-center gap-3 rounded-xl border bg-white px-5 py-4 transition-colors duration-300 ease-in-out motion-reduce:transition-none"
           >
-            <span
-              className={cn(
-                'flex size-[46px] shrink-0 items-center justify-center rounded-[10px] text-gray-500',
-                id === 'teams' ? 'bg-mainBlue/20' : 'bg-whiteGray',
-              )}
-            >
+            <span className="bg-whiteGray group-hover:bg-mainBlue/20 flex size-[46px] shrink-0 items-center justify-center rounded-[10px] text-gray-500 transition-colors duration-300 ease-in-out motion-reduce:transition-none">
               <Icon size={24} aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
@@ -118,11 +109,8 @@ const QuickActions = () => {
               <p className="mt-1 text-[13px] text-gray-500">{description}</p>
             </div>
             <AdminActionButton
-              variant={id === 'teams' ? 'default' : 'outline'}
-              className={cn(
-                'h-[42px] min-h-[42px] w-full min-w-[138px] rounded-lg sm:w-auto',
-                id === 'teams' ? 'hover:bg-mainBlue' : 'border-mainBlue text-mainBlue hover:bg-mainBlue/10',
-              )}
+              variant="outline"
+              className="border-mainBlue text-mainBlue group-hover:bg-mainBlue hover:bg-mainBlue hover:not-focus-visible:border-mainBlue h-[42px] min-h-[42px] w-full min-w-[138px] rounded-lg [--button-accent:var(--color-mainBlue)] group-hover:text-white sm:w-auto"
               onClick={(event) => {
                 triggerRef.current = event.currentTarget;
                 setContest(null);
