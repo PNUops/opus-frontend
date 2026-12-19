@@ -56,7 +56,6 @@ const FeedbackForm = ({ teamId }: FeedbackFormProps) => {
         <Button
           variant="unstyled"
           loading={createMutation.isPending}
-          type="button"
           onClick={handleSubmit}
           disabled={createMutation.isPending}
           className="text-mainGreen text-exsm bg-subGreen w-32 rounded-full py-2 font-medium hover:cursor-pointer hover:bg-[#b2e8cf] focus:bg-[#b2e8cf] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"

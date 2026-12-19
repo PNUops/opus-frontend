@@ -28,7 +28,7 @@ const AdminLayout = () => {
     <AdminUiProvider>
       <div className="flex flex-1 flex-col bg-white">
         {isDesktop && <AdminSidebar contestId={contestId} />}
-        <main className="min-w-0 flex-1 bg-white lg:ml-[272px]">
+        <main className="flex min-w-0 flex-1 flex-col bg-white lg:ml-[272px]">
           {!isDesktop && <AdminMobileNavigation contestId={contestId} />}
           <Outlet />
         </main>

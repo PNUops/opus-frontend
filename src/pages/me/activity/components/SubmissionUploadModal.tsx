@@ -227,7 +227,6 @@ export const SubmissionUploadModal = ({
       {/* 드래그 앤 드롭 */}
       <Button
         variant="unstyled"
-        type="button"
         disabled={isSaving}
         onClick={() => inputRef.current?.click()}
         onDragOver={(e) => e.preventDefault()}
@@ -343,7 +342,6 @@ const FileRow = ({
       <span className="text-midGray shrink-0 text-xs">{size}</span>
       <Button
         variant="unstyled"
-        type="button"
         onClick={onRemove}
         disabled={disabled}
         aria-label="파일 삭제"

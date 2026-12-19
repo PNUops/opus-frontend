@@ -139,7 +139,6 @@ const Footer = () => {
           <small className="text-xs leading-[1.8]">© {new Date().getFullYear()} PNUops. All rights reserved.</small>
           <Button
             variant="unstyled"
-            type="button"
             className="ml-auto inline-flex min-h-11 items-center justify-center gap-2 py-2 text-xs leading-normal hover:text-(--footer-ink)"
             onClick={() => {
               const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

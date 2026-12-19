@@ -64,7 +64,7 @@ const IssueForm = ({ submit, busy }: { submit: (data: InvitationRequest) => void
         </label>
         {!contests.data?.length && <p>초대를 발급할 대회가 없습니다.</p>}
         <p>링크는 48시간 동안 유효합니다. 발급 후 복사해 멘토에게 직접 전달해 주세요.</p>
-        <AdminActionButton disabled={!contestId} loading={busy}>
+        <AdminActionButton type="submit" disabled={!contestId} loading={busy}>
           링크 발급
         </AdminActionButton>
       </form>

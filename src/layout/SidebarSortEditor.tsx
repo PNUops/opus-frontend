@@ -17,7 +17,8 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check, ChevronDown, GripVertical, LoaderCircle, RotateCcw, Settings2, X } from 'lucide-react';
+import { Check, ChevronDown, GripVertical, RotateCcw, Settings2, X } from 'lucide-react';
+import Spinner from '@components/Spinner';
 
 import {
   getCategoryContestSort,
@@ -238,7 +239,6 @@ const SidebarSortEditor = ({
           <div className="flex shrink-0 items-center gap-1">
             <Button
               variant="unstyled"
-              type="button"
               onClick={onCancel}
               disabled={saveMutation.isPending}
               className={cn(
@@ -251,7 +251,6 @@ const SidebarSortEditor = ({
             </Button>
             <Button
               variant="unstyled"
-              type="button"
               onClick={() => saveMutation.mutate()}
               disabled={!isReady || !hasChanges || saveMutation.isPending}
               loading={saveMutation.isPending}
@@ -274,7 +273,7 @@ const SidebarSortEditor = ({
               tone === 'editorial' ? 'text-white/60' : 'text-neutral-500',
             )}
           >
-            <LoaderCircle className="size-4 animate-spin" aria-hidden />
+            <Spinner size={16} className={cn('m-0', tone === 'editorial' && 'text-white')} />
             정렬 설정을 불러오는 중
           </div>
         ) : settingsQuery.isError ? (
@@ -284,7 +283,6 @@ const SidebarSortEditor = ({
             </p>
             <Button
               variant="unstyled"
-              type="button"
               onClick={() => settingsQuery.refetch()}
               className={cn(
                 'inline-flex items-center gap-1 text-xs font-semibold underline underline-offset-2',
@@ -352,7 +350,6 @@ const SortModePicker = ({
       <Button
         variant="unstyled"
         key={option.mode}
-        type="button"
         onClick={() => onChange(option.mode)}
         className={cn(
           'min-h-11 rounded-lg border px-1.5 text-center text-xs font-medium',
@@ -416,7 +413,6 @@ const SortableCategory = ({
         {categoryMode === 'CUSTOM' ? (
           <Button
             variant="unstyled"
-            type="button"
             className={cn(
               'flex size-11 shrink-0 touch-none items-center justify-center rounded-lg',
               tone === 'editorial'
@@ -443,7 +439,6 @@ const SortableCategory = ({
 
         <Button
           variant="unstyled"
-          type="button"
           onClick={onToggle}
           className={cn(
             'flex min-w-0 flex-1 items-center gap-2 rounded-lg py-2 pr-1 text-left text-sm font-semibold',
@@ -462,7 +457,6 @@ const SortableCategory = ({
           <PopoverTrigger asChild>
             <Button
               variant="unstyled"
-              type="button"
               className={cn(
                 'relative flex size-11 shrink-0 items-center justify-center rounded-lg',
                 tone === 'editorial'
@@ -579,7 +573,6 @@ const SortableContest = ({
       ) : (
         <Button
           variant="unstyled"
-          type="button"
           className={cn(
             'flex size-11 shrink-0 touch-none items-center justify-center rounded-md',
             tone === 'editorial'

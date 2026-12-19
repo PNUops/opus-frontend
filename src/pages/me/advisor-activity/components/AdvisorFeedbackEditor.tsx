@@ -90,7 +90,6 @@ export const AdvisorFeedbackEditor = ({
         />
         <Button
           variant="unstyled"
-          type="button"
           disabled={!canAttach}
           onClick={() => fileInputRef.current?.click()}
           className="hover:text-mainBlue flex min-h-11 w-fit items-center gap-2 rounded-md px-2 text-sm font-medium text-neutral-600 disabled:cursor-not-allowed disabled:opacity-50"
@@ -101,7 +100,6 @@ export const AdvisorFeedbackEditor = ({
         <Button
           variant="unstyled"
           loading={isSaving}
-          type="button"
           onClick={onSave}
           disabled={!canSave}
           className="bg-mainBlue disabled:bg-midGray inline-flex min-h-11 items-center justify-center rounded-md px-4 text-sm font-medium text-white [--button-accent:var(--color-mainBlue)] hover:bg-sky-800 disabled:cursor-not-allowed"

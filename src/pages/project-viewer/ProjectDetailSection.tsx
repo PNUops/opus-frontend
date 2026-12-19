@@ -56,7 +56,6 @@ const ProjectDetailSection = ({ data }: ProjectDetailSectionProps) => {
             {shouldTruncate && (
               <Button
                 variant="unstyled"
-                type="button"
                 aria-expanded={isExpanded}
                 aria-controls="project-overview-content"
                 onClick={toggleOverview}

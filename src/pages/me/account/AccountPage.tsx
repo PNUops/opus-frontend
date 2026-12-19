@@ -44,7 +44,6 @@ const AccountModal = ({ title, onClose, children, className = 'w-[350px] rounded
       <div className={`relative bg-white shadow-xl ${className}`} onClick={(e) => e.stopPropagation()}>
         <Button
           variant="unstyled"
-          type="button"
           className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
           onClick={onClose}
           aria-label="닫기"
@@ -220,12 +219,7 @@ const GithubField = ({ githubUrl }: GithubFieldProps) => {
 
   if (!githubUrl) {
     return (
-      <Button
-        variant="unstyled"
-        type="button"
-        onClick={() => setIsEditing(true)}
-        className="text-midGray truncate p-1.5 text-left"
-      >
+      <Button variant="unstyled" onClick={() => setIsEditing(true)} className="text-midGray truncate p-1.5 text-left">
         아직 GitHub 계정이 연결되지 않았어요.
       </Button>
     );
@@ -243,7 +237,6 @@ const GithubField = ({ githubUrl }: GithubFieldProps) => {
       </a>
       <Button
         variant="unstyled"
-        type="button"
         aria-label="GitHub 주소 수정"
         className="hover:text-mainGreen flex min-h-6 min-w-6 flex-1 justify-end rounded-md text-neutral-500 [--button-accent:var(--color-mainGreen)]"
         onClick={() => setIsEditing(true)}
@@ -266,7 +259,6 @@ const EditableProfileImage = ({ name, profileImageUrl }: EditableProfileImagePro
     <>
       <Button
         variant="unstyled"
-        type="button"
         className="group relative h-16 w-16 overflow-hidden rounded-full"
         onClick={() => setIsModalOpen(true)}
         aria-label="프로필 이미지 수정"
@@ -390,7 +382,6 @@ const ProfileImagePickerActions = ({ isPending, onDelete, onFileChange }: Profil
     <div className="flex w-full justify-between gap-2">
       <Button
         variant="unstyled"
-        type="button"
         className="border-lightGray text-midGray hover:bg-whiteGray w-34 rounded-sm border px-3 py-2 text-sm"
         onClick={onDelete}
         disabled={isPending}
@@ -420,7 +411,6 @@ const ProfileImageSaveActions = ({ isPending, onCancel, onSave }: ProfileImageSa
     <div className="flex w-full justify-between gap-2">
       <Button
         variant="unstyled"
-        type="button"
         className="border-lightGray text-midGray hover:bg-whiteGray w-34 rounded-sm border px-3 py-2 text-sm"
         onClick={onCancel}
         disabled={isPending}
@@ -429,7 +419,6 @@ const ProfileImageSaveActions = ({ isPending, onCancel, onSave }: ProfileImageSa
       </Button>
       <Button
         variant="unstyled"
-        type="button"
         className="bg-mainGreen/90 hover:bg-mainGreen disabled:bg-midGray flex-1 rounded-sm px-5 py-2 text-sm text-white [--button-accent:var(--color-mainGreen)]"
         onClick={onSave}
         disabled={isPending}
@@ -727,7 +716,6 @@ const AccountManagementSection = () => {
 
               <Button
                 variant="unstyled"
-                type="button"
                 className="border-mainRed text-mainRed hover:bg-whiteGray disabled:bg-whiteGray mt-2 rounded-lg border px-3 py-1.5 font-medium"
                 onClick={() => withdrawAccount()}
                 disabled={isWithdrawing}

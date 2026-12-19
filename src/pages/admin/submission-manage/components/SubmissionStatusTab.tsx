@@ -229,7 +229,6 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
         </div>
         <Button
           variant="unstyled"
-          type="button"
           onClick={handleReset}
           aria-label="필터 초기화"
           className="border-lightGray hover:bg-whiteGray hidden size-11 items-center justify-center rounded-md border text-neutral-600 sm:flex"
@@ -360,7 +359,6 @@ const ActionIconButton = ({ label, icon, onClick, variant = 'soft', disabled = f
   return (
     <Button
       variant="unstyled"
-      type="button"
       onClick={onClick}
       disabled={disabled}
       aria-label={label}

@@ -1,4 +1,5 @@
-import { Download, LoaderCircle } from 'lucide-react';
+import { Download } from 'lucide-react';
+import Spinner from '@components/Spinner';
 import { AdminActionButton } from '@components/admin';
 import { Dialog, DialogContent, DialogTitle } from '@components/ui/dialog';
 import { useVoteReportPdf } from './hooks/useVoteReportPdf';
@@ -55,7 +56,7 @@ export const VoteReportPdfDialog = ({ pdf, contestName, onCloseFocus }: VoteRepo
         </div>
       ) : (
         <div role="status" className="flex flex-1 flex-col items-center justify-center gap-3 text-sm text-neutral-600">
-          <LoaderCircle size={24} aria-hidden className="animate-spin motion-reduce:animate-none" />
+          <Spinner size={24} className="m-0" />
           <p>PDF를 준비하고 있어요.</p>
         </div>
       )}

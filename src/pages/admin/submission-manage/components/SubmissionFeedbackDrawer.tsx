@@ -26,7 +26,6 @@ export const SubmissionFeedbackDrawer = ({ detail, feedbacks, onDownloadFile }: 
         <SheetClose asChild>
           <Button
             variant="unstyled"
-            type="button"
             aria-label="닫기"
             className="hover:bg-whiteGray flex size-11 shrink-0 items-center justify-center rounded-md text-neutral-600"
           >
@@ -85,7 +84,6 @@ const FeedbackItem = ({ feedback, onDownloadFile }: FeedbackItemProps) => {
             <Button
               variant="unstyled"
               key={file.fileId}
-              type="button"
               onClick={() => onDownloadFile(feedback.feedbackId, file)}
               className="bg-whiteGray hover:bg-lightGray flex items-center gap-3 rounded-md px-3 py-2 text-left"
             >

@@ -22,13 +22,7 @@ export const FilePickerButton = ({
 
   return (
     <>
-      <Button
-        variant="unstyled"
-        type="button"
-        className={className}
-        disabled={disabled}
-        onClick={() => input.current?.click()}
-      >
+      <Button variant="unstyled" className={className} disabled={disabled} onClick={() => input.current?.click()}>
         {children}
       </Button>
       <input

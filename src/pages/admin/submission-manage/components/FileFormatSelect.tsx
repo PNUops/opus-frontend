@@ -45,7 +45,6 @@ export const FileFormatSelect = ({ value, onChange, dropdown = false, open, onOp
           <PopoverTrigger asChild>
             <Button
               variant="unstyled"
-              type="button"
               aria-label="파일 형식 선택"
               className="group/select flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 text-left text-sm [--button-accent:var(--color-mainBlue)]"
             >
@@ -60,7 +59,6 @@ export const FileFormatSelect = ({ value, onChange, dropdown = false, open, onOp
               <Button
                 key={format}
                 variant="unstyled"
-                type="button"
                 aria-pressed={value.includes(format)}
                 onClick={() => toggle(format)}
                 className={cn(
@@ -85,7 +83,6 @@ export const FileFormatSelect = ({ value, onChange, dropdown = false, open, onOp
           <Button
             variant="unstyled"
             key={format}
-            type="button"
             onClick={() => toggle(format)}
             aria-pressed={active}
             className={cn(

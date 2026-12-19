@@ -87,7 +87,6 @@ const BannerUploadSection = () => {
       >
         <Button
           variant="unstyled"
-          type="button"
           aria-label="배너 이미지 선택"
           className="absolute inset-0 rounded-lg [--button-accent:var(--color-mainBlue)]"
           onClick={() => fileInputRef.current?.click()}
@@ -97,7 +96,6 @@ const BannerUploadSection = () => {
             <img src={newBannerPreview} alt="새 배너 미리보기" className="max-h-48 w-auto" />
             <Button
               variant="unstyled"
-              type="button"
               aria-label="선택한 배너 이미지 삭제"
               onClick={handleRemoveFile}
               className="pointer-events-auto absolute top-[-4px] right-[-4px] rounded-full p-1 hover:bg-gray-200"

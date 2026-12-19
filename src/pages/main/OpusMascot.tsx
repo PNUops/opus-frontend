@@ -109,7 +109,6 @@ const OpusMascot = () => {
     <Button
       variant="unstyled"
       ref={mascotRef}
-      type="button"
       className={`opus-mascot [--button-accent:var(--opus-home-cyan)] ${isGreeting ? 'is-greeting' : ''}`}
       aria-label="OPUS 마스코트에게 인사하기"
       onClick={handleGreeting}

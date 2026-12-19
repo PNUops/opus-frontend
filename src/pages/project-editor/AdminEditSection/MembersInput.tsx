@@ -85,7 +85,6 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
           ) : (
             <Button
               variant="unstyled"
-              type="button"
               onClick={handleFocusOnTeamMemberInput}
               className="border-lightGray text-lightGray bg-whiteGray/30 hover:bg-whiteGray flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border px-5 py-3"
             >
@@ -109,7 +108,6 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
           ) : (
             <Button
               variant="unstyled"
-              type="button"
               onClick={handleFocusOnTeamMemberInput}
               className="border-lightGray text-lightGray bg-whiteGray/30 hover:bg-whiteGray flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border px-5 py-3"
             >
@@ -156,7 +154,6 @@ const MembersInput = ({ teamMembers, onMemberAdd, onMemberRemove, requiredFields
               />
               <Button
                 variant="unstyled"
-                type="button"
                 onClick={handleAddMember}
                 disabled={!newteamMemberName.trim() || !newteamMemberStudentId.trim()}
                 className={`mt-1 self-end rounded-lg px-3 py-1.5 text-xs font-medium ${
@@ -206,7 +203,6 @@ const RegisteredMember = ({
       </div>
       <Button
         variant="unstyled"
-        type="button"
         onClick={() => onMemberRemove(member.clientId)}
         className="shrink-0 text-sm text-red-500 hover:cursor-pointer hover:text-red-700"
       >

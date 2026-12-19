@@ -91,7 +91,6 @@ export const ContestSlots = () => {
               </span>
               <Button
                 variant="unstyled"
-                type="button"
                 aria-label={`${contest.contestName} 진행 중 설정 해제`}
                 aria-busy={isRemoving}
                 title="진행 중 설정 해제"
@@ -108,7 +107,6 @@ export const ContestSlots = () => {
           <Button
             variant="unstyled"
             key={`add-${index}`}
-            type="button"
             aria-label={`${ongoingContests.length + index + 1}번째 진행 중인 대회 추가`}
             aria-haspopup="dialog"
             disabled={changeOngoingContest.isPending}
@@ -208,7 +206,6 @@ export const ContestSlots = () => {
                     <li key={contest.contestId}>
                       <Button
                         variant="unstyled"
-                        type="button"
                         aria-label={`${contest.contestName} 추가`}
                         aria-busy={isAdding}
                         disabled={changeOngoingContest.isPending}
@@ -240,7 +237,7 @@ export const ContestSlots = () => {
           )}
           <div className="flex justify-end">
             <DialogClose asChild>
-              <AdminActionButton type="button" variant="outline" disabled={changeOngoingContest.isPending}>
+              <AdminActionButton variant="outline" disabled={changeOngoingContest.isPending}>
                 취소
               </AdminActionButton>
             </DialogClose>

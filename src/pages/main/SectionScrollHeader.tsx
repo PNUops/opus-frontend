@@ -26,7 +26,6 @@ const SectionScrollHeader = ({
     <header className={`${className} opus-section-scroll-target relative`}>
       <Button
         variant="unstyled"
-        type="button"
         className="absolute inset-0 [--button-accent:var(--opus-home-cyan)]"
         aria-label={`${title} 섹션을 화면 상단으로 이동`}
         title="클릭하면 이 섹션을 화면 상단에서 볼 수 있어요."

@@ -146,7 +146,6 @@ const ContestTeamSetting = ({
             </span>
             <Button
               variant="unstyled"
-              type="button"
               aria-label="선택한 파일 삭제"
               disabled={bulkAddTeams.isPending}
               onClick={handleRemoveFile}
@@ -159,7 +158,6 @@ const ContestTeamSetting = ({
           <>
             <Button
               variant="unstyled"
-              type="button"
               disabled={bulkAddTeams.isPending}
               onClick={handleAreaClick}
               className="flex flex-col items-center gap-3 rounded-md px-4 py-2 text-sm text-neutral-600 [--button-accent:var(--color-mainBlue)]"

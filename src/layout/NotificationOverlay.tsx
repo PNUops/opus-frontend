@@ -72,7 +72,6 @@ const NotificationOverlay = ({
           <div className="flex shrink-0 items-center gap-1">
             <Button
               variant="unstyled"
-              type="button"
               className="hover:bg-whiteGray inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-xs text-neutral-700 disabled:cursor-not-allowed disabled:opacity-50"
               onClick={() => void markAllRead()}
               disabled={unreadCount === 0 || busy}
@@ -82,7 +81,6 @@ const NotificationOverlay = ({
             </Button>
             <Button
               variant="unstyled"
-              type="button"
               aria-label="알림 닫기"
               onClick={close}
               className="hover:bg-whiteGray flex size-11 items-center justify-center rounded-md text-neutral-600"
@@ -129,7 +127,6 @@ const NotificationItem = ({
     <li>
       <Button
         variant="unstyled"
-        type="button"
         className="hover:bg-whiteGray flex w-full items-start gap-3 px-4 py-4 text-left focus-visible:ring-offset-0 focus-visible:ring-inset disabled:cursor-wait"
         onClick={onClick}
         disabled={isPending}
@@ -172,7 +169,7 @@ const NotificationItem = ({
 const NotificationLoading = () => {
   return (
     <div className="flex min-h-36 items-center justify-center">
-      <Spinner className="h-8 w-8" />
+      <Spinner size={32} />
     </div>
   );
 };
@@ -183,7 +180,6 @@ const NotificationError = ({ onRetry }: { onRetry: () => void }) => {
       <p className="text-mainRed text-sm font-semibold">알림을 불러오지 못했습니다.</p>
       <Button
         variant="unstyled"
-        type="button"
         className="border-lightGray hover:bg-whiteGray inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium text-neutral-800"
         onClick={onRetry}
       >

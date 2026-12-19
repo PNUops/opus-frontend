@@ -1,7 +1,8 @@
 import { useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Download, Eye, LoaderCircle, RefreshCw } from 'lucide-react';
+import { Download, Eye, RefreshCw } from 'lucide-react';
 import dayjs from 'dayjs';
+import Spinner from '@components/Spinner';
 import { AdminActionButton } from '@components/admin';
 import { voteReportOption } from '@queries/voteReport';
 import { useVoteReportPdf } from './hooks/useVoteReportPdf';
@@ -96,7 +97,7 @@ export const VoteReportSection = ({ contestId }: { contestId: number }) => {
       )}
       {query.isPending ? (
         <div role="status" className="flex min-h-64 items-center justify-center gap-3 text-sm text-neutral-600">
-          <LoaderCircle aria-hidden size={20} className="animate-spin motion-reduce:animate-none" />
+          <Spinner size={20} className="m-0" />
           투표 리포트를 불러오고 있어요.
         </div>
       ) : report ? (

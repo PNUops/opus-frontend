@@ -97,7 +97,6 @@ const CommentFormSection = ({ teamId }: CommentFormSection) => {
         <Button
           variant="unstyled"
           loading={commentMutation.isPending}
-          type="button"
           onClick={handleClick}
           disabled={commentMutation.isPending}
           className="text-mainGreen text-exsm w-32 rounded-full bg-[#D1F3E1] py-2 font-medium hover:cursor-pointer hover:bg-[#b2e8cf] focus:bg-[#b2e8cf] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"

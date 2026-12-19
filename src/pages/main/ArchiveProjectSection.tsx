@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { projectDetailLink } from '@pages/project-viewer/projectDetailLink';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 import { archiveProjectsOption } from '@queries/contest';
@@ -35,7 +36,7 @@ const ArchiveProjectSection = () => {
       <div className="opus-archive-layout" data-layout={compactProjects.length > 0 ? 'split' : 'single'}>
         <article className="opus-archive-feature">
           <Link
-            to={`/contest/${featuredProject.contestId}/teams/view/${featuredProject.teamId}`}
+            {...projectDetailLink(featuredProject.contestId, featuredProject.teamId)}
             viewTransition
             className="opus-archive-feature__link"
             aria-label={`${featuredProject.projectName} 프로젝트 보기`}
@@ -58,7 +59,7 @@ const ArchiveProjectSection = () => {
             {compactProjects.map((project, index) => (
               <li key={project.teamId}>
                 <Link
-                  to={`/contest/${project.contestId}/teams/view/${project.teamId}`}
+                  {...projectDetailLink(project.contestId, project.teamId)}
                   viewTransition
                   className="opus-archive-compact__link"
                   aria-label={`${project.projectName} 프로젝트 보기`}
@@ -107,7 +108,7 @@ export const ArchiveProjectSkeleton = () => (
 export const ArchiveProjectError = ({ resetErrorBoundary }: FallbackProps) => (
   <section className="opus-archive-section opus-archive-section--error" role="alert">
     <p>과거 프로젝트를 불러오지 못했습니다.</p>
-    <Button variant="unstyled" type="button" onClick={resetErrorBoundary}>
+    <Button variant="unstyled" onClick={resetErrorBoundary}>
       다시 시도 ↗
     </Button>
   </section>

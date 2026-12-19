@@ -19,5 +19,9 @@ export default defineConfig({
   build: {
     minify: 'esbuild',
     cssMinify: 'esbuild',
+    // 초기 번들의 동적 import와 preload 목록에서 청크 이름이 반복되지 않도록
+    rollupOptions: {
+      output: { chunkFileNames: 'assets/[hash].js' },
+    },
   },
 });

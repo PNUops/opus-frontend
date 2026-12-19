@@ -93,7 +93,6 @@ const ActivityFilterBar = ({
             </div>
             <Button
               variant="unstyled"
-              type="button"
               className="bg-mainBlue rounded-sm px-2 py-1 text-sm font-medium text-white [--button-accent:var(--color-mainBlue)] hover:bg-sky-800"
               onClick={() =>
                 onQueryChange({

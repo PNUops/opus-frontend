@@ -35,7 +35,6 @@ export const SubmissionDateTimeField = ({ value, onChange }: SubmissionDateTimeF
       <PopoverTrigger asChild>
         <Button
           variant="unstyled"
-          type="button"
           className="border-lightGray flex h-11 w-full items-center justify-between rounded-md border bg-white px-3 text-sm"
         >
           {current.format('YYYY-MM-DD HH:mm')}

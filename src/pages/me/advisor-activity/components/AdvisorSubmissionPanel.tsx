@@ -74,7 +74,6 @@ export const AdvisorSubmissionPanel = ({
               <li key={submission.submissionId}>
                 <Button
                   variant="unstyled"
-                  type="button"
                   onClick={() => onSelectSubmission(submission.submissionId)}
                   aria-label={`${submission.submissionItemName} 선택`}
                   aria-pressed={selected}

@@ -42,7 +42,6 @@ const RankingItem = ({ item }: { item: VoteReportRankingDto }) => {
       {hasLongName && (
         <Button
           variant="unstyled"
-          type="button"
           aria-expanded={expanded}
           aria-controls={`${namesId} ${trackId}`}
           onClick={() => setExpanded((value) => !value)}

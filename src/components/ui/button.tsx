@@ -64,6 +64,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <button
         {...props}
+        type={props.type ?? 'button'}
         className={classes}
         ref={ref}
         disabled={props.disabled || loading}

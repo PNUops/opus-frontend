@@ -21,7 +21,6 @@ export const SubmissionDetailDrawer = ({ detail, onViewFeedbacks, onDownloadFile
         <SheetClose asChild>
           <Button
             variant="unstyled"
-            type="button"
             aria-label="닫기"
             className="hover:bg-whiteGray flex size-11 shrink-0 items-center justify-center rounded-md text-neutral-600"
           >
@@ -46,7 +45,6 @@ export const SubmissionDetailDrawer = ({ detail, onViewFeedbacks, onDownloadFile
               <Button
                 variant="unstyled"
                 key={file.fileId}
-                type="button"
                 onClick={() => onDownloadFile(file)}
                 className="hover:bg-whiteGray flex items-center gap-3 rounded-md py-2 text-left"
               >
@@ -66,7 +64,6 @@ export const SubmissionDetailDrawer = ({ detail, onViewFeedbacks, onDownloadFile
           </h4>
           <Button
             variant="unstyled"
-            type="button"
             onClick={onViewFeedbacks}
             className="border-mainBlue text-mainBlue rounded-md border px-3 py-1.5 text-sm font-medium hover:bg-blue-50"
           >

@@ -10,7 +10,6 @@ interface Props {
 
 const CompletedFieldButton = ({ label, value, onEdit }: Props) => (
   <Button
-    type="button"
     variant="unstyled"
     aria-label={`${label} ${value} 수정`}
     onClick={onEdit}

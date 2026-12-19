@@ -65,7 +65,6 @@ export const DateTimePicker = ({ label, prevDate, onChange }: DateTimePickerProp
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <AdminActionButton
-              type="button"
               variant="outline"
               aria-label={`${label} 날짜`}
               className="w-[150px] justify-between font-normal"

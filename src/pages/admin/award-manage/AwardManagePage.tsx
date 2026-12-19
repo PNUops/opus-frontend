@@ -17,7 +17,7 @@ const AwardManagePage = () => {
     <div className="flex w-full flex-col">
       <AdminHeader title="수상 관리" description="팀을 선택한 후 수상을 설정해 주세요." />
       <div className="h-[35px]" />
-      {isLoading && <Spinner className="h-8 w-8" />}
+      {isLoading && <Spinner size={32} />}
       {error && <p className="text-destructive text-sm">팀 목록을 불러오지 못했습니다. 다시 시도해 주세요.</p>}
       {teamList && teamList.length === 0 ? (
         <div className="bg-whiteGray rounded-md p-4 text-center text-neutral-600">아직 등록된 팀이 없어요.</div>

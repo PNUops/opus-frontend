@@ -28,7 +28,7 @@ const CampusNoticeHologram = ({ onExploreContests }: CampusNoticeHologramProps) 
         <div className="flex items-center gap-[9px]">
           <p className="m-0">부산대학교의 다양한 프로젝트를 함께 둘러볼까요?</p>
 
-          <Button variant="unstyled" type="button" onClick={onExploreContests} className={campusNewsButtonClass}>
+          <Button variant="unstyled" onClick={onExploreContests} className={campusNewsButtonClass}>
             네
           </Button>
         </div>
