@@ -99,18 +99,18 @@ const QuickActions = () => {
         {actions.map(({ id, title, description, button, icon: Icon }) => (
           <div
             key={id}
-            className={`border-lightGray flex min-h-24 flex-wrap items-center gap-3 rounded-lg border px-5 py-4 ${id === 'teams' ? 'bg-[#e8f2f7]' : 'bg-white'}`}
+            className="group border-lightGray hover:border-mainBlue/20 hover:bg-mainBlue/10 flex min-h-24 flex-wrap items-center gap-3 rounded-xl border bg-white px-5 py-4 transition-colors duration-300 ease-in-out motion-reduce:transition-none"
           >
-            <span className="flex size-[46px] shrink-0 items-center justify-center rounded-md bg-blue-50 text-neutral-600">
+            <span className="bg-whiteGray group-hover:bg-mainBlue/20 flex size-[46px] shrink-0 items-center justify-center rounded-[10px] text-gray-500 transition-colors duration-300 ease-in-out motion-reduce:transition-none">
               <Icon size={24} aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
-              <h3 className="font-semibold text-neutral-900">{title}</h3>
-              <p className="mt-1 text-sm text-neutral-600">{description}</p>
+              <h3 className="text-[17px] font-bold text-gray-900">{title}</h3>
+              <p className="mt-1 text-[13px] text-gray-500">{description}</p>
             </div>
             <AdminActionButton
-              variant={id === 'teams' ? 'default' : 'outline'}
-              className={id === 'teams' ? 'min-w-[138px]' : 'border-mainBlue text-mainBlue min-w-[138px]'}
+              variant="outline"
+              className="border-mainBlue text-mainBlue group-hover:bg-mainBlue hover:bg-mainBlue hover:not-focus-visible:border-mainBlue h-[42px] min-h-[42px] w-full min-w-[138px] rounded-lg [--button-accent:var(--color-mainBlue)] group-hover:text-white sm:w-auto"
               onClick={(event) => {
                 triggerRef.current = event.currentTarget;
                 setContest(null);
@@ -130,7 +130,7 @@ const QuickActions = () => {
         }}
       >
         {action && action !== 'teams' && !contest && (
-          <DialogContent appearance="admin" className="w-[480px]">
+          <DialogContent appearance="admin" className="w-[520px]">
             <div>
               <DialogTitle>{currentAction?.title}</DialogTitle>
               <p className="mt-2 text-sm text-neutral-600">작업할 대회를 선택해 주세요.</p>

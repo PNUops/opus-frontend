@@ -81,12 +81,12 @@ export const ContestSlots = () => {
           return (
             <div
               key={contest.contestId}
-              className="flex min-h-20 min-w-0 items-center gap-3 rounded-lg bg-[#e6f2f8] py-3 pr-2 pl-5"
+              className="bg-mainBlue/10 flex min-h-20 min-w-0 items-center gap-3 rounded-lg py-3 pr-2 pl-5"
             >
               <p className="min-w-0 flex-1 text-base leading-6 font-medium [overflow-wrap:anywhere] text-neutral-800">
                 {contest.contestName}
               </p>
-              <span className="bg-mainBlue shrink-0 rounded-full px-2 py-0.5 text-xs leading-5 font-medium text-white">
+              <span className="bg-mainBlue shrink-0 rounded-full px-2 text-sm leading-[22px] font-normal text-white">
                 진행 중
               </span>
               <Button

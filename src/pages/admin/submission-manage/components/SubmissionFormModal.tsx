@@ -107,7 +107,7 @@ export const SubmissionFormModal = ({
   return (
     <DialogContent
       appearance="admin"
-      className="w-[600px]"
+      className="!flex w-[600px] !flex-col !gap-0 !overflow-hidden !p-0 [&_[data-slot=dialog-title]]:!text-2xl [&_[data-slot=dialog-title]]:!leading-8 [&_[data-slot=dialog-title]]:!font-bold"
       closeDisabled={isPending}
       onEscapeKeyDown={(event) => {
         if (formatOpen) {
@@ -116,7 +116,7 @@ export const SubmissionFormModal = ({
         }
       }}
     >
-      <div className="flex flex-col gap-1">
+      <div className="flex shrink-0 flex-col gap-1 px-6 pt-6 pb-4">
         <DialogTitle className="text-xl font-semibold text-gray-900">
           {mode === 'create' ? '제출 항목 추가' : '제출 항목 수정'}
         </DialogTitle>
@@ -129,97 +129,99 @@ export const SubmissionFormModal = ({
         )}
       </div>
 
-      <fieldset disabled={isPending} className="flex min-w-0 flex-col gap-4">
-        <FormRow label="제출 항목 이름">
-          <Input
-            compact
-            aria-label="제출 항목 이름"
-            type="text"
-            value={values.name}
-            onChange={(e) => update('name', e.target.value)}
-            placeholder="제출 항목 이름"
-          />
-        </FormRow>
+      <div className="min-h-0 overflow-y-auto px-6">
+        <fieldset disabled={isPending} className="flex min-w-0 flex-col gap-4">
+          <FormRow label="제출 항목 이름">
+            <Input
+              compact
+              aria-label="제출 항목 이름"
+              type="text"
+              value={values.name}
+              onChange={(e) => update('name', e.target.value)}
+              placeholder="제출 항목 이름"
+            />
+          </FormRow>
 
-        <FormRow label="대상 분과">
-          <OptionSelect<string | number>
-            aria-label="대상 분과"
-            value={values.trackId ?? ALL_TRACKS}
-            options={[
-              { value: ALL_TRACKS, label: '전체' },
-              ...tracks.map((track) => ({ value: track.trackId, label: track.trackName })),
-            ]}
-            onChange={(v) => update('trackId', typeof v === 'number' ? v : null)}
-          />
-        </FormRow>
+          <FormRow label="대상 분과">
+            <OptionSelect<string | number>
+              aria-label="대상 분과"
+              value={values.trackId ?? ALL_TRACKS}
+              options={[
+                { value: ALL_TRACKS, label: '전체' },
+                ...tracks.map((track) => ({ value: track.trackId, label: track.trackName })),
+              ]}
+              onChange={(v) => update('trackId', typeof v === 'number' ? v : null)}
+            />
+          </FormRow>
 
-        <FormRow label="설명" align="start">
-          <TextArea
-            appearance="admin"
-            aria-label="설명"
-            value={values.description}
-            onChange={(e) => update('description', e.target.value)}
-            placeholder="제출 항목에 대한 설명을 입력해주세요."
-            rows={4}
-            className="w-full text-base sm:text-sm"
-          />
-        </FormRow>
+          <FormRow label="설명" align="start">
+            <TextArea
+              appearance="admin"
+              aria-label="설명"
+              value={values.description}
+              onChange={(e) => update('description', e.target.value)}
+              placeholder="제출 항목에 대한 설명을 입력해주세요."
+              rows={4}
+              className="w-full text-base sm:text-sm"
+            />
+          </FormRow>
 
-        <FormRow label="파일 형식" align="start">
-          <FileFormatSelect
-            value={values.fileFormats}
-            onChange={(v) => update('fileFormats', v)}
-            dropdown={!!contestName}
-            open={formatOpen}
-            onOpenChange={setFormatOpen}
-          />
-        </FormRow>
+          <FormRow label="파일 형식" align="start">
+            <FileFormatSelect
+              value={values.fileFormats}
+              onChange={(v) => update('fileFormats', v)}
+              dropdown={!!contestName}
+              open={formatOpen}
+              onOpenChange={setFormatOpen}
+            />
+          </FormRow>
 
-        <FormRow label="파일 크기">
-          <OptionSelect
-            aria-label="파일 크기"
-            value={values.maxFileSizeMb}
-            onChange={(v) => update('maxFileSizeMb', v)}
-            options={FILE_SIZE_OPTIONS}
-          />
-        </FormRow>
+          <FormRow label="파일 크기">
+            <OptionSelect
+              aria-label="파일 크기"
+              value={values.maxFileSizeMb}
+              onChange={(v) => update('maxFileSizeMb', v)}
+              options={FILE_SIZE_OPTIONS}
+            />
+          </FormRow>
 
-        <FormRow label="파일 수">
-          <NumberStepper value={values.maxFileCount} min={1} max={20} onChange={(v) => update('maxFileCount', v)} />
-        </FormRow>
+          <FormRow label="파일 수">
+            <NumberStepper value={values.maxFileCount} min={1} max={20} onChange={(v) => update('maxFileCount', v)} />
+          </FormRow>
 
-        <FormRow label="시작일시">
-          <SubmissionDateTimeField value={values.startAt} onChange={(v) => update('startAt', v)} />
-        </FormRow>
+          <FormRow label="시작일시">
+            <SubmissionDateTimeField value={values.startAt} onChange={(v) => update('startAt', v)} />
+          </FormRow>
 
-        <FormRow label="마감일시">
-          <SubmissionDateTimeField value={values.endAt} onChange={(v) => update('endAt', v)} />
-        </FormRow>
+          <FormRow label="마감일시">
+            <SubmissionDateTimeField value={values.endAt} onChange={(v) => update('endAt', v)} />
+          </FormRow>
 
-        <FormRow label="지각 제출 허용">
-          <div className="border-input flex w-full overflow-hidden rounded-md border">
-            <ToggleOption active={values.allowLateSubmission} onClick={() => update('allowLateSubmission', true)}>
-              허용
-            </ToggleOption>
-            <div className="bg-input w-px" />
-            <ToggleOption active={!values.allowLateSubmission} onClick={() => update('allowLateSubmission', false)}>
-              허용 안 함
-            </ToggleOption>
-          </div>
-        </FormRow>
+          <FormRow label="지각 제출 허용">
+            <div className="border-input flex w-full overflow-hidden rounded-md border">
+              <ToggleOption active={values.allowLateSubmission} onClick={() => update('allowLateSubmission', true)}>
+                허용
+              </ToggleOption>
+              <div className="bg-input w-px" />
+              <ToggleOption active={!values.allowLateSubmission} onClick={() => update('allowLateSubmission', false)}>
+                허용 안 함
+              </ToggleOption>
+            </div>
+          </FormRow>
 
-        <FormRow label={<VisibilityLabel />}>
-          <OptionSelect
-            aria-label="공개 범위"
-            value={values.visibility}
-            onChange={(v) => update('visibility', v)}
-            options={VISIBILITY_OPTIONS.map((value) => ({ value, label: VISIBILITY_LABEL[value] }))}
-          />
-        </FormRow>
-      </fieldset>
+          <FormRow label={<VisibilityLabel />}>
+            <OptionSelect
+              aria-label="공개 범위"
+              value={values.visibility}
+              onChange={(v) => update('visibility', v)}
+              options={VISIBILITY_OPTIONS.map((value) => ({ value, label: VISIBILITY_LABEL[value] }))}
+            />
+          </FormRow>
+        </fieldset>
 
-      <AdminFormError message={isError ? '저장에 실패했어요. 입력 내용을 확인하고 다시 시도해주세요.' : undefined} />
-      <div className="flex justify-end gap-3">
+        <AdminFormError message={isError ? '저장에 실패했어요. 입력 내용을 확인하고 다시 시도해주세요.' : undefined} />
+      </div>
+      <div className="flex shrink-0 justify-end gap-3 bg-white px-6 py-4">
         <DialogClose asChild>
           <AdminActionButton variant="outline" onClick={onClose} disabled={isPending}>
             취소
