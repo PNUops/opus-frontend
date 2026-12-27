@@ -90,7 +90,7 @@ test.describe('비동기 인증 메일 발송', () => {
 
     await code.fill('111111');
     await code.press('Enter');
-    await expect(status('이메일 인증 코드 만료 시간이 초과되었습니다.')).toContainText('재전송해 주세요.');
+    await expect(status('인증코드가 만료됐어요. 재전송을 눌러 새 코드를 받아 주세요.')).toBeVisible();
     await code.fill('123456');
 
     await page.clock.setFixedTime(start + 29_000);

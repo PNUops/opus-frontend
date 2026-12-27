@@ -129,7 +129,7 @@ const EmailBlock = ({
         onError: (err) => {
           const message = getApiErrorMessage(err, '이메일 인증에 실패했어요. 다시 시도해주세요.');
           if (getApiErrorStatus(err) === 400 && message === EXPIRED_CODE_MESSAGE) {
-            return toast(`${message} 메일이 오지 않으면 스팸함을 확인하거나 재전송해 주세요.`, 'error');
+            return toast('인증코드가 만료됐어요. 재전송을 눌러 새 코드를 받아 주세요.', 'error');
           }
           toast(message, 'error');
         },
