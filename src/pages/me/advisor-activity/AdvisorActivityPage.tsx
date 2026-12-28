@@ -3,7 +3,8 @@ import { useId, useMemo, useRef, useState } from 'react';
 import { useMutation, useMutationState, useQuery, useQueryClient } from '@tanstack/react-query';
 import { RefreshCw } from 'lucide-react';
 
-import { getAdvisorSubmissionFile, putAdvisorFeedback } from '@apis/advisor';
+import { putAdvisorFeedback } from '@apis/advisor';
+import { getFeedbackFileDownload, getSubmissionFileDownload } from '@apis/submission';
 import useAuth from '@hooks/useAuth';
 import { useToast } from '@hooks/useToast';
 import { advisorFeedbackOption, invalidateAdvisorActivityQueries } from '@queries/advisor';
@@ -320,9 +321,15 @@ const AdvisorActivityPage = () => {
       return;
     }
 
-    if (file.source === 'feedback') return;
     try {
-      const res = await getAdvisorSubmissionFile(contestId, file.submissionId, file.fileId);
+      let res;
+      if (file.source === 'feedback') {
+        if (!expandedTeamId || !selectedItemId || !file.feedbackId || file.submissionId !== selectedSubmissionId)
+          return;
+        res = await getFeedbackFileDownload(contestId, expandedTeamId, selectedItemId, file.feedbackId, file.fileId);
+      } else {
+        res = await getSubmissionFileDownload(contestId, file.submissionId, file.fileId);
+      }
       downloadBlob(res.data, file.fileName, res.headers['content-disposition']);
     } catch {
       toast('파일 다운로드에 실패했어요.', 'error');

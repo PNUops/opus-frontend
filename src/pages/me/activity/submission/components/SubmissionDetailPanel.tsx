@@ -1,3 +1,4 @@
+import { useUserStore } from '@stores/useUserStore';
 import { Skeleton } from '@components/ui/skeleton';
 import { ReactNode, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -39,6 +40,7 @@ interface SubmissionDetailPanelProps {
 }
 
 export const SubmissionDetailPanel = ({ contestId, teamId, item }: SubmissionDetailPanelProps) => {
+  const isAdmin = useUserStore((state) => state.user?.roles.includes('ROLE_관리자'));
   const toast = useToast();
   const queryClient = useQueryClient();
   const [uploadOpen, setUploadOpen] = useState(false);
@@ -165,7 +167,7 @@ export const SubmissionDetailPanel = ({ contestId, teamId, item }: SubmissionDet
 
         <div className="flex flex-col gap-2">
           <span className="text-midGray text-sm">제출 파일</span>
-          <FileChips files={files} onDownload={handleDownloadFile} />
+          <FileChips files={files} onDownload={isAdmin ? handleDownloadFile : undefined} />
         </div>
       </section>
 

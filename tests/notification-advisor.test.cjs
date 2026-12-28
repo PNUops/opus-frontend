@@ -327,6 +327,7 @@ function createAdvisor() {
     'lucide-react': {},
     './components/AdvisorContestSummary': { AdvisorContestSummary: 'summary' },
     './components/AdvisorProjectList': { AdvisorProjectList: 'projects' },
+    '@apis/submission': {},
     '@apis/advisor': {
       putAdvisorFeedback: (...args) => {
         ctx.saves.push(args);

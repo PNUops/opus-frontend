@@ -1,4 +1,4 @@
-import axios, { type AxiosResponse } from 'axios';
+import axios from 'axios';
 
 import type {
   AdvisorFeedbackDto,
@@ -75,14 +75,4 @@ export const putAdvisorFeedback = async (
     },
   );
   return res.data;
-};
-
-export const getAdvisorSubmissionFile = async (
-  contestId: number,
-  submissionId: number,
-  fileId: number,
-): Promise<AxiosResponse<Blob>> => {
-  return apiClient.get<Blob>(`/contests/${contestId}/submissions/${submissionId}/files/${fileId}`, {
-    responseType: 'blob',
-  });
 };
