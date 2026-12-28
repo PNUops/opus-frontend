@@ -2,6 +2,7 @@ import { http, HttpResponse } from 'msw';
 import { mockTeams, mockTeamDetail } from '../../../../../src/mocks/data/teams';
 
 export const handlers = [
+  http.patch('/api/teams/1', () => HttpResponse.json({ message: 'QA internal error' }, { status: 500 })),
   http.get('/api/contests/:id/teams', ({ params }) =>
     HttpResponse.json(params.id === '2' ? [] : mockTeams.slice(0, 2)),
   ),
