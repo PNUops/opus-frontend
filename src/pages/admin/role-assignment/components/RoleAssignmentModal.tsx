@@ -200,7 +200,7 @@ export const RoleAssignmentModal = ({ contestId, defaultRole, assignment, onClos
   const dialogTitle = isEditMode ? '담당 팀 수정' : '담당 팀 배정';
   const dialogDescription = isEditMode
     ? `${assignment?.name ?? ''}님의 담당 팀을 수정할 수 있어요.`
-    : `이메일로 ${roleLabel}의 담당 팀을 배정할 수 있어요.`;
+    : `이메일로 ${roleLabel}의 담당 팀을 배정할 수 있어요. 이미 배정된 담당자의 팀은 목록의 수정 버튼에서 변경해 주세요.`;
   const submitButtonText = isEditMode ? '수정' : '일괄 배정';
 
   return (
