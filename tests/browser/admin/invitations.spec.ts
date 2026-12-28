@@ -92,3 +92,15 @@ test('좁은 화면에서 발급·재발급 결과를 확인하고 초대를 취
     '/admin/contest/1/roles',
   );
 });
+
+test('R087 다른 계정으로 수락하면 초대 이메일로 다시 로그인할 수 있다', async ({ page, context, baseURL }) => {
+  await context.addCookies([
+    { name: 'access_token', value: mockSignInResponsesByEmail['admin@pusan.ac.kr'].token, url: baseURL! },
+  ]);
+  await page.goto('/invitations/mock-demo-1', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: '초대 수락', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('초대받은 이메일의 계정으로 다시 로그인');
+  await page.getByRole('button', { name: '초대받은 계정으로 다시 로그인' }).click();
+  await expect(page).toHaveURL('/signin');
+  await expect(page.getByText('초대받은 이메일의 계정으로 로그인해 주세요.')).toBeVisible();
+});
