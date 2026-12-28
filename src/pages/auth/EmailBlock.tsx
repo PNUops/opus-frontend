@@ -88,7 +88,7 @@ const EmailBlock = ({
         onSuccess: () => {
           setSentAt(Date.now());
           setAuthCode('');
-          toast(`${email}로 인증 메일을 전송했어요`, 'success');
+          toast(`${email}로 인증 메일 발송을 요청했어요. 받은편지함을 확인해 주세요.`, 'success');
         },
         onError: (err) => toast(getApiErrorMessage(err, '인증 메일 전송에 실패했어요. 다시 시도해주세요.'), 'error'),
       },
