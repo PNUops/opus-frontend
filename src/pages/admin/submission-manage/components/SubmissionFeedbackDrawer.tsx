@@ -66,7 +66,9 @@ const FeedbackItem = ({ feedback, onDownloadFile }: FeedbackItemProps) => {
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <div className="bg-lightGray h-8 w-8 shrink-0 rounded-full" />
-          <span className="text-darkGray text-sm font-semibold break-words">{feedback.memberName}</span>
+          <span className="text-darkGray text-sm font-semibold break-words">
+            {feedback.memberName || '이름 정보 없음'}
+          </span>
           <span className="bg-whiteGray rounded-md px-2 py-0.5 text-xs text-neutral-600">
             {getFeedbackRoleLabel(feedback.memberRoleType)}
           </span>

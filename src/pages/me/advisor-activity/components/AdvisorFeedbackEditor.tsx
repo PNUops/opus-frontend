@@ -70,6 +70,7 @@ export const AdvisorFeedbackEditor = ({
       </label>
       <textarea
         id={descriptionId}
+        maxLength={3000}
         value={value}
         disabled={isLoading || isSaving}
         onChange={(event) => onChange(event.target.value)}

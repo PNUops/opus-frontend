@@ -84,9 +84,9 @@ export interface SubmissionFeedbackResponseDto {
   /** 작성자 ID */
   memberId: number;
   /** 작성자 이름 */
-  memberName: string;
+  memberName: string | null;
   /** 작성자 역할 (예: 'ROLE_팀장', 'ROLE_팀원') */
-  memberRoleType: string;
+  memberRoleType: string | null;
   /** 피드백 본문 */
   description: string;
   /** 작성 시각 */

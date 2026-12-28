@@ -24,9 +24,14 @@ export const AdvisorFileList = ({ files, onDownload, onRemove }: AdvisorFileList
         >
           <Button
             variant="unstyled"
+            disabled={file.source === 'feedback'}
             onClick={() => onDownload(file)}
             title={file.fileName}
-            aria-label={`${file.fileName} 다운로드 (${formatFileSize(file.fileSize)})`}
+            aria-label={
+              file.source === 'feedback'
+                ? file.fileName
+                : `${file.fileName} 다운로드 (${formatFileSize(file.fileSize)})`
+            }
             className="flex min-h-11 min-w-0 items-center gap-2 rounded-md px-2.5 py-1.5 text-left"
           >
             <FileText size={16} aria-hidden className="text-midGray shrink-0" />
@@ -34,7 +39,7 @@ export const AdvisorFileList = ({ files, onDownload, onRemove }: AdvisorFileList
             <span className="shrink-0 text-xs leading-5 whitespace-nowrap text-neutral-400 tabular-nums">
               {formatFileSize(file.fileSize)}
             </span>
-            <Download size={14} aria-hidden className="text-midGray shrink-0" />
+            {file.source !== 'feedback' && <Download size={14} aria-hidden className="text-midGray shrink-0" />}
           </Button>
           {onRemove && (
             <Button

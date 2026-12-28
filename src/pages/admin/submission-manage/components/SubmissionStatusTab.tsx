@@ -13,7 +13,12 @@ import { useToast } from '@hooks/useToast';
 import { useContestIdOrRedirect } from '@hooks/useId';
 import { cn } from '@components/lib/utils';
 import { getFeedbackFileDownload, getSubmissionFileDownload, getSubmissionFilesDownload } from '@apis/submission';
-import { submissionDetailOption, submissionFeedbacksOption, submissionStatusesOption } from '@queries/submission';
+import {
+  mySubmissionsOption,
+  submissionDetailOption,
+  submissionFeedbacksOption,
+  submissionStatusesOption,
+} from '@queries/submission';
 import { downloadFromResponse } from '@utils/download';
 import { getApiErrorMessage } from '@utils/error';
 import {
@@ -64,8 +69,15 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
 
   // 제출 상세 조회 (상세보기 / 피드백 Drawer 공용)
   const { data: detailData } = useQuery(submissionDetailOption(contestId, detailTarget?.submissionId ?? 0));
-  const { data: feedbackDetailData } = useQuery(submissionDetailOption(contestId, feedbackTarget?.submissionId ?? 0));
-  const { data: feedbacks = [] } = useQuery(submissionFeedbacksOption(contestId, feedbackTarget?.submissionId ?? 0));
+  const { data: feedbackDetailData, isError: detailFailed } = useQuery(
+    submissionDetailOption(contestId, feedbackTarget?.submissionId ?? 0),
+  );
+  const teamItems = useQuery({
+    ...mySubmissionsOption(contestId, feedbackTarget?.teamId ?? 0),
+    enabled: !!feedbackTarget,
+  });
+  const itemId = teamItems.data?.find((item) => item.submissionId === feedbackTarget?.submissionId)?.submissionItemId;
+  const feedbackQuery = useQuery(submissionFeedbacksOption(contestId, feedbackTarget?.teamId ?? 0, itemId ?? 0));
 
   // 제출 파일 단건 다운로드
   const handleDownloadFile = async (submissionId: number, file: SubmissionFileResponseDto) => {
@@ -90,12 +102,13 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
 
   // 피드백 첨부파일 단건 다운로드
   const handleDownloadFeedbackFile = async (
-    submissionId: number,
+    teamId: number,
+    submissionItemId: number,
     feedbackId: number,
     file: SubmissionFileResponseDto,
   ) => {
     try {
-      const response = await getFeedbackFileDownload(contestId, submissionId, feedbackId, file.fileId);
+      const response = await getFeedbackFileDownload(contestId, teamId, submissionItemId, feedbackId, file.fileId);
       downloadFromResponse(response, file.fileName);
     } catch (error) {
       toast(getApiErrorMessage(error, '파일 다운로드에 실패했어요.'), 'error');
@@ -321,12 +334,14 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
       <Sheet open={feedbackTarget !== null} onOpenChange={(open) => !open && setFeedbackTarget(null)}>
         <SheetContent className="w-full gap-0 p-0 sm:max-w-md">
           {feedbackTarget &&
-            (feedbackDetailData ? (
+            (detailFailed || teamItems.isError || feedbackQuery.isError || (teamItems.isSuccess && !itemId) ? (
+              <p role="alert">피드백을 불러오지 못했어요.</p>
+            ) : feedbackDetailData && itemId && feedbackQuery.isSuccess ? (
               <SubmissionFeedbackDrawer
                 detail={feedbackDetailData}
-                feedbacks={feedbacks}
+                feedbacks={feedbackQuery.data ?? []}
                 onDownloadFile={(feedbackId, file) =>
-                  handleDownloadFeedbackFile(feedbackTarget.submissionId ?? 0, feedbackId, file)
+                  handleDownloadFeedbackFile(feedbackTarget.teamId, itemId, feedbackId, file)
                 }
               />
             ) : (
