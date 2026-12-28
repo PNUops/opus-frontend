@@ -33,13 +33,18 @@ test('잘못된 비밀번호 오류를 확인한 뒤 다시 입력해 로그인�
   await page.getByRole('button', { name: '프로필 메뉴 열기', exact: true }).click();
   await expect(page.getByRole('menuitem', { name: '로그아웃', exact: true })).toBeVisible();
   await expect(page.getByRole('menuitem', { name: '지도 활동', exact: true })).toHaveCount(0);
+
+  await page.goto('/admin/contest/1/projects');
+  await expect(page).toHaveURL('/');
 });
 
 test('새 테스트는 이전 로그인과 온보딩 확인 상태를 공유하지 않는다', async ({ page, context }) => {
   await expect(page.getByRole('button', { name: '로그인', exact: true })).toBeVisible();
   expect((await context.cookies()).filter((cookie) => cookie.name === 'access_token')).toEqual([]);
   await page.goto('/admin');
-  await expect(page.getByText('관리자 권한이 없습니다.', { exact: true })).toBeVisible();
+  await expect(page).toHaveURL('/');
+  await page.goBack();
+  await expect(page).toHaveURL('/signin');
 });
 
 test('교수 계정으로 로그인하면 지도 활동 메뉴를 사용할 수 있다', async ({ page }) => {
