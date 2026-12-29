@@ -5,10 +5,12 @@ import { Sheet, SheetClose, SheetTrigger } from '@components/ui/sheet';
 import { BottomSheetContent } from '@components/ui/bottom-sheet';
 import { OptionSelect, type SelectOptions } from '@components/ui/select';
 import { Button } from '@components/ui/button';
+import { AdminFilterSelect } from './AdminFilterSelect';
 
 interface FilterField {
   id: string;
   label: string;
+  ariaLabel?: string;
   value: string;
   options: SelectOptions<string>;
   onChange: (value: string) => void;
@@ -24,7 +26,7 @@ export const AdminMobileFilters = ({
   title: string;
   fields: readonly FilterField[];
   onReset: () => void;
-  children: ReactNode;
+  children?: ReactNode;
 }) => {
   const isMobile = useMediaQuery('(max-width: 639px)');
   const [open, setOpen] = useState(false);
@@ -38,7 +40,20 @@ export const AdminMobileFilters = ({
       setOpenField(null);
     }
   }, [isMobile]);
-  if (!isMobile) return children;
+  if (!isMobile)
+    return (
+      children ??
+      fields.map((field) => (
+        <AdminFilterSelect
+          key={field.id}
+          aria-label={field.ariaLabel}
+          className="max-w-64"
+          value={field.value}
+          options={field.options}
+          onChange={field.onChange}
+        />
+      ))
+    );
 
   return (
     <Sheet

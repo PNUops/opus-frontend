@@ -1,12 +1,12 @@
+import { Skeleton } from '@components/ui/skeleton';
 import Input from '@components/Input';
 import { AdminResponsiveList } from '@components/admin/AdminResponsiveList';
 import { AdminMobileFilters } from '@components/admin/AdminMobileFilters';
 import { ReactNode, useMemo, useState } from 'react';
-import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { Download, Eye, MessageSquare, RefreshCw, Search } from 'lucide-react';
 import type { SubmissionFileResponseDto, SubmissionStatus, SubmissionStatusResponseDto } from '@dto/submissionDto';
 
-import { AdminFilterSelect } from '@components/admin/AdminFilterSelect';
 import Pagination from '@components/Pagination';
 import { Sheet, SheetContent, SheetTitle } from '@components/ui/sheet';
 import { useToast } from '@hooks/useToast';
@@ -36,6 +36,7 @@ import { SubmissionFeedbackDrawer } from './SubmissionFeedbackDrawer';
 import { Button } from '@components/ui/button';
 
 const PAGE_SIZE = 10;
+const emptySubmissions: SubmissionStatusResponseDto[] = [];
 
 const matchesStatus = (status: SubmissionStatus, filter: SubmissionStatusFilter) => {
   if (filter === 'COMPLETED') return isCompletedSubmission(status);
@@ -65,10 +66,15 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
   const [feedbackTarget, setFeedbackTarget] = useState<SubmissionStatusResponseDto | null>(null);
 
   // 제출 현황 전체 목록 (필터·페이지네이션은 아래 State에서 처리)
-  const { data: submissions } = useSuspenseQuery(submissionStatusesOption(contestId));
+  const { data: submissions = emptySubmissions, isPending } = useQuery({
+    ...submissionStatusesOption(contestId),
+    throwOnError: (_error, query) => query.state.data === undefined,
+  });
 
   // 제출 상세 조회 (상세보기 / 피드백 Drawer 공용)
-  const { data: detailData } = useQuery(submissionDetailOption(contestId, detailTarget?.submissionId ?? 0));
+  const { data: detailData, isError: detailError } = useQuery(
+    submissionDetailOption(contestId, detailTarget?.submissionId ?? 0),
+  );
   const { data: feedbackDetailData, isError: detailFailed } = useQuery(
     submissionDetailOption(contestId, feedbackTarget?.submissionId ?? 0),
   );
@@ -166,66 +172,16 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
 
   return (
     <div className="flex flex-col gap-5">
-      <SubmissionStatusSummary submissions={submissions} value={statusFilter} onChange={handleStatusChange} />
+      <SubmissionStatusSummary
+        loading={isPending}
+        submissions={submissions}
+        value={statusFilter}
+        onChange={handleStatusChange}
+      />
 
       {/* 필터 */}
       <div className="flex flex-wrap items-center gap-2">
-        <AdminMobileFilters
-          title="제출 현황 필터"
-          onReset={handleReset}
-          fields={[
-            {
-              id: 'type',
-              label: '제출 항목',
-              value: typeFilter,
-              options: typeOptions,
-              onChange: (value) => {
-                setTypeFilter(value);
-                resetToFirstPage();
-              },
-            },
-            {
-              id: 'status',
-              label: '제출 상태',
-              value: statusFilter,
-              options: SUBMISSION_STATUS_FILTER_OPTIONS,
-              onChange: (value) => handleStatusChange(value as SubmissionStatusFilter),
-            },
-            {
-              id: 'track',
-              label: '분과',
-              value: trackFilter,
-              options: trackOptions,
-              onChange: (value) => {
-                setTrackFilter(value);
-                resetToFirstPage();
-              },
-            },
-          ]}
-        >
-          <AdminFilterSelect
-            value={typeFilter}
-            options={typeOptions}
-            onChange={(v) => {
-              setTypeFilter(v);
-              resetToFirstPage();
-            }}
-          />
-          <AdminFilterSelect<SubmissionStatusFilter>
-            value={statusFilter}
-            options={SUBMISSION_STATUS_FILTER_OPTIONS}
-            onChange={handleStatusChange}
-          />
-          <AdminFilterSelect
-            value={trackFilter}
-            options={trackOptions}
-            onChange={(v) => {
-              setTrackFilter(v);
-              resetToFirstPage();
-            }}
-          />
-        </AdminMobileFilters>
-        <div className="relative min-w-0 flex-1">
+        <div className="relative min-w-0 flex-1 sm:min-w-40">
           <Search size={16} className="text-midGray absolute top-1/2 left-3 -translate-y-1/2" />
           <Input
             compact
@@ -240,6 +196,39 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
             className="w-full pl-9 text-sm"
           />
         </div>
+        <AdminMobileFilters
+          title="제출 현황 필터"
+          onReset={handleReset}
+          fields={[
+            {
+              id: 'status',
+              label: '제출 상태',
+              value: statusFilter,
+              options: SUBMISSION_STATUS_FILTER_OPTIONS,
+              onChange: (value) => handleStatusChange(value as SubmissionStatusFilter),
+            },
+            {
+              id: 'type',
+              label: '제출 항목',
+              value: typeFilter,
+              options: typeOptions,
+              onChange: (value) => {
+                setTypeFilter(value);
+                resetToFirstPage();
+              },
+            },
+            {
+              id: 'track',
+              label: '분과',
+              value: trackFilter,
+              options: trackOptions,
+              onChange: (value) => {
+                setTrackFilter(value);
+                resetToFirstPage();
+              },
+            },
+          ]}
+        />
         <Button
           variant="unstyled"
           onClick={handleReset}
@@ -250,72 +239,72 @@ export const SubmissionStatusTab = ({ initialTypeFilter = '' }: SubmissionStatus
         </Button>
       </div>
 
-      {/* 리스트 */}
-      <AdminResponsiveList
-        label="제출 현황 목록"
-        items={pagedRows}
-        getKey={(submission) => `${submission.teamId}-${submission.submissionItemName}`}
-        primaryKey="team"
-        emptyText="제출 현황이 없어요."
-        tableClassName="min-w-[900px]"
-        columns={[
-          { key: 'team', label: '팀 이름', render: (submission) => submission.teamName },
-          { key: 'track', label: '분과', render: (submission) => submission.trackName },
-          { key: 'item', label: '제출 항목', render: (submission) => submission.submissionItemName },
-          {
-            key: 'status',
-            label: '제출 상태',
-            render: (submission) => <SubmissionStatusBadge status={submission.status} />,
-          },
-          {
-            key: 'first',
-            label: '최초 제출일시',
-            render: (submission) => formatDateTime(submission.firstSubmittedAt),
-            className: 'whitespace-nowrap',
-          },
-          {
-            key: 'last',
-            label: '최근 수정일시',
-            render: (submission) => formatDateTime(submission.lastModifiedAt),
-            className: 'whitespace-nowrap',
-          },
-        ]}
-        actions={(submission) => (
-          <>
-            <ActionIconButton
-              label="상세보기"
-              icon={<Eye size={16} />}
-              disabled={submission.submissionId === null}
-              onClick={() => setDetailTarget(submission)}
-            />
-            <ActionIconButton
-              label="피드백"
-              icon={<MessageSquare size={16} />}
-              disabled={submission.submissionId === null}
-              onClick={() => setFeedbackTarget(submission)}
-            />
-            <ActionIconButton
-              label="다운로드"
-              variant="solid"
-              icon={<Download size={16} />}
-              disabled={submission.submissionId === null}
-              onClick={() => handleDownloadSubmission(submission)}
-            />
-          </>
-        )}
-      />
+      <div className="flex min-w-0 flex-col gap-6">
+        <AdminResponsiveList
+          label="제출 현황 목록"
+          loading={isPending}
+          items={pagedRows}
+          getKey={(submission) => `${submission.teamId}-${submission.submissionItemName}`}
+          primaryKey="team"
+          emptyText="제출 현황이 없어요."
+          tableClassName="min-w-[900px]"
+          columns={[
+            { key: 'team', label: '팀 이름', render: (submission) => submission.teamName },
+            { key: 'track', label: '분과', render: (submission) => submission.trackName },
+            { key: 'item', label: '제출 항목', render: (submission) => submission.submissionItemName },
+            {
+              key: 'status',
+              label: '제출 상태',
+              render: (submission) => <SubmissionStatusBadge status={submission.status} />,
+            },
+            {
+              key: 'first',
+              label: '최초 제출일시',
+              render: (submission) => formatDateTime(submission.firstSubmittedAt),
+              className: 'whitespace-nowrap',
+            },
+            {
+              key: 'last',
+              label: '최근 수정일시',
+              render: (submission) => formatDateTime(submission.lastModifiedAt),
+              className: 'whitespace-nowrap',
+            },
+          ]}
+          actions={(submission) => (
+            <>
+              <ActionIconButton
+                label="상세보기"
+                icon={<Eye size={16} />}
+                disabled={submission.submissionId === null}
+                onClick={() => setDetailTarget(submission)}
+              />
+              <ActionIconButton
+                label="피드백"
+                icon={<MessageSquare size={16} />}
+                disabled={submission.submissionId === null}
+                onClick={() => setFeedbackTarget(submission)}
+              />
+              <ActionIconButton
+                label="다운로드"
+                variant="solid"
+                icon={<Download size={16} />}
+                disabled={submission.submissionId === null}
+                onClick={() => handleDownloadSubmission(submission)}
+              />
+            </>
+          )}
+        />
 
-      {/* 하단 */}
-      <div className="flex items-center justify-between">
-        <p className="shrink-0 text-sm text-neutral-600">전체 {filtered.length.toLocaleString()}건</p>
-        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} />
+        {!isPending && <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} />}
       </div>
 
       {/* 상세보기 Drawer */}
       <Sheet open={detailTarget !== null} onOpenChange={(open) => !open && setDetailTarget(null)}>
         <SheetContent className="w-full gap-0 p-0 sm:max-w-md">
           {detailTarget &&
-            (detailData ? (
+            (detailError ? (
+              <p role="alert">제출 상세를 불러오지 못했어요.</p>
+            ) : detailData ? (
               <SubmissionDetailDrawer
                 detail={detailData}
                 onViewFeedbacks={() => {
@@ -366,7 +355,12 @@ const DrawerLoading = () => (
     <div className="border-lightGray flex items-center gap-2 border-b px-5 py-4">
       <SheetTitle className="text-base font-semibold">불러오는 중...</SheetTitle>
     </div>
-    <div className="flex flex-1 items-center justify-center text-sm text-neutral-600">제출 정보를 불러오고 있어요.</div>
+    <div role="status" className="grid grid-cols-2 gap-4 p-5">
+      <span className="sr-only">제출 정보를 불러오고 있어요.</span>
+      {[1, 2, 3, 4, 5, 6].map((cell) => (
+        <Skeleton key={cell} className="h-4 w-full max-w-24" />
+      ))}
+    </div>
   </div>
 );
 

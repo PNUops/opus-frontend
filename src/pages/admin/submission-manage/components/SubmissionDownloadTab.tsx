@@ -1,7 +1,7 @@
 import { AdminResponsiveList } from '@components/admin/AdminResponsiveList';
 import { AdminMobileFilters } from '@components/admin/AdminMobileFilters';
 import { useMemo, useState } from 'react';
-import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { Download, RefreshCw } from 'lucide-react';
 
 import { AdminActionButton } from '@components/admin';
@@ -16,6 +16,7 @@ import { getApiErrorMessage } from '@utils/error';
 import type { SubmissionArchiveResponseDto, SubmissionDownloadTargetDto } from '@dto/submissionDto';
 import { Button } from '@components/ui/button';
 
+const emptyArchives: SubmissionArchiveResponseDto[] = [];
 const rowKey = (archive: SubmissionArchiveResponseDto) => `${archive.submissionTypeId}-${archive.trackId}`;
 
 /** bytes → 사람이 읽기 쉬운 용량 (MB/GB) */
@@ -43,8 +44,11 @@ export const SubmissionDownloadTab = () => {
   const [trackFilter, setTrackFilter] = useState('');
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
 
-  const { data } = useSuspenseQuery(submissionDownloadsOption(contestId));
-  const archives = data.targets;
+  const { data, isPending } = useQuery({
+    ...submissionDownloadsOption(contestId),
+    throwOnError: (_error, query) => query.state.data === undefined,
+  });
+  const archives = data?.targets ?? emptyArchives;
 
   const downloadMutation = useMutation({
     mutationFn: (targets: SubmissionDownloadTargetDto[]) => postSubmissionDownloads(contestId, targets),
@@ -175,6 +179,7 @@ export const SubmissionDownloadTab = () => {
       </Checkbox>
       <AdminResponsiveList
         label="제출 파일 다운로드 목록"
+        loading={isPending}
         items={filteredArchives}
         getKey={rowKey}
         primaryKey="name"

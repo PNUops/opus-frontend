@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
 import { AlignJustify, CircleCheck, Clock } from 'lucide-react';
-import { Button } from '@components/ui/button';
-import { cn } from '@components/lib/utils';
+import { SummaryFilterCard } from '@components/ui/summary-filter-card';
 import { isCompletedSubmission, isMissingSubmission, type SubmissionStatusFilter } from '@constants/submission';
 import type { SubmissionStatusResponseDto } from '@dto/submissionDto';
 
 interface Props {
+  loading: boolean;
   submissions: SubmissionStatusResponseDto[];
   value: SubmissionStatusFilter;
   onChange: (value: SubmissionStatusFilter) => void;
@@ -31,7 +31,7 @@ const summarize = (submissions: SubmissionStatusResponseDto[]) => {
   return { submitted, late, missing, teamCount: teams.size, missingTeamCount: missingTeams.size };
 };
 
-export const SubmissionStatusSummary = ({ submissions, value, onChange }: Props) => {
+export const SubmissionStatusSummary = ({ submissions, value, onChange, loading }: Props) => {
   const stats = useMemo(() => summarize(submissions), [submissions]);
   const selected = isMissingSubmission(value) ? 'MISSING' : value;
   const cards = [
@@ -41,7 +41,7 @@ export const SubmissionStatusSummary = ({ submissions, value, onChange }: Props)
       count: submissions.length,
       description: `대상 ${stats.teamCount.toLocaleString()}팀`,
       icon: AlignJustify,
-      iconClass: 'bg-blue-50 text-mainBlue',
+      tone: 'blue',
     },
     {
       filter: 'SUBMITTED',
@@ -49,7 +49,7 @@ export const SubmissionStatusSummary = ({ submissions, value, onChange }: Props)
       count: stats.submitted,
       description: '마감 시각까지 제출',
       icon: CircleCheck,
-      iconClass: 'bg-subGreen text-mainGreen',
+      tone: 'green',
     },
     {
       filter: 'LATE',
@@ -57,7 +57,7 @@ export const SubmissionStatusSummary = ({ submissions, value, onChange }: Props)
       count: stats.late,
       description: '마감 시각 이후 제출',
       icon: Clock,
-      iconClass: 'bg-blue-50 text-mainBlue',
+      tone: 'blue',
     },
     {
       filter: 'MISSING',
@@ -65,7 +65,7 @@ export const SubmissionStatusSummary = ({ submissions, value, onChange }: Props)
       count: stats.missing,
       description: `미제출 항목이 있는 팀 ${stats.missingTeamCount.toLocaleString()}팀`,
       icon: Clock,
-      iconClass: 'bg-yellow-50 text-yellow-700',
+      tone: 'amber',
     },
   ] as const;
 
@@ -76,21 +76,15 @@ export const SubmissionStatusSummary = ({ submissions, value, onChange }: Props)
         <p className="text-xs text-neutral-600">아래 필터는 목록에만 적용</p>
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {cards.map(({ filter, label, count, description, icon: Icon, iconClass }) => (
-          <Button
+        {cards.map(({ filter, ...card }) => (
+          <SummaryFilterCard
             key={filter}
-            variant="ghost"
-            aria-pressed={selected === filter || (selected === 'COMPLETED' && isCompletedSubmission(filter))}
+            {...card}
+            loading={loading}
+            description={loading ? undefined : card.description}
+            selected={selected === filter || (selected === 'COMPLETED' && isCompletedSubmission(filter))}
             onClick={() => onChange(filter)}
-            className="border-lightGray hover:border-mainBlue/50 aria-pressed:border-mainBlue grid h-auto min-w-0 grid-cols-[1fr_auto] justify-items-start gap-1 rounded-xl border p-3 text-left break-keep whitespace-normal hover:bg-blue-50/50 aria-pressed:bg-blue-50 sm:p-4"
-          >
-            <span className="col-span-2 text-neutral-600">{label}</span>
-            <span className="text-darkGray text-xl font-bold sm:text-2xl">{count.toLocaleString()}건</span>
-            <span className={cn('flex size-7 items-center justify-center rounded-full sm:size-9', iconClass)}>
-              <Icon aria-hidden />
-            </span>
-            <span className="col-span-2 text-xs text-neutral-600">{description}</span>
-          </Button>
+          />
         ))}
       </div>
     </section>

@@ -1,6 +1,9 @@
 import { AdminResponsiveList } from '@components/admin/AdminResponsiveList';
+import { TableSizing, ColumnHeader, resizableTableClass } from '@components/ui/table-sizing';
+import { Skeleton } from '@components/ui/skeleton';
+import { Eye } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 
 import {
@@ -56,15 +59,27 @@ interface SubmissionSettingTabProps {
   onViewStatus: (submissionItemName: string) => void;
 }
 
+const minimum = { status: 84, name: 100, track: 84, start: 144, end: 144, late: 112, visibility: 96 };
+const fixedWidth = 96; // 작업 열
+const getDefaults = (available: number) => {
+  const widths = { status: 96, track: 120, start: 152, end: 152, late: 120, visibility: 104 };
+  const name = available - fixedWidth - Object.values(widths).reduce((sum, width) => sum + width, 0);
+  return { ...widths, name };
+};
+
 export const SubmissionSettingTab = ({ onViewStatus }: SubmissionSettingTabProps) => {
   const toast = useToast();
   const contestId = useContestIdOrRedirect();
   const queryClient = useQueryClient();
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('');
   const [modalState, setModalState] = useState<ModalState>(null);
+  const [menuId, setMenuId] = useState<number | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<SubmissionItemResponseDto | null>(null);
 
-  const { data: submissions } = useSuspenseQuery(submissionItemsOption(contestId));
+  const { data: submissions, isPending } = useQuery({
+    ...submissionItemsOption(contestId),
+    throwOnError: (_error, query) => query.state.data === undefined,
+  });
 
   // 대상 분과 선택용 분과 목록
   const { data: tracks = [] } = useQuery({
@@ -75,7 +90,7 @@ export const SubmissionSettingTab = ({ onViewStatus }: SubmissionSettingTabProps
 
   // 수정 모드일 때 기존 설정값 조회 (모달 초기값)
   const editItemId = modalState?.mode === 'edit' ? modalState.item.contestSubmissionItemId : 0;
-  const { data: editSetting } = useQuery(submissionItemSettingOption(contestId, editItemId));
+  const { data: editSetting, isError: editFailed } = useQuery(submissionItemSettingOption(contestId, editItemId));
 
   const invalidateList = () => queryClient.invalidateQueries({ queryKey: submissionItemsOption(contestId).queryKey });
 
@@ -113,7 +128,8 @@ export const SubmissionSettingTab = ({ onViewStatus }: SubmissionSettingTabProps
   });
 
   const filteredSubmissions = useMemo(
-    () => (statusFilter === '' ? submissions : submissions.filter((item) => item.operationStatus === statusFilter)),
+    () =>
+      (statusFilter === '' ? submissions : submissions?.filter((item) => item.operationStatus === statusFilter)) ?? [],
     [submissions, statusFilter],
   );
 
@@ -154,60 +170,102 @@ export const SubmissionSettingTab = ({ onViewStatus }: SubmissionSettingTabProps
         </AdminActionButton>
       </div>
 
-      <AdminResponsiveList
-        label="제출 항목 설정 목록"
-        items={filteredSubmissions}
-        getKey={(submission) => submission.contestSubmissionItemId}
-        primaryKey="name"
-        emptyText="등록된 제출 항목이 없어요."
-        columns={[
-          {
-            key: 'status',
-            label: '운영 상태',
-            render: (submission) => <OperationStatusBadge status={submission.operationStatus} />,
-          },
-          { key: 'name', label: '제출 항목', render: (submission) => submission.name },
-          { key: 'track', label: '분과', render: (submission) => submission.trackName ?? '전체' },
-          {
-            key: 'start',
-            label: '시작일시',
-            render: (submission) => formatDateTime(submission.startAt),
-            className: 'whitespace-nowrap',
-          },
-          {
-            key: 'end',
-            label: '마감일시',
-            render: (submission) => formatDateTime(submission.endAt),
-            className: 'whitespace-nowrap',
-          },
-          {
-            key: 'late',
-            label: '지각 제출 허용',
-            render: (submission) => <AllowLateBadge allowLate={submission.allowLateSubmission} />,
-          },
-          { key: 'visibility', label: '공개 범위', render: (submission) => VISIBILITY_LABEL[submission.visibility] },
-        ]}
-        actions={(submission) => (
-          <>
-            <Button
-              variant="unstyled"
-              onClick={() => onViewStatus(submission.name)}
-              className="border-mainBlue text-mainBlue min-h-11 rounded-md border px-3 py-2 text-xs font-medium whitespace-nowrap hover:bg-blue-50"
+      <TableSizing minWidth={960} fixedWidth={fixedWidth} minimum={minimum} getDefaults={getDefaults}>
+        <AdminResponsiveList
+          label="제출 항목 설정 목록"
+          items={filteredSubmissions}
+          getKey={(submission) => submission.contestSubmissionItemId}
+          primaryKey="name"
+          loading={isPending}
+          compactLayout="table"
+          pinActions="always"
+          tableClassName={resizableTableClass}
+          emptyText="등록된 제출 항목이 없어요."
+          columns={[
+            {
+              key: 'status',
+              label: '운영 상태',
+              header: <ColumnHeader column="status" label="운영 상태" />,
+              className: 'lg:w-(--col-status) whitespace-nowrap',
+              render: (submission) => <OperationStatusBadge status={submission.operationStatus} />,
+            },
+            {
+              key: 'name',
+              label: '제출 항목',
+              header: <ColumnHeader column="name" label="제출 항목" />,
+              className: 'lg:w-(--col-name) lg:[overflow-wrap:anywhere] lg:break-keep',
+              render: (submission) => submission.name,
+            },
+            {
+              key: 'track',
+              label: '분과',
+              header: <ColumnHeader column="track" label="분과" />,
+              className: 'lg:w-(--col-track) lg:[overflow-wrap:anywhere] lg:break-keep',
+              render: (submission) => submission.trackName ?? '전체',
+            },
+            {
+              key: 'start',
+              label: '시작일시',
+              header: <ColumnHeader column="start" label="시작일시" />,
+              className: 'lg:w-(--col-start) whitespace-nowrap',
+              render: (submission) => formatDateTime(submission.startAt),
+            },
+            {
+              key: 'end',
+              label: '마감일시',
+              header: <ColumnHeader column="end" label="마감일시" />,
+              className: 'lg:w-(--col-end) whitespace-nowrap',
+              render: (submission) => formatDateTime(submission.endAt),
+            },
+            {
+              key: 'late',
+              label: '지각 제출 허용',
+              header: <ColumnHeader column="late" label="지각 제출 허용" />,
+              className: 'lg:w-(--col-late) whitespace-nowrap',
+              render: (submission) => <AllowLateBadge allowLate={submission.allowLateSubmission} />,
+            },
+            {
+              key: 'visibility',
+              label: '공개 범위',
+              header: <ColumnHeader column="visibility" label="공개 범위" />,
+              className: 'lg:w-(--col-visibility) whitespace-nowrap',
+              render: (submission) => VISIBILITY_LABEL[submission.visibility],
+            },
+          ]}
+          actions={(submission) => (
+            <AdminPopoverMenu
+              label={`${submission.name} 작업`}
+              open={menuId === submission.contestSubmissionItemId}
+              onOpenChange={(open) => setMenuId(open ? submission.contestSubmissionItemId : null)}
             >
-              제출 현황 보기
-            </Button>
-            <AdminPopoverMenu>
-              <AdminPopoverEditButton onEdit={() => handleEdit(submission)} />
+              <Button
+                variant="ghost"
+                className="min-h-11 justify-start"
+                onClick={() => {
+                  setMenuId(null);
+                  onViewStatus(submission.name);
+                }}
+              >
+                <Eye aria-hidden />
+                제출 현황 보기
+              </Button>
+              <AdminPopoverEditButton
+                onEdit={() => {
+                  setMenuId(null);
+                  handleEdit(submission);
+                }}
+              />
               <AdminPopoverDeleteButton
                 onDelete={() => {
+                  setMenuId(null);
                   deleteMutation.reset();
                   setDeleteTarget(submission);
                 }}
               />
             </AdminPopoverMenu>
-          </>
-        )}
-      />
+          )}
+        />
+      </TableSizing>
 
       <p className="text-xs text-neutral-600">제출 항목이 설정된 최신 순서대로 표시됩니다.</p>
 
@@ -233,7 +291,7 @@ export const SubmissionSettingTab = ({ onViewStatus }: SubmissionSettingTabProps
               onClose={() => setModalState(null)}
             />
           ) : (
-            <FormModalLoading />
+            <FormModalState failed={editFailed} />
           ))}
       </Dialog>
 
@@ -251,9 +309,18 @@ export const SubmissionSettingTab = ({ onViewStatus }: SubmissionSettingTabProps
   );
 };
 
-const FormModalLoading = () => (
+const FormModalState = ({ failed }: { failed: boolean }) => (
   <DialogContent appearance="admin" className="w-[600px] max-w-[92vw] items-stretch gap-5">
     <DialogTitle className="text-xl font-bold text-gray-900">제출 항목 수정</DialogTitle>
-    <p className="py-10 text-center text-sm text-neutral-600">설정값을 불러오고 있어요.</p>
+    {failed ? (
+      <p role="alert">설정값을 불러오지 못했어요. 창을 닫고 다시 시도해 주세요.</p>
+    ) : (
+      <div role="status" className="grid grid-cols-2 gap-4">
+        <span className="sr-only">설정값을 불러오고 있어요.</span>
+        {[1, 2, 3, 4].map((cell) => (
+          <Skeleton key={cell} className="h-4 w-full max-w-24" />
+        ))}
+      </div>
+    )}
   </DialogContent>
 );
