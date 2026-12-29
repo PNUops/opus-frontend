@@ -3,6 +3,108 @@ import { expectMswReady } from '../support/ready';
 import { decodeJwt } from 'jose';
 import { mockSignInResponsesByEmail } from '../../../src/mocks/data/sign-in';
 test.use({ mockModules: ['admin/sidebar', 'admin/invitations'] });
+
+test('작업 버튼 그룹은 헤더 중앙에 놓이고 모바일 상태 필터는 집계 카드와 동기화된다', async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await context.addCookies([
+    { name: 'access_token', value: mockSignInResponsesByEmail['admin@pusan.ac.kr'].token, url: baseURL! },
+  ]);
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto('/admin/invitations');
+  const table = page.getByRole('table', { name: '외부멘토 초대 목록' });
+  await expect(table.getByRole('button', { name: '재발급' })).toHaveCount(2, { timeout: 30_000 });
+  const offsets = await table.evaluate((element: HTMLTableElement) => {
+    const header = element.tHead!.rows[0].cells;
+    const bounds = header[header.length - 1].getBoundingClientRect();
+    return Array.from(element.tBodies[0].rows).flatMap((row) => {
+      const buttons = row.cells[row.cells.length - 1].querySelectorAll('button');
+      if (!buttons.length) return [];
+      const left = buttons[0].getBoundingClientRect().left;
+      const right = buttons[buttons.length - 1].getBoundingClientRect().right;
+      return [Math.abs((left + right - bounds.left - bounds.right) / 2)];
+    });
+  });
+  expect(offsets).toHaveLength(2);
+  expect(Math.max(...offsets)).toBeLessThanOrEqual(1);
+
+  await page.setViewportSize({ width: 350, height: 740 });
+  const summary = page.getByRole('region', { name: /대회의 초대 현황/ });
+  await summary.getByRole('button', { name: /수락 완료/ }).click();
+  await page.getByRole('button', { name: /필터/ }).click();
+  const sheet = page.getByRole('dialog', { name: '초대 목록 필터' });
+  await expect(sheet.getByRole('combobox', { name: '초대 상태' })).toHaveText('수락 완료');
+  await sheet.getByRole('button', { name: '초기화' }).click();
+  await sheet.getByRole('button', { name: '결과 보기' }).click();
+  await expect(summary.getByRole('button', { name: /전체\s*4건/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('list', { name: '외부멘토 초대 목록' }).getByRole('listitem')).toHaveCount(4);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(350);
+});
+
+test.describe('대회 필터 전환', () => {
+  test.use({ mockModules: ['admin/sidebar', 'admin/invitation-contest-loading'] });
+
+  test('목록 응답을 기다릴 때 각 셀은 스켈레톤이고 응답 후 해당 초대를 열 수 있다', async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    await context.addCookies([
+      { name: 'access_token', value: mockSignInResponsesByEmail['admin@pusan.ac.kr'].token, url: baseURL! },
+    ]);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/admin/invitations');
+    const summary = page.getByRole('region', { name: /대회의 초대 현황/ });
+    const results = page.getByRole('region', { name: '초대 검색 결과' });
+    const rows = results.locator('tbody tr');
+    await expect(results).toBeVisible({ timeout: 30_000 });
+    await expect(rows).toHaveCount(4);
+    await expect(results.getByRole('button', { name: '취소', exact: true })).toBeVisible();
+    await expect(summary.getByRole('button', { name: /전체\s*4건/ })).toBeVisible();
+
+    await page.getByRole('combobox', { name: '초대 현황을 볼 대회' }).click();
+    await page.getByRole('option', { name: '제6회PNU창의융합SW해커톤' }).click();
+    await expect(results.getByRole('status')).toContainText('외부멘토 초대 목록을 불러오는 중입니다.');
+    await expect(rows).toHaveCount(5);
+    await expect(rows.first().locator('td .animate-pulse')).toHaveCount(5);
+    await expect(results.locator('tbody button')).toHaveCount(0);
+    await expect(summary.getByRole('button', { name: /전체\s*4건/ })).toBeVisible();
+
+    await page.evaluate(() => window.dispatchEvent(new Event('release-invitation-summary')));
+    await expect(summary.getByRole('button', { name: /전체\s*1건/ })).toBeVisible();
+    await expect(rows).toHaveCount(5);
+    await page.evaluate(() => window.dispatchEvent(new Event('release-invitation-list')));
+    await expect(results.getByRole('status')).toHaveCount(0);
+    await expect(rows).toHaveCount(1);
+    await results.getByRole('button', { name: /배정 상세/ }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+  });
+});
+
+test('대회별 초대 집계에서 상태를 바꾸면 검색어가 유지되고 목록이 필터링된다', async ({ page, context, baseURL }) => {
+  await context.addCookies([
+    { name: 'access_token', value: mockSignInResponsesByEmail['admin@pusan.ac.kr'].token, url: baseURL! },
+  ]);
+  await page.goto('/admin/invitations');
+  const summary = page.getByRole('region', { name: /대회의 초대 현황/ });
+  const results = page.getByRole('region', { name: '초대 검색 결과' });
+  const search = page.getByRole('searchbox');
+  await expect(summary.getByRole('button', { name: /전체\s*4건/ })).toHaveAttribute('aria-pressed', 'true');
+  await search.fill('mentor@pusan.ac.kr');
+  await expect(results.getByRole('cell').filter({ hasText: 'mentor@pusan.ac.kr' })).toHaveCount(2);
+  await summary.getByRole('button', { name: /초대 대기\s*1건/ }).click();
+  await expect(results.getByText('조건에 맞는 초대가 없습니다.')).toBeVisible();
+  await summary.getByRole('button', { name: /수락 완료\s*2건/ }).click();
+  await page.getByRole('combobox', { name: '초대 현황을 볼 대회' }).click();
+  await page.getByRole('option', { name: '제6회PNU창의융합SW해커톤' }).click();
+  await expect(summary.getByRole('heading')).toHaveText('선택한 대회의 초대 현황');
+  await expect(summary.getByRole('button', { name: /수락 완료\s*1건/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(summary.getByRole('button', { name: /전체\s*1건/ })).toBeVisible();
+  await expect(results.getByRole('cell').filter({ hasText: 'mentor@pusan.ac.kr' })).toHaveCount(1);
+  await expect(search).toHaveValue('mentor@pusan.ac.kr');
+});
 test('로그인 후 원래 초대로 돌아오고 명시적으로 수락해야 새 토큰을 적용한다', async ({ page, context }) => {
   await page.goto('/invitations/mock-demo-1');
   await expectMswReady(page);
@@ -61,6 +163,10 @@ test('좁은 화면에서 발급·재발급 결과를 확인하고 초대를 취
   await dialog.getByRole('button', { name: '링크 발급' }).click();
   const issued = await dialog.getByLabel('초대 링크').inputValue();
   await page.keyboard.press('Escape');
+  const summary = page.getByRole('region', { name: '전체 대회의 초대 현황' });
+  await expect(summary.getByRole('button', { name: /전체\s*5건/ })).toBeVisible();
+  await expect(summary.getByRole('button', { name: /초대 대기\s*2건/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(350);
   const row = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: /테스트 멘토/ }) });
   await row.getByRole('button', { name: '재발급', exact: true }).click();
   await expect(dialog.getByRole('button', { name: /초 후 재발급/ })).toBeDisabled();
@@ -76,6 +182,8 @@ test('좁은 화면에서 발급·재발급 결과를 확인하고 초대를 취
   await row.getByRole('button', { name: '취소', exact: true }).click();
   await dialog.getByRole('button', { name: '초대 취소' }).click();
   await expect(dialog).toBeHidden();
+  await expect(summary.getByRole('button', { name: /초대 대기\s*1건/ })).toBeVisible();
+  await expect(summary.getByRole('button', { name: /취소\s*1건/ })).toBeVisible();
   await expect(row.getByRole('button', { name: '재발급', exact: true })).toHaveCount(0);
   await recipient.goto(reissued);
   await expect(recipient.getByText(/취소된 초대입니다/)).toBeVisible();

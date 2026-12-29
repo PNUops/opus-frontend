@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, RefreshCw } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { AdminActionButton, AdminHeader } from '@components/admin';
 import { AdminQueryState } from '@components/admin/AdminQueryState';
 import InvitationList from './InvitationList';
-import { AdminFilterSelect } from '@components/admin/AdminFilterSelect';
+import { AdminMobileFilters } from '@components/admin/AdminMobileFilters';
 import { AdminSearchInput } from '@components/admin/AdminSearchInput';
 import { parsePositiveId } from '@utils/id';
 import { contestsOption } from '@queries/contest';
@@ -12,16 +12,18 @@ import { listOption } from '@queries/invitation';
 import type { InvitationStatus } from '@dto/invitationDto';
 import InvitationDialog, { type InvitationAction } from './InvitationDialog';
 import { pageSize, statusLabels } from './invitationDisplay';
+import { InvitationStatusSummary } from './InvitationStatusSummary';
 import { INVITATION_REISSUE_INTERVAL_MS, intervalMs } from '@utils/invitation';
 
-const statuses = (Object.keys(statusLabels) as InvitationStatus[]).map((value) => ({
-  value,
-  label: statusLabels[value],
-}));
+const statusOptions = [
+  { value: '', label: '초대 상태 전체' },
+  ...Object.entries(statusLabels).map(([value, label]) => ({ value, label })),
+];
 
 const InvitationManagePage = () => {
   const [page, setPage] = useState(1);
   const [keyword, setKeyword] = useState('');
+  const [searchKey, setSearchKey] = useState(0);
   const [status, setStatus] = useState<InvitationStatus | ''>('');
   const [contest, setContest] = useState('');
   const contestId = parsePositiveId(contest) ?? undefined;
@@ -52,6 +54,16 @@ const InvitationManagePage = () => {
     { value: '', label: '대회 전체' },
     ...(contests.data ?? []).map((c) => ({ value: String(c.contestId), label: c.contestName })),
   ];
+  const changeStatus = (next: InvitationStatus | '') => {
+    setStatus(next);
+    setPage(1);
+  };
+  const resetFilters = () => {
+    setContest('');
+    changeStatus('');
+    setKeyword('');
+    setSearchKey((key) => key + 1);
+  };
 
   return (
     <div tabIndex={-1} ref={root} className="grid min-w-0 gap-6 outline-none">
@@ -61,8 +73,11 @@ const InvitationManagePage = () => {
           초대 링크 발급
         </AdminActionButton>
       </AdminHeader>
-      <div className="mt-3 grid min-w-0 gap-3 sm:grid-cols-[minmax(0,360px)_minmax(0,230px)_minmax(0,190px)]">
+      <InvitationStatusSummary contestId={contestId} value={status} onChange={changeStatus} />
+      <div className="flex flex-wrap items-center gap-2">
         <AdminSearchInput
+          key={searchKey}
+          className="flex-1"
           label="이름 또는 이메일 검색"
           value={keyword}
           onChange={(value) => {
@@ -71,37 +86,57 @@ const InvitationManagePage = () => {
           }}
         />
         <AdminQueryState query={contests} label="대회 목록">
-          <AdminFilterSelect
-            className="w-full min-w-0"
-            value={contest}
-            options={contestOptions}
-            onChange={(v) => {
-              setContest(v);
-              setPage(1);
-            }}
+          <AdminMobileFilters
+            title="초대 목록 필터"
+            onReset={resetFilters}
+            fields={[
+              {
+                id: 'status',
+                label: '초대 상태',
+                ariaLabel: '초대 상태',
+                value: status,
+                options: statusOptions,
+                onChange: (value) => changeStatus(value as InvitationStatus | ''),
+              },
+              {
+                id: 'contest',
+                label: '대회',
+                ariaLabel: '초대 현황을 볼 대회',
+                value: contest,
+                options: contestOptions,
+                onChange: (value) => {
+                  setContest(value);
+                  setPage(1);
+                },
+              },
+            ]}
           />
         </AdminQueryState>
-        <AdminFilterSelect
-          className="w-full min-w-0"
-          value={status}
-          options={[{ value: '', label: '초대 상태 전체' }, ...statuses]}
-          onChange={(v) => {
-            setStatus(v);
-            setPage(1);
-          }}
-        />
+        <AdminActionButton
+          size="icon"
+          variant="outline"
+          className="hidden sm:inline-flex"
+          aria-label="필터 초기화"
+          title="필터 초기화"
+          onClick={resetFilters}
+        >
+          <RefreshCw aria-hidden />
+        </AdminActionButton>
       </div>
-      <AdminQueryState query={list} label="초대 목록">
-        {list.data && (
-          <InvitationList
-            data={list.data}
-            page={page}
-            onPageChange={setPage}
-            open={open}
-            emptyText={keyword || status || contest ? '조건에 맞는 초대가 없습니다.' : '발급한 초대가 없습니다.'}
-          />
-        )}
-      </AdminQueryState>
+      {list.isError ? (
+        <AdminQueryState query={list} label="초대 목록">
+          {null}
+        </AdminQueryState>
+      ) : (
+        <InvitationList
+          data={list.data}
+          loading={list.isPending}
+          page={page}
+          onPageChange={setPage}
+          open={open}
+          emptyText={keyword || status || contest ? '조건에 맞는 초대가 없습니다.' : '발급한 초대가 없습니다.'}
+        />
+      )}
       {action && (
         <InvitationDialog
           action={action}
