@@ -17,6 +17,7 @@ import type { ContestResponseDto } from '@dto/contestsDto';
 import ContestTeamSetting from './team-setting/ContestTeamSetting';
 import { SubmissionFormModal } from './submission-manage/components/SubmissionFormModal';
 import { ContestNoticeModal } from './notice-manage/ContestNoticeModal';
+import { ContestPickerContent } from './ContestPickerContent';
 
 type Action = 'teams' | 'notice' | 'submission';
 const actions = [
@@ -45,6 +46,8 @@ const actions = [
 
 const QuickActions = () => {
   const [action, setAction] = useState<Action | null>(null);
+  const [pickerClosing, setPickerClosing] = useState(false);
+  const selectedContestRef = useRef<ContestResponseDto | null>(null);
   const [contest, setContest] = useState<ContestResponseDto | null>(null);
   const [teamPending, setTeamPending] = useState(false);
   const [submissionDirty, setSubmissionDirty] = useState(false);
@@ -76,6 +79,7 @@ const QuickActions = () => {
     onError: (error) => toast(getApiErrorMessage(error, '제출 항목 추가에 실패했어요.'), 'error'),
   });
   const close = () => {
+    setPickerClosing(false);
     setAction(null);
     setContest(null);
     setSubmissionDirty(false);
@@ -85,6 +89,7 @@ const QuickActions = () => {
   };
   const requestClose = () => {
     if ((action === 'submission' && submissionDirty) || (action === 'notice' && noticeDirty)) setConfirmDiscard(true);
+    else if (action && action !== 'teams' && !contest) setPickerClosing(true);
     else close();
   };
   const currentAction = actions.find((item) => item.id === action);
@@ -124,17 +129,27 @@ const QuickActions = () => {
         ))}
       </div>
       <Dialog
-        open={action !== null}
+        open={action !== null && !pickerClosing}
         onOpenChange={(open) => {
           if (!open && !teamPending && !noticePending && !createSubmission.isPending) requestClose();
         }}
       >
         {action && action !== 'teams' && !contest && (
-          <DialogContent appearance="admin" className="w-[520px]">
-            <div>
-              <DialogTitle>{currentAction?.title}</DialogTitle>
-              <p className="mt-2 text-sm text-neutral-600">작업할 대회를 선택해 주세요.</p>
-            </div>
+          <ContestPickerContent
+            onCloseAutoFocus={(event) => {
+              if (pickerClosing) {
+                event.preventDefault();
+                const selected = selectedContestRef.current;
+                selectedContestRef.current = null;
+                if (selected) {
+                  setContest(selected);
+                  setPickerClosing(false);
+                } else close();
+              }
+            }}
+            title={currentAction?.title ?? '대상 대회 선택'}
+            description="작업할 대회를 선택해 주세요."
+          >
             {contests.isPending ? (
               <p role="status">대회를 불러오고 있어요.</p>
             ) : contests.isError ? (
@@ -149,12 +164,15 @@ const QuickActions = () => {
             ) : (
               <div className="space-y-3">
                 <p className="text-sm font-semibold">대상 대회</p>
-                <ul className="max-h-72 space-y-2 overflow-y-auto">
+                <ul className="space-y-2">
                   {contests.data.map((item) => (
                     <li key={item.contestId}>
                       <Button
                         variant="unstyled"
-                        onClick={() => setContest(item)}
+                        onClick={() => {
+                          selectedContestRef.current = item;
+                          setPickerClosing(true);
+                        }}
                         className="border-lightGray flex min-h-11 w-full items-center justify-between gap-3 rounded-md border px-4 py-3 text-left text-sm [--button-accent:var(--color-mainBlue)] hover:bg-blue-50"
                       >
                         <span>{item.contestName}</span>
@@ -165,12 +183,7 @@ const QuickActions = () => {
                 </ul>
               </div>
             )}
-            <div className="flex justify-end">
-              <AdminActionButton variant="outline" onClick={close}>
-                취소
-              </AdminActionButton>
-            </div>
-          </DialogContent>
+          </ContestPickerContent>
         )}
         {action === 'teams' && (
           <DialogContent appearance="admin" className="w-[520px]" closeDisabled={teamPending}>
