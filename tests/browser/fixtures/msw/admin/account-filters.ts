@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw';
-import type { MemberDto } from '../../../../../src/types/DTO/admin/memberDto';
+import type { MemberDto, MemberSummaryDto } from '../../../../../src/types/DTO/admin/memberDto';
 
 const members: MemberDto[] = ['Alice', 'Bob'].map((name, i) => ({
   name,
@@ -22,6 +22,12 @@ members.push({
 });
 
 export const handlers = [
+  http.get('/api/admin/members/summary', () =>
+    HttpResponse.json<MemberSummaryDto>({
+      activeCount: members.filter((member) => member.status === 'ACTIVE').length,
+      withdrawnCount: members.filter((member) => member.status === 'WITHDRAWN').length,
+    }),
+  ),
   http.get('/api/admin/members', ({ request }) => {
     const params = new URL(request.url).searchParams;
     const content = members.filter(

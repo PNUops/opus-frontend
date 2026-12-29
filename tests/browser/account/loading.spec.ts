@@ -32,7 +32,7 @@ for (const width of [350, 1440]) {
 
     await page.evaluate(() => window.dispatchEvent(new Event('resolve-account-summary')));
     await expect(summaryLoading).toHaveCount(0);
-    await expect(summary.getByText('0명', { exact: true })).toHaveCount(3);
+    await expect(summary.getByRole('definition')).toHaveText(['3명', '2명', '1명']);
     await expect(listLoading).toBeVisible();
 
     await page.evaluate(() => window.dispatchEvent(new Event('resolve-account-list')));
