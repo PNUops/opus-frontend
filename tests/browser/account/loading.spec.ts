@@ -40,8 +40,10 @@ for (const width of [350, 1440]) {
     await expect(listLoading).toHaveCount(0);
 
     const emailHandle = table.getByRole('separator', { name: '이메일 열 너비' });
+    const scrollbar = page.getByRole('slider', { name: '계정 목록 가로 스크롤 위치' });
     const expectedWidths = [...loadingWidths];
     if (width === 1440) {
+      await expect(scrollbar).toHaveCount(0);
       expect(await columnWidths()).toEqual(loadingWidths);
       const bounds = (await emailHandle.boundingBox())!;
       const x = bounds.x + bounds.width / 2;
@@ -53,6 +55,10 @@ for (const width of [350, 1440]) {
       await emailHandle.press('ArrowRight');
       expectedWidths[2] += 64;
       expect(await columnWidths()).toEqual(expectedWidths);
+      await expect(scrollbar).toBeInViewport();
+      await scrollbar.press('End');
+      const viewport = page.getByRole('region', { name: '계정 목록 가로 스크롤' });
+      await expect.poll(() => viewport.evaluate((element) => element.scrollLeft)).toBe(64);
     } else {
       await expect(emailHandle).toHaveCount(0);
       const scrollArea = page.getByRole('region', { name: '계정 목록 가로 스크롤' });
@@ -75,6 +81,7 @@ for (const width of [350, 1440]) {
       expect(await columnWidths()).toEqual(expectedWidths);
       await emailHandle.dblclick();
       expect(await columnWidths()).toEqual(loadingWidths);
+      await expect(scrollbar).toHaveCount(0);
     }
   });
 }

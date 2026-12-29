@@ -1,5 +1,6 @@
 import type { Key, ReactNode } from 'react';
 import { useMediaQuery } from '@react-hookz/web';
+import { TableScrollArea } from '@components/ui/table-scroll-area';
 import { AdminTable } from './AdminTable';
 import { cn } from '@utils/classname';
 
@@ -68,61 +69,59 @@ export const AdminResponsiveList = <T,>({
     );
   }
 
-  return (
-    <div
-      className="focus-visible:outline-mainBlue max-w-full min-w-0 overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2"
-      role={isCompact && compactLayout === 'table' ? 'region' : undefined}
-      aria-label={isCompact && compactLayout === 'table' ? `${label} 가로 스크롤` : undefined}
-      tabIndex={isCompact && compactLayout === 'table' ? 0 : undefined}
-    >
-      <AdminTable className={cn('w-full min-w-[860px] border-collapse text-sm', tableClassName)}>
-        <caption className="sr-only">{label}</caption>
-        <thead className="bg-whiteGray">
-          <tr className="border-lightGray border-b">
-            {columns.map((column) => (
-              <th
-                key={column.key}
-                scope="col"
-                className={cn('px-4 py-3 text-left font-medium whitespace-nowrap', column.className)}
-              >
-                {column.header ?? column.label}
-              </th>
-            ))}
-            {actions && (
-              <th
-                scope="col"
-                className={cn('px-4 py-3 font-medium', actionPosition, pinCompactActions && 'max-lg:bg-whiteGray')}
-              >
-                작업
-              </th>
-            )}
-          </tr>
-        </thead>
-        <tbody>
-          {items.length === 0 ? (
-            <tr>
-              <td colSpan={columns.length + Number(!!actions)} className="py-12 text-center text-neutral-600">
-                {emptyText}
-              </td>
-            </tr>
-          ) : (
-            items.map((item) => (
-              <tr key={getKey(item)} className="border-lightGray border-b last:border-b-0">
-                {columns.map((column) => (
-                  <td key={column.key} className={cn('px-4 py-4 text-neutral-800', column.className)}>
-                    {column.render(item)}
-                  </td>
-                ))}
-                {actions && (
-                  <td className={cn('px-4 py-4', actionPosition, pinCompactActions && 'max-lg:bg-white')}>
-                    <div className="flex justify-center gap-2">{actions(item)}</div>
-                  </td>
-                )}
-              </tr>
-            ))
+  const table = (
+    <AdminTable className={cn('w-full min-w-[860px] border-collapse text-sm', tableClassName)}>
+      <caption className="sr-only">{label}</caption>
+      <thead className="bg-whiteGray">
+        <tr className="border-lightGray border-b">
+          {columns.map((column) => (
+            <th
+              key={column.key}
+              scope="col"
+              className={cn('px-4 py-3 text-left font-medium whitespace-nowrap', column.className)}
+            >
+              {column.header ?? column.label}
+            </th>
+          ))}
+          {actions && (
+            <th
+              scope="col"
+              className={cn('px-4 py-3 font-medium', actionPosition, pinCompactActions && 'max-lg:bg-whiteGray')}
+            >
+              작업
+            </th>
           )}
-        </tbody>
-      </AdminTable>
-    </div>
+        </tr>
+      </thead>
+      <tbody>
+        {items.length === 0 ? (
+          <tr>
+            <td colSpan={columns.length + Number(!!actions)} className="py-12 text-center text-neutral-600">
+              {emptyText}
+            </td>
+          </tr>
+        ) : (
+          items.map((item) => (
+            <tr key={getKey(item)} className="border-lightGray border-b last:border-b-0">
+              {columns.map((column) => (
+                <td key={column.key} className={cn('px-4 py-4 text-neutral-800', column.className)}>
+                  {column.render(item)}
+                </td>
+              ))}
+              {actions && (
+                <td className={cn('px-4 py-4', actionPosition, pinCompactActions && 'max-lg:bg-white')}>
+                  <div className="flex justify-center gap-2">{actions(item)}</div>
+                </td>
+              )}
+            </tr>
+          ))
+        )}
+      </tbody>
+    </AdminTable>
+  );
+  return compactLayout === 'table' ? (
+    <TableScrollArea label={label}>{table}</TableScrollArea>
+  ) : (
+    <div className="max-w-full min-w-0 overflow-x-auto">{table}</div>
   );
 };
