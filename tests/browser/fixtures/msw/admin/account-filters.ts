@@ -6,7 +6,7 @@ const members: MemberDto[] = ['Alice', 'Bob'].map((name, i) => ({
   memberId: i + 10,
   studentId: String(20260000 + i),
   email: name.toLowerCase() + '@example.com',
-  roles: ['ROLE_학생'],
+  roles: name === 'Bob' ? ['ROLE_학생', 'ROLE_관리자'] : ['ROLE_학생'],
   status: 'ACTIVE',
   createdAt: '2026-01-01T09:00:00',
 }));

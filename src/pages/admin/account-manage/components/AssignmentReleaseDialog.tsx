@@ -9,6 +9,7 @@ export const AssignmentReleaseDialog = ({
   roles,
   blockers,
   consent,
+  hasChanges,
   pending,
   unavailable,
   error,
@@ -21,6 +22,7 @@ export const AssignmentReleaseDialog = ({
   roles: BaseMemberRole[];
   blockers: RoleChangeBlockersDto;
   consent: boolean;
+  hasChanges: boolean;
   pending: boolean;
   unavailable: boolean;
   error: string;
@@ -32,6 +34,7 @@ export const AssignmentReleaseDialog = ({
   <AccountDialog
     member={member}
     title="배정 해제 확인"
+    hasUnsavedChanges={hasChanges}
     description="변경할 역할로 유지할 수 없는 진행 중 대회의 배정입니다."
     summary={null}
     pending={pending}

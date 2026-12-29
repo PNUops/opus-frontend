@@ -12,7 +12,11 @@ export const AccountMemberSummary = ({
   children?: ReactNode;
   showStudentId?: boolean;
 }) => (
-  <div className="bg-whiteGray flex min-w-0 flex-wrap items-center gap-4 rounded-lg px-4 py-3.5">
+  <div
+    role="group"
+    aria-label="회원 정보"
+    className="bg-whiteGray flex min-w-0 flex-wrap items-center gap-4 rounded-lg px-4 py-3.5"
+  >
     <div className="min-w-0 space-y-1">
       <div className="flex flex-wrap items-center gap-3">
         <strong className="font-medium">{member.name}</strong>
