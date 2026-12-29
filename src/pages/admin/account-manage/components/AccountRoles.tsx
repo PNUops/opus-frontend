@@ -45,7 +45,7 @@ export const AccountRoles = ({
           </Chip>
         );
       })}
-      {!roles.length && !selectedRoles?.length && '—'}
+      {!roles.length && !selectedRoles?.length && <span className="text-xs text-neutral-500">역할 없음</span>}
     </span>
   );
 };

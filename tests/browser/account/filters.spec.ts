@@ -53,6 +53,10 @@ for (const width of [350, 1366]) {
     await option('탈퇴').click();
     await expect(combo('OPUS 역할 전체')).toBeDisabled();
     await expect(combo('OPUS 역할 전체')).toHaveAccessibleDescription('');
+    const withdrawn = page.getByRole('row').filter({ has: page.getByRole('cell', { name: '탈퇴 회원', exact: true }) });
+    for (const label of ['탈퇴로 비공개', '역할 없음', '기록 없음']) {
+      await expect(withdrawn.getByRole('cell', { name: label, exact: true })).toBeVisible();
+    }
 
     await reset.click();
     await expect(combo('계정 상태 전체')).toBeVisible();

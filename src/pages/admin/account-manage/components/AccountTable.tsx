@@ -54,7 +54,10 @@ const columns: AdminListColumn<AccountRow>[] = [
     label: '학번/식별자',
     header: <ColumnHeader column="studentId" label="학번/식별자" />,
     className: 'w-(--account-id) whitespace-nowrap',
-    render: (member) => maskStudentId(member.studentId),
+    render: (member) =>
+      maskStudentId(member.studentId) ?? (
+        <span className="text-xs text-neutral-500">{member.status === 'WITHDRAWN' ? '탈퇴로 비공개' : '미등록'}</span>
+      ),
   },
   {
     key: 'status',
@@ -77,7 +80,14 @@ const columns: AdminListColumn<AccountRow>[] = [
     key: 'createdAt',
     label: '가입일',
     className: 'w-[112px] whitespace-nowrap',
-    render: (member) => (dayjs(member.createdAt).isValid() ? dayjs(member.createdAt).format('YYYY.MM.DD') : '—'),
+    render: (member) => {
+      const date = dayjs(member.createdAt);
+      return member.createdAt && date.isValid() ? (
+        date.format('YYYY.MM.DD')
+      ) : (
+        <span className="text-xs text-neutral-500">기록 없음</span>
+      );
+    },
   },
 ];
 

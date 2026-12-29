@@ -11,6 +11,16 @@ const members: MemberDto[] = ['Alice', 'Bob'].map((name, i) => ({
   createdAt: '2026-01-01T09:00:00',
 }));
 
+members.push({
+  memberId: 12,
+  name: '탈퇴 회원',
+  studentId: null,
+  email: 'withdrawn@example.com',
+  roles: [],
+  status: 'WITHDRAWN',
+  createdAt: '',
+});
+
 export const handlers = [
   http.get('/api/admin/members', ({ request }) => {
     const params = new URL(request.url).searchParams;

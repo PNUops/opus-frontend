@@ -65,7 +65,7 @@ export const blockerSignature = (data: RoleChangeBlockersDto) =>
       .sort((a, b) => a.contestMemberId - b.contestMemberId),
   });
 export const maskStudentId = (value: string | null) => {
-  if (!value) return '—';
+  if (!value?.trim()) return null;
   if (value.includes('*')) return value;
   if (value.length <= 6) return '*'.repeat(value.length);
   return `${value.slice(0, 4)}${'*'.repeat(value.length - 6)}${value.slice(-2)}`;
