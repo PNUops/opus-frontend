@@ -18,12 +18,12 @@ interface AdminResponsiveListProps<T> {
   columns: readonly AdminListColumn<T>[];
   primaryKey: string;
   actions?: (item: T) => ReactNode;
+  pinCompactActions?: boolean;
   emptyText: string;
   tableClassName?: string;
   compactLayout?: 'list' | 'table';
 }
 
-/** 좁은 화면에서는 이름·값 목록 또는 가로 스크롤 표를 선택할 수 있습니다. */
 export const AdminResponsiveList = <T,>({
   label,
   items,
@@ -31,12 +31,14 @@ export const AdminResponsiveList = <T,>({
   columns,
   primaryKey,
   actions,
+  pinCompactActions = false,
   emptyText,
   tableClassName,
   compactLayout = 'list',
 }: AdminResponsiveListProps<T>) => {
   const isCompact = useMediaQuery('(max-width: 1023px)');
   const primary = columns.find((column) => column.key === primaryKey);
+  const actionPosition = pinCompactActions && 'max-lg:sticky max-lg:right-0 max-lg:z-10';
 
   if (isCompact && compactLayout === 'list') {
     if (items.length === 0) return <p className="py-10 text-center text-sm text-neutral-600">{emptyText}</p>;
@@ -87,7 +89,10 @@ export const AdminResponsiveList = <T,>({
               </th>
             ))}
             {actions && (
-              <th scope="col" className="px-4 py-3 font-medium">
+              <th
+                scope="col"
+                className={cn('px-4 py-3 font-medium', actionPosition, pinCompactActions && 'max-lg:bg-whiteGray')}
+              >
                 작업
               </th>
             )}
@@ -109,7 +114,7 @@ export const AdminResponsiveList = <T,>({
                   </td>
                 ))}
                 {actions && (
-                  <td className="px-4 py-4">
+                  <td className={cn('px-4 py-4', actionPosition, pinCompactActions && 'max-lg:bg-white')}>
                     <div className="flex justify-center gap-2">{actions(item)}</div>
                   </td>
                 )}

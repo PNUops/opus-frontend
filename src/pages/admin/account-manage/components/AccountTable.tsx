@@ -15,31 +15,101 @@ import { WithdrawalDialog } from './WithdrawalDialog';
 import { WithdrawalHistoryDialog } from './WithdrawalHistoryDialog';
 import { getMemberErrorMessage } from '../memberError';
 import { Button } from '@components/ui/button';
+import { Skeleton } from '@components/ui/skeleton';
+import { ColumnHeader } from './AccountTableSizing';
 
 type AccountAction = 'roles' | 'permission' | 'withdraw' | 'history';
 type AccountRow = MemberDto & { rowNumber: number };
 
+const tableClassName =
+  'w-max min-w-full table-auto lg:w-(--account-table) lg:min-w-0 lg:table-fixed [&_td]:px-3 max-lg:[&_td]:whitespace-nowrap lg:[&_th]:relative [&_th]:px-3 [&_th:last-child]:w-[96px]';
+
 const columns: AdminListColumn<AccountRow>[] = [
-  { key: 'rowNumber', label: 'No.', render: (member) => member.rowNumber },
-  { key: 'name', label: '이름', render: (member) => member.name },
-  { key: 'email', label: '이메일', render: (member) => <span className="break-all">{member.email}</span> },
-  { key: 'studentId', label: '학번/식별자', render: (member) => maskStudentId(member.studentId) },
+  { key: 'rowNumber', label: 'No.', className: 'w-[64px] whitespace-nowrap', render: (member) => member.rowNumber },
+  {
+    key: 'name',
+    label: '이름',
+    header: <ColumnHeader column="name" label="이름" />,
+    className: 'lg:w-(--account-name) lg:[overflow-wrap:anywhere] lg:break-keep',
+    render: (member) => member.name,
+  },
+  {
+    key: 'email',
+    label: '이메일',
+    header: <ColumnHeader column="email" label="이메일" />,
+    className: 'lg:w-(--account-email) lg:[overflow-wrap:anywhere]',
+    render: (member) => {
+      const split = member.email.indexOf('@') + 1;
+      return (
+        <>
+          {member.email.slice(0, split)}
+          <wbr className="max-lg:hidden" />
+          {member.email.slice(split)}
+        </>
+      );
+    },
+  },
+  {
+    key: 'studentId',
+    label: '학번/식별자',
+    header: <ColumnHeader column="studentId" label="학번/식별자" />,
+    className: 'w-(--account-id) whitespace-nowrap',
+    render: (member) => maskStudentId(member.studentId),
+  },
   {
     key: 'status',
     label: '계정 상태',
+    className: 'w-[96px] whitespace-nowrap',
     render: (member) => (
       <Tag className={member.status === 'ACTIVE' ? 'bg-mainGreen/10 text-mainGreen' : 'bg-mainRed/10 text-mainRed'}>
         {member.status === 'ACTIVE' ? '활성' : '탈퇴'}
       </Tag>
     ),
   },
-  { key: 'roles', label: 'OPUS 역할', render: (member) => <AccountRoles roles={member.roles} /> },
+  {
+    key: 'roles',
+    label: 'OPUS 역할',
+    header: <ColumnHeader column="roles" label="OPUS 역할" />,
+    className: 'lg:w-(--account-roles) max-lg:[&>span]:flex-nowrap [&_span>span]:whitespace-nowrap',
+    render: (member) => <AccountRoles roles={member.roles} />,
+  },
   {
     key: 'createdAt',
     label: '가입일',
+    className: 'w-[112px] whitespace-nowrap',
     render: (member) => (dayjs(member.createdAt).isValid() ? dayjs(member.createdAt).format('YYYY.MM.DD') : '—'),
   },
 ];
+
+const skeletonColumns = columns.map((column) => ({
+  ...column,
+  render: () => <Skeleton className="h-4 w-full max-w-24" />,
+}));
+
+export const AccountTableSkeleton = () => (
+  <div role="status">
+    <span className="sr-only">계정 목록을 불러오는 중입니다.</span>
+    <div inert>
+      <AdminResponsiveList
+        label="계정 목록"
+        items={[1, 2, 3, 4, 5]}
+        getKey={(row) => row}
+        columns={skeletonColumns}
+        primaryKey="name"
+        compactLayout="table"
+        pinCompactActions
+        tableClassName={tableClassName}
+        emptyText=""
+        actions={() => (
+          <div className="flex h-11 items-center">
+            <Skeleton className="size-5" />
+          </div>
+        )}
+      />
+    </div>
+  </div>
+);
+
 export const AccountTable = ({
   query,
   currentUserId,
@@ -71,6 +141,8 @@ export const AccountTable = ({
           getKey={(member) => member.memberId}
           primaryKey="name"
           compactLayout="table"
+          pinCompactActions
+          tableClassName={tableClassName}
           emptyText="검색 조건에 맞는 회원이 없습니다."
           columns={columns}
           actions={(member) => (
