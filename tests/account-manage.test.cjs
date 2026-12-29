@@ -18,8 +18,13 @@ test('empty filters omit optional parameters and start on the first API page', (
 
 test('search, role and status compose on the requested API page', () => {
   const role = accountModule.exports.BASE_ROLE_OPTIONS[0].value;
-  const params = getMemberListParams({ search: ' Alice ', role, status: 'WITHDRAWN' }, 3);
-  assert.deepEqual({ ...params }, { keyword: 'Alice', roleType: role, status: 'WITHDRAWN', page: 2, size: 20 });
+  const params = getMemberListParams({ search: ' Alice ', role, status: 'ACTIVE' }, 3);
+  assert.deepEqual({ ...params }, { keyword: 'Alice', roleType: role, status: 'ACTIVE', page: 2, size: 20 });
+});
+
+test('withdrawn member searches always omit the role filter', () => {
+  const params = getMemberListParams({ search: ' Alice ', role: 'ROLE_학생', status: 'WITHDRAWN' }, 1);
+  assert.deepEqual({ ...params }, { keyword: 'Alice', roleType: undefined, status: 'WITHDRAWN', page: 0, size: 20 });
 });
 
 test('blank searches and pages below one normalize to the initial request', () => {

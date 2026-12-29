@@ -46,7 +46,7 @@ export const WITHDRAWAL_REASON_LABEL: Record<WithdrawalReason, string> = {
 };
 export const getMemberListParams = (filters: AccountFilters, page: number): MemberListParams => ({
   keyword: filters.search.trim() || undefined,
-  roleType: filters.role || undefined,
+  roleType: filters.status === 'WITHDRAWN' ? undefined : filters.role || undefined,
   status: filters.status || undefined,
   page: Math.max(0, page - 1),
   size: 20,

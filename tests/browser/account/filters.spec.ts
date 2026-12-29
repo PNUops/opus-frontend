@@ -4,10 +4,13 @@ import { mockSignInResponsesByEmail } from '../../../src/mocks/data/sign-in';
 
 test.use({ mockModules: ['admin/sidebar', 'admin/account-filters'] });
 
-test('계정 상태·역할을 유지하며 검색어를 적용하고 지울 수 있다', async ({ page, context, baseURL }) => {
+test.beforeEach(async ({ context, baseURL }) => {
   await context.addCookies([
     { name: 'access_token', value: mockSignInResponsesByEmail['admin@pusan.ac.kr'].token, url: baseURL! },
   ]);
+});
+
+test('계정 상태·역할을 유지하며 검색어를 적용하고 지울 수 있다', async ({ page }) => {
   await page.goto('/admin/accounts');
   await expectMswReady(page);
   await page.getByRole('combobox', { name: '계정 상태 전체' }).click();
@@ -37,3 +40,35 @@ test('계정 상태·역할을 유지하며 검색어를 적용하고 지울 수
   await expect(search).toBeFocused();
   await expect(search).toHaveValue('');
 });
+
+for (const width of [350, 1366]) {
+  test(`${width}px에서 탈퇴와 역할 필터의 상호 배제 및 해제`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/admin/accounts');
+    const combo = (name: string) => page.getByRole('combobox', { name, exact: true });
+    const option = (name: string) => page.getByRole('option', { name, exact: true });
+    const reset = page.getByRole('button', { name: '필터 초기화' });
+    const search = page.getByRole('searchbox');
+    await combo('계정 상태 전체').click();
+    await option('탈퇴').click();
+    await expect(combo('OPUS 역할 전체')).toBeDisabled();
+    await expect(combo('OPUS 역할 전체')).toHaveAccessibleDescription('');
+
+    await reset.click();
+    await expect(combo('계정 상태 전체')).toBeVisible();
+    await combo('OPUS 역할 전체').click();
+    await option('학생').click();
+    await combo('계정 상태 전체').click();
+    await expect(option('탈퇴')).toBeDisabled();
+    await option('활성').click();
+    await expect(combo('학생')).toBeEnabled();
+
+    await search.fill('Alice');
+    await reset.click();
+    await expect(search).toHaveValue('');
+    await expect(combo('OPUS 역할 전체')).toBeEnabled();
+    await combo('계정 상태 전체').click();
+    await option('탈퇴').click();
+    await expect(combo('OPUS 역할 전체')).toBeDisabled();
+  });
+}
