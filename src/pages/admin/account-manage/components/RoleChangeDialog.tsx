@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { changeMemberRoles, getRoleChangeBlockers } from '@apis/admin/member';
 import type { BaseMemberRole, RoleChangeBlockersDto } from '@dto/admin/memberDto';
 import { AdminActionButton } from '@components/admin/AdminActionButton';
-import Checkbox from '@components/ui/Checkbox';
+import Checkbox from '@components/ui/checkbox';
 import { useUserStore } from '@stores/useUserStore';
 import { AccountDialog, type AccountDialogProps } from './AccountDialog';
 import { AccountRoles } from './AccountRoles';
@@ -131,7 +131,7 @@ export const RoleChangeDialog = ({ member: initialMember, onClose, refreshMember
                 key={value}
                 checked={roles.includes(value)}
                 onChange={(checked) => toggleRole(value, checked)}
-                labelClassName="border-lightGray min-h-12 items-center rounded-md border px-3"
+                className="border-lightGray min-h-12 items-center rounded-md border px-3"
               >
                 {label}
               </Checkbox>
