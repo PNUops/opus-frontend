@@ -1,7 +1,8 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { useMediaQuery } from '@react-hookz/web';
-import { SlidersHorizontal, X } from 'lucide-react';
-import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@components/ui/sheet';
+import { SlidersHorizontal } from 'lucide-react';
+import { Sheet, SheetClose, SheetTrigger } from '@components/ui/sheet';
+import { BottomSheetContent } from '@components/ui/bottom-sheet';
 import { OptionSelect, type SelectOptions } from '@components/ui/select';
 import { Button } from '@components/ui/button';
 
@@ -56,26 +57,33 @@ export const AdminMobileFilters = ({
           필터{count > 0 && <span aria-label={`${count}개 적용`}>{count}</span>}
         </Button>
       </SheetTrigger>
-      <SheetContent
-        side="bottom"
-        className="max-h-[calc(100dvh-16px)] gap-0 bg-white motion-reduce:animate-none"
+      <BottomSheetContent
+        title={title}
+        closeLabel="필터 닫기"
         onEscapeKeyDown={(event) => {
           if (openField !== null) event.preventDefault();
         }}
-      >
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b px-5 py-3">
-          <SheetTitle className="text-lg">{title}</SheetTitle>
-          <SheetClose asChild>
+        footer={
+          <>
             <Button
               variant="unstyled"
-              aria-label="필터 닫기"
-              className="hover:bg-whiteGray flex size-11 items-center justify-center rounded-md text-neutral-600"
+              onClick={onReset}
+              className="border-lightGray min-h-11 rounded-md border px-5 text-sm text-neutral-700"
             >
-              <X size={20} aria-hidden />
+              초기화
             </Button>
-          </SheetClose>
-        </div>
-        <div className="flex min-h-0 flex-col gap-5 overflow-y-auto p-5">
+            <SheetClose asChild>
+              <Button
+                variant="unstyled"
+                className="bg-mainBlue min-h-11 flex-1 rounded-md px-5 text-sm font-medium text-white [--button-accent:var(--color-mainBlue)]"
+              >
+                결과 보기
+              </Button>
+            </SheetClose>
+          </>
+        }
+      >
+        <div className="flex flex-col gap-5">
           {fields.map((field) => (
             <div key={field.id} className="flex flex-col gap-2">
               <label htmlFor={`${id}-${field.id}`} className="text-sm font-medium text-neutral-800">
@@ -97,24 +105,7 @@ export const AdminMobileFilters = ({
             </div>
           ))}
         </div>
-        <div className="flex shrink-0 gap-3 border-t px-5 pt-4 pb-[max(16px,env(safe-area-inset-bottom))]">
-          <Button
-            variant="unstyled"
-            onClick={onReset}
-            className="border-lightGray min-h-11 rounded-md border px-5 text-sm text-neutral-700"
-          >
-            초기화
-          </Button>
-          <SheetClose asChild>
-            <Button
-              variant="unstyled"
-              className="bg-mainBlue min-h-11 flex-1 rounded-md px-5 text-sm font-medium text-white [--button-accent:var(--color-mainBlue)]"
-            >
-              결과 보기
-            </Button>
-          </SheetClose>
-        </div>
-      </SheetContent>
+      </BottomSheetContent>
     </Sheet>
   );
 };

@@ -269,3 +269,43 @@
     animation: none;
   }
 }
+
+@keyframes sheet-rise {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-fall {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.bottom-sheet-motion[data-state='open'] {
+  animation: sheet-rise 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bottom-sheet-motion[data-state='closed'] {
+  animation: sheet-fall 220ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.sheet-backdrop[data-state='open'] {
+  animation-duration: 300ms;
+}
+.sheet-backdrop[data-state='closed'] {
+  animation-duration: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-sheet-motion[data-state],
+  .sheet-backdrop[data-state] {
+    animation: none;
+  }
+}
