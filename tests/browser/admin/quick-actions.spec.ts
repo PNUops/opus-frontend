@@ -189,7 +189,7 @@ test('모바일 대회 선택 패널은 내려가는 모션을 마친 뒤 포커
 test('모바일 진행 대회 패널은 검색 결과가 비어도 위치와 높이를 유지한다', async ({ page }) => {
   await page.setViewportSize({ width: 350, height: 700 });
   await page.goto('/admin', { waitUntil: 'domcontentloaded' });
-  const trigger = page.getByRole('button', { name: /번째 진행 중인 대회 추가/ }).first();
+  const trigger = page.getByRole('button', { name: '표시할 대회 추가' }).first();
   await trigger.click({ timeout: 60000 });
   const picker = page.getByRole('dialog', { name: '진행 중인 대회 추가' });
   await expect(picker.getByRole('heading')).toBeFocused();

@@ -31,6 +31,8 @@ test('회원 탈퇴 모달의 본문을 스크롤해도 제목과 닫기·작업
   const [heading, button] = before;
   expect(Math.abs(heading!.y + heading!.height / 2 - button!.y - button!.height / 2)).toBeLessThanOrEqual(1);
   const scrollBody = dialog.getByRole('region', { name: '본문' });
+  const header = dialog.locator('[data-slot="dialog-header"]');
+  await expect(header).toHaveCSS('opacity', '0', { pseudo: 'after' });
   expect(await scrollBody.evaluate((el) => el.scrollHeight)).toBeGreaterThan(
     await scrollBody.evaluate((el) => el.clientHeight),
   );
@@ -40,12 +42,14 @@ test('회원 탈퇴 모달의 본문을 스크롤해도 제목과 닫기·작업
     .poll(() => scrollBody.evaluate((el) => Math.ceil(el.scrollTop + el.clientHeight) >= el.scrollHeight))
     .toBe(true);
   await expect(dialog.getByText('탈퇴 후 로그인과 신규 서비스 접근이 제한됩니다.')).toBeInViewport();
+  await expect(header).toHaveCSS('opacity', '1', { pseudo: 'after' });
   expect(await positions()).toEqual(before);
   expect(await dialog.evaluate((el) => el.scrollTop)).toBe(0);
   await attachScreenshot(page, testInfo, 'account-dialog-scrolled');
   await scrollBody.focus();
   await page.keyboard.press('Home');
   await expect.poll(() => scrollBody.evaluate((el) => el.scrollTop)).toBe(0);
+  await expect(header).toHaveCSS('opacity', '0', { pseudo: 'after' });
   await page.keyboard.press('Tab');
   await expect(dialog.getByRole('combobox')).toBeFocused();
   await page.keyboard.press('Escape');

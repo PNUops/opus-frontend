@@ -19,6 +19,42 @@ const UnsavedHint = ({ cancel = false }: { cancel?: boolean }) => (
 
 const unsavedHints = { cancel: <UnsavedHint cancel />, close: <UnsavedHint /> };
 
+interface DialogSectionsProps {
+  header: React.ReactNode;
+  footer?: React.ReactNode;
+  closeButton: React.ReactNode;
+  children: React.ReactNode;
+}
+
+function DialogSections({ header, footer, closeButton, children }: DialogSectionsProps) {
+  const [scrolled, setScrolled] = React.useState(false);
+  return (
+    <>
+      <div
+        data-slot="dialog-header"
+        className={cn(
+          'bg-background after:from-background relative z-10 flex shrink-0 items-center gap-3 py-2 pr-2 pl-4 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-linear-to-b after:to-transparent motion-safe:after:transition-opacity sm:pr-3 sm:pl-6',
+          scrolled ? 'after:opacity-100' : 'after:opacity-0',
+        )}
+      >
+        <div className="min-w-0 flex-1 break-words">{header}</div>
+        {closeButton}
+      </div>
+      <div
+        data-slot="dialog-body"
+        role="region"
+        aria-label="본문"
+        tabIndex={0}
+        onScroll={(event) => setScrolled(event.currentTarget.scrollTop > 0)}
+        className="focus-visible:outline-mainBlue mr-2 min-h-0 grow scroll-pt-4 overflow-y-auto overscroll-contain py-4 pr-2 pl-4 [scrollbar-color:var(--color-neutral-400)_transparent] [scrollbar-width:thin] focus-visible:-outline-offset-2 sm:py-5 sm:pr-4 sm:pl-6"
+      >
+        {children}
+      </div>
+      {footer && <div className="shrink-0 px-4 py-3 sm:px-6">{footer}</div>}
+    </>
+  );
+}
+
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
 }
@@ -97,22 +133,9 @@ function DialogContent({
         {...props}
       >
         {sections ? (
-          <>
-            <div className="bg-background after:from-background relative z-10 flex shrink-0 items-center gap-3 py-2 pr-2 pl-4 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-linear-to-b after:to-transparent sm:pr-3 sm:pl-6">
-              <div className="min-w-0 flex-1 break-words">{sections.header}</div>
-              {closeButton}
-            </div>
-            <div
-              data-slot="dialog-body"
-              role="region"
-              aria-label="본문"
-              tabIndex={0}
-              className="focus-visible:outline-mainBlue mr-2 min-h-0 grow scroll-pt-4 overflow-y-auto overscroll-contain py-4 pr-2 pl-4 [scrollbar-color:var(--color-neutral-400)_transparent] [scrollbar-width:thin] focus-visible:-outline-offset-2 sm:py-5 sm:pr-4 sm:pl-6"
-            >
-              {children}
-            </div>
-            {sections.footer && <div className="shrink-0 px-4 py-3 sm:px-6">{sections.footer}</div>}
-          </>
+          <DialogSections {...sections} closeButton={closeButton}>
+            {children}
+          </DialogSections>
         ) : (
           <>
             {children}

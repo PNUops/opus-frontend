@@ -5,7 +5,6 @@ import AdminContestSidebar from '@layout/admin/contest/AdminContestSidebar';
 import { getAdminGlobalMenu } from '@constants/adminSidebarData';
 import { EXTERNAL_LINKS } from '@constants/external-links';
 import { cn } from '@utils/classname';
-import logoOpusAdmin from '../logo-opus-admin.svg';
 import QueryWrapper from '@providers/QueryWrapper';
 
 const globalLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -29,14 +28,8 @@ const AdminSidebar = ({ contestId }: { contestId: number | null }) => {
   return (
     <aside
       aria-label="관리자 사이드 내비게이션"
-      className="border-lightGray fixed top-0 bottom-0 left-0 z-30 flex w-[272px] flex-col border-r bg-white"
+      className="border-lightGray fixed top-16 bottom-0 left-0 z-30 flex w-[272px] flex-col border-r bg-white"
     >
-      <div className="h-header flex items-center justify-center px-6">
-        <Link to="/admin" aria-label="관리자 대시보드로 이동" className="flex items-center justify-center" replace>
-          <img src={logoOpusAdmin} alt="OPUS Admin" className="h-14 w-auto max-w-[196px]" />
-        </Link>
-      </div>
-
       <nav className="min-h-0 flex-1 overflow-y-auto py-5">
         {links.map(({ to, label, icon: Icon }) => {
           const isActive = isGlobalLinkActive(to);

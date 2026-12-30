@@ -97,7 +97,7 @@ const ProjectManagePage = () => {
                     <AdminPopoverMenu>
                       <AdminPopoverEditButton
                         onEdit={() => {
-                          navigate(`/contest/${contestId}/teams/edit/${proj.teamId}`);
+                          navigate(`/admin/contest/${contestId}/projects/${proj.teamId}/edit`);
                           close();
                         }}
                       />

@@ -107,7 +107,7 @@ export const ContestSlots = () => {
           <Button
             variant="unstyled"
             key={`add-${index}`}
-            aria-label={`${ongoingContests.length + index + 1}번째 진행 중인 대회 추가`}
+            aria-label="표시할 대회 추가"
             aria-haspopup="dialog"
             disabled={changeOngoingContest.isPending}
             onClick={(event) => openPicker(event.currentTarget)}
@@ -116,6 +116,7 @@ export const ContestSlots = () => {
             <span className="group-hover:bg-mainBlue/10 flex size-8 shrink-0 items-center justify-center rounded-full bg-neutral-100 transition-colors">
               <Plus className="size-4" aria-hidden />
             </span>
+            표시할 대회 추가
           </Button>
         ))}
       </div>
