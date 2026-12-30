@@ -5,11 +5,13 @@ import { Button } from '@components/ui/button';
 export const AdminPopoverMenu = ({
   children,
   label = '항목 작업',
+  triggerRef,
   open,
   onOpenChange,
   ...props
 }: React.ComponentProps<'div'> & {
   label?: string;
+  triggerRef?: React.Ref<HTMLButtonElement>;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }) => {
@@ -18,6 +20,7 @@ export const AdminPopoverMenu = ({
       <PopoverTrigger asChild>
         <Button
           variant="unstyled"
+          ref={triggerRef}
           aria-label={label}
           className="hover:bg-whiteGray flex size-11 shrink-0 items-center justify-center rounded-md text-neutral-600"
         >
@@ -35,7 +38,7 @@ export const AdminPopoverMenu = ({
   );
 };
 
-export const AdminPopoverEditButton = ({ onEdit }: { onEdit: () => void }) => {
+export const AdminPopoverEditButton = ({ onEdit, label = '수정' }: { onEdit: () => void; label?: string }) => {
   return (
     <Button
       variant="unstyled"
@@ -43,12 +46,12 @@ export const AdminPopoverEditButton = ({ onEdit }: { onEdit: () => void }) => {
       onClick={onEdit}
     >
       <Pencil size={16} aria-hidden />
-      수정
+      {label}
     </Button>
   );
 };
 
-export const AdminPopoverDeleteButton = ({ onDelete }: { onDelete: () => void }) => {
+export const AdminPopoverDeleteButton = ({ onDelete, label = '삭제' }: { onDelete: () => void; label?: string }) => {
   return (
     <Button
       variant="unstyled"
@@ -56,7 +59,7 @@ export const AdminPopoverDeleteButton = ({ onDelete }: { onDelete: () => void })
       onClick={onDelete}
     >
       <Trash2 size={16} aria-hidden />
-      삭제
+      {label}
     </Button>
   );
 };

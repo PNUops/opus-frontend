@@ -10,10 +10,11 @@ interface ImageValidateResult {
   message: string[];
 }
 
+export const imageMimeTypes: readonly string[] = ['image/jpeg', 'image/png', 'image/gif', 'image/bmp', 'image/webp'];
+
 export const imageValidator = (images: File | File[]): ImageValidateResult => {
   const ONE_MB = 1024 * 1024;
   const MAX_IMAGE_SIZE = 5 * ONE_MB;
-  const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/bmp', 'image/webp'];
 
   const imageValidateResult: ImageValidateResult = {
     isValid: true,
@@ -33,7 +34,7 @@ export const imageValidator = (images: File | File[]): ImageValidateResult => {
       imageValidateResult.message.push(`이미지 파일의 크기가 ${MAX_IMAGE_SIZE / ONE_MB}MB를 초과해요`);
       return imageValidateResult;
     }
-    if (!ALLOWED_MIME_TYPES.includes(image.type)) {
+    if (!imageMimeTypes.includes(image.type)) {
       imageValidateResult.isValid = false;
       imageValidateResult.message.push(`${image.type}은 허용되지 않는 파일 형식이에요`);
       return imageValidateResult;
