@@ -1,7 +1,7 @@
 import { FilePickerButton } from '@components/ui/FilePickerButton';
 import { FiX } from 'react-icons/fi';
 import { MdBrokenImage, MdOutlineFileUpload } from 'react-icons/md';
-import { CgSandClock } from 'react-icons/cg';
+import { PixelConversion } from '@components/ui/PixelConversion';
 import { HiInformationCircle } from 'react-icons/hi';
 
 import { PosterResult } from '@apis/projectEditor';
@@ -72,12 +72,7 @@ const PosterUploaderSection = ({
     }
 
     if (poster.status === 'processing') {
-      return (
-        <div className="text-lightGray flex h-full w-full flex-col items-center justify-center gap-3">
-          <CgSandClock size={24} />
-          <span className="text-xs">포스터 압축 중...</span>
-        </div>
-      );
+      return <PixelConversion />;
     }
 
     return (

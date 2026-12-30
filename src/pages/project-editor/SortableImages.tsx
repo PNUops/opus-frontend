@@ -24,7 +24,7 @@ import { useImageObjectUrl } from '@hooks/useImageBlob';
 import { FiX } from 'react-icons/fi';
 import { AiFillPicture } from 'react-icons/ai';
 import { MdBrokenImage } from 'react-icons/md';
-import { CgSandClock } from 'react-icons/cg';
+import { PixelConversion } from '@components/ui/PixelConversion';
 import { Button } from '@components/ui/button';
 
 const PREVIEW_BOX_TAGS = ['썸네일', '상세 이미지'];
@@ -199,14 +199,7 @@ const ImageContent = ({ image, index }: ImageContentProps) => {
   }
 
   if (image.status === 'processing') {
-    return (
-      <div className="text-lightGray flex h-full w-full animate-pulse flex-col items-center justify-center gap-5">
-        <CgSandClock size={25} />
-        <span className="text-center text-xs">
-          서버에서 이미지를 압축 중이에요<br></br>조금만 기다려주세요!
-        </span>
-      </div>
-    );
+    return <PixelConversion />;
   }
 
   if (image.status === 'success' && typeof image.url === 'string') {

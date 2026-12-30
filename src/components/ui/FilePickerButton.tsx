@@ -2,6 +2,8 @@ import { useRef, type ChangeEventHandler, type ReactNode } from 'react';
 import { Button } from './button';
 
 interface FilePickerButtonProps {
+  'aria-label'?: string;
+  'aria-describedby'?: string;
   accept: string;
   multiple?: boolean;
   disabled?: boolean;
@@ -11,6 +13,8 @@ interface FilePickerButtonProps {
 }
 
 export const FilePickerButton = ({
+  'aria-label': ariaLabel,
+  'aria-describedby': describedBy,
   accept,
   multiple,
   disabled,
@@ -22,7 +26,14 @@ export const FilePickerButton = ({
 
   return (
     <>
-      <Button variant="unstyled" className={className} disabled={disabled} onClick={() => input.current?.click()}>
+      <Button
+        variant="unstyled"
+        aria-label={ariaLabel}
+        aria-describedby={describedBy}
+        className={className}
+        disabled={disabled}
+        onClick={() => input.current?.click()}
+      >
         {children}
       </Button>
       <input

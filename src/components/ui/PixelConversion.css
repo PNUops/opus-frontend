@@ -1,0 +1,66 @@
+.conversion-pixel {
+  transform: var(--source);
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .conversion-pixel {
+    animation: pixel-conversion 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes pixel-conversion {
+  /* 원본 이미지 등장 */
+  0% {
+    transform: var(--source) scale(0.8);
+    opacity: 0;
+  }
+
+  12%,
+  20% {
+    transform: var(--source);
+    opacity: 1;
+  }
+
+  /* 픽셀 팽창 및 분해 */
+  32% {
+    transform: var(--source) scale(1.35);
+    opacity: 0.2;
+  }
+
+  /* WebP 글자로 재배치 */
+  48% {
+    transform: var(--target) scale(0.65);
+    opacity: 0.4;
+  }
+
+  /* 글자가 선명해지며 살짝 팽창 */
+  62% {
+    transform: var(--target) scale(1.12);
+    opacity: 1;
+  }
+
+  /* 부드러운 수축 */
+  70% {
+    transform: var(--target) scale(0.95);
+    opacity: 0.8;
+  }
+
+  /* WebP 완성 상태 유지 */
+  78%,
+  88% {
+    transform: var(--target) scale(0.7);
+    opacity: 1;
+  }
+
+  /* 자연스럽게 사라지며 초기화 */
+  96% {
+    transform: var(--target) scale(0.8);
+    opacity: 0;
+  }
+
+  100% {
+    transform: var(--source) scale(0.8);
+    opacity: 0;
+  }
+}
