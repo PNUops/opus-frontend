@@ -47,9 +47,16 @@ const adminSidebarSections: AdminSidebarSection[] = [
 ];
 
 export const getAdminGlobalMenu = (contestId: number | null) =>
-  contestId === null
-    ? { links: [adminDashboardLink], sections: adminSidebarSections }
-    : { links: [adminDashboardLink, invitationLink], sections: [] };
+  contestId === null ? { links: [adminDashboardLink], sections: adminSidebarSections } : { links: [], sections: [] };
+
+export const projectSection = {
+  title: '프로젝트 및 제출',
+  links: [
+    { to: 'projects', label: '프로젝트 관리' },
+    { to: 'submission-manage', label: '제출 자료 관리' },
+    { to: 'sort', label: '공개 목록 정렬' },
+  ],
+};
 
 export const adminContestSidebarSections: AdminContestSidebarSection[] = [
   {
@@ -67,14 +74,7 @@ export const adminContestSidebarSections: AdminContestSidebarSection[] = [
       { to: 'roles', label: '지도교수 및 멘토 지정' },
     ],
   },
-  {
-    title: '프로젝트 및 제출',
-    links: [
-      { to: 'projects', label: '프로젝트 관리' },
-      { to: 'submission-manage', label: '제출 자료 관리' },
-      { to: 'sort', label: '공개 목록 정렬' },
-    ],
-  },
+  projectSection,
   {
     title: '대회 콘텐츠',
     links: [

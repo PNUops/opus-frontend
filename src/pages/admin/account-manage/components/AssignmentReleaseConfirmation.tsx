@@ -1,4 +1,4 @@
-import Checkbox from '@components/ui/Checkbox';
+import Checkbox from '@components/ui/checkbox';
 import type { BaseMemberRole, RoleChangeBlockersDto } from '@dto/admin/memberDto';
 import { AccountRoles } from './AccountRoles';
 import { ArrowRight } from 'lucide-react';

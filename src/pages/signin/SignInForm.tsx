@@ -32,7 +32,9 @@ const SignInForm = ({ invitation }: { invitation: string | null }) => {
       navigate(invitation ?? '/', { replace: !!invitation });
     },
     onError: (error) => {
-      toast(getApiErrorMessage(error, '로그인에 실패했어요.'), 'error');
+      const message = getApiErrorMessage(error, '로그인에 실패했어요.');
+      const invalidCredentials = message === '회원을 찾을 수 없습니다.' || message === '비밀번호가 틀렸습니다.';
+      toast(invalidCredentials ? '가입하지 않은 아이디이거나, 잘못된 비밀번호입니다.' : message, 'error');
     },
     onSettled: () => {
       requestInFlight.current = false;

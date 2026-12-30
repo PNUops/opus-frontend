@@ -316,6 +316,7 @@ function createAdvisor() {
     react,
     'react/jsx-runtime': { jsx, jsxs: jsx },
     '@components/ui/button': { Button: 'button' },
+    '@components/ui/skeleton': { Skeleton: 'skeleton' },
     'react-router-dom': {
       useParams: () => ({ contestId: ctx.contest }),
       useSearchParams: () => [new URLSearchParams(ctx.search)],
@@ -326,6 +327,7 @@ function createAdvisor() {
     'lucide-react': {},
     './components/AdvisorContestSummary': { AdvisorContestSummary: 'summary' },
     './components/AdvisorProjectList': { AdvisorProjectList: 'projects' },
+    '@apis/submission': {},
     '@apis/advisor': {
       putAdvisorFeedback: (...args) => {
         ctx.saves.push(args);
@@ -336,7 +338,7 @@ function createAdvisor() {
       advisorContestsOption: () => queryOptions('contests'),
       advisorProjectsOption: (contest) => queryOptions('projects', contest),
       advisorTeamSubmissionsOption: (contest, team) => queryOptions('submissions', contest, team),
-      advisorFeedbackOption: (contest, submission) => queryOptions('feedback', contest, submission),
+      advisorFeedbackOption: (contest, team, item) => queryOptions('feedback', contest, item, team),
       invalidateAdvisorActivityQueries: async (_client, ...ids) => ctx.invalidations.push(ids),
     },
     '@tanstack/react-query': {
@@ -354,7 +356,11 @@ function createAdvisor() {
               : kind === 'submissions'
                 ? {
                     teamId,
-                    submissions: [teamId * 10, teamId * 10 + 1].map((submissionId) => ({ submissionId, files: [] })),
+                    submissions: [teamId * 10, teamId * 10 + 1].map((submissionId) => ({
+                      submissionId,
+                      submissionItemId: submissionId + 1000,
+                      files: [],
+                    })),
                   }
                 : {
                     feedbackId: id,
@@ -479,10 +485,10 @@ test('draft text, local files and removals survive submission/team/URL/contest s
   ctx.page().onAttachFeedbackFiles(110, [localFile]);
   ctx.page().onRemoveFeedbackFile(110, activeSubmission(ctx.page()).feedbackFiles[0]);
   ctx.page().onSelectSubmission(111);
-  assert.equal(ctx.page().feedbackDrafts[111], 'server 1/111');
+  assert.equal(ctx.page().feedbackDrafts[111], 'server 1/1111');
   ctx.page().onChangeFeedback(111, 'draft B');
   ctx.page().onToggleProject({ teamId: 12 });
-  assert.equal(ctx.page().feedbackDrafts[120], 'server 1/120');
+  assert.equal(ctx.page().feedbackDrafts[120], 'server 1/1120');
   ctx.page().onToggleProject({ teamId: 11 });
   assert.equal(ctx.page().feedbackDrafts[110], 'draft A');
   assert.equal(activeSubmission(ctx.page()).feedbackFiles[0].sourceFile, localFile);
@@ -491,13 +497,13 @@ test('draft text, local files and removals survive submission/team/URL/contest s
   ctx.search = '?teamId=11';
   assert.equal(ctx.page().feedbackDrafts[110], 'draft A');
   ctx.contest = '2';
-  assert.equal(ctx.page().feedbackDrafts[110], 'server 2/110');
+  assert.equal(ctx.page().feedbackDrafts[110], 'server 2/1110');
   ctx.page().onChangeFeedback(110, 'other contest');
   ctx.contest = '1';
   assert.equal(ctx.page().feedbackDrafts[110], 'draft A');
   ctx.page().onSelectSubmission(111);
   assert.equal(ctx.page().feedbackDrafts[111], 'draft B');
-  assert.equal(createAdvisor().page().feedbackDrafts[110], 'server 1/110', 'leaving the page discards local edits');
+  assert.equal(createAdvisor().page().feedbackDrafts[110], 'server 1/1110', 'leaving the page discards local edits');
 });
 
 test('failed saves preserve edits; delayed success updates only the original target after navigation', async () => {
@@ -528,10 +534,10 @@ test('failed saves preserve edits; delayed success updates only the original tar
   await ctx.finish();
   assert.equal(ctx.page().feedbackDrafts[110], 'other contest');
   assert.ok(activeSubmission(ctx.page()).feedbackFiles.some((file) => file.sourceFile === localFile));
-  assert.deepEqual(ctx.invalidations, [[1, 11, 110]]);
+  assert.deepEqual(ctx.invalidations, [[1, 11, 1110]]);
   assert.equal(ctx.saves[1][0], 1);
-  assert.equal(ctx.saves[1][1], 110);
-  assert.equal(ctx.saves[1][2].removeFileIds[0], 1);
+  assert.equal(ctx.saves[1][1], 11);
+  assert.equal(ctx.saves[1][3].removeFileIds[0], 1);
   ctx.contest = '1';
   assert.ok(activeSubmission(ctx.page()).feedbackFiles.every((file) => file.source !== 'local'));
   const count = ctx.saves.length;
@@ -542,8 +548,8 @@ test('failed saves preserve edits; delayed success updates only the original tar
 test('concurrent saves keep each target locked until its own response and reject same-tick duplicates', async () => {
   const ctx = createAdvisor();
   let releaseA;
-  ctx.save = (_contest, submission) =>
-    submission === 110
+  ctx.save = (_contest, _team, submission) =>
+    submission === 1110
       ? new Promise((resolve) => {
           releaseA = resolve;
         })
@@ -569,8 +575,8 @@ test('concurrent saves keep each target locked until its own response and reject
   await taskA;
   assert.equal(ctx.page().savingSubmissionId, null);
   assert.deepEqual(ctx.invalidations, [
-    [1, 11, 111],
-    [1, 11, 110],
+    [1, 11, 1111],
+    [1, 11, 1110],
   ]);
   ctx.page().onChangeFeedback(110, 'new edit');
   assert.equal(ctx.page().feedbackDrafts[110], 'new edit');

@@ -1,3 +1,6 @@
+import { useMediaQuery } from '@react-hookz/web';
+import { Dialog, DialogTrigger } from '@components/ui/dialog';
+import { BottomSheetContent } from '@components/ui/bottom-sheet';
 import { FilePickerButton } from '@components/ui/FilePickerButton';
 import { type ChangeEvent, type ReactNode, useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -255,37 +258,46 @@ interface EditableProfileImageProps {
 const EditableProfileImage = ({ name, profileImageUrl }: EditableProfileImageProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const mobile = useMediaQuery('(max-width: 639px)');
   return (
-    <>
-      <Button
-        variant="unstyled"
-        className="group relative h-16 w-16 overflow-hidden rounded-full"
-        onClick={() => setIsModalOpen(true)}
-        aria-label="프로필 이미지 수정"
-      >
-        <ProfileAvatar name={name} imageUrl={profileImageUrl} size={64} />
-        <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/35 group-focus-visible:bg-black/35">
-          <MdEdit className="text-xl text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
-        </div>
-      </Button>
+    <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+      <DialogTrigger asChild>
+        <Button
+          variant="unstyled"
+          className="group relative h-16 w-16 overflow-hidden rounded-full"
+          aria-label="프로필 이미지 수정"
+        >
+          <ProfileAvatar name={name} imageUrl={profileImageUrl} size={64} />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors group-hover:bg-black/35 group-focus-visible:bg-black/35">
+            <MdEdit className="text-xl text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+          </div>
+        </Button>
+      </DialogTrigger>
 
-      {isModalOpen && (
-        <ProfileImageEditModal name={name} profileImageUrl={profileImageUrl} onClose={() => setIsModalOpen(false)} />
+      {(mobile || isModalOpen) && (
+        <ProfileImageEditModal
+          mobile={!!mobile}
+          name={name}
+          profileImageUrl={profileImageUrl}
+          onClose={() => setIsModalOpen(false)}
+        />
       )}
-    </>
+    </Dialog>
   );
 };
 
 interface ProfileImageEditModalProps {
+  mobile: boolean;
   name: string | undefined;
   profileImageUrl: string | null;
   onClose: () => void;
 }
 
-const ProfileImageEditModal = ({ name, profileImageUrl, onClose }: ProfileImageEditModalProps) => {
+const ProfileImageEditModal = ({ mobile, name, profileImageUrl, onClose }: ProfileImageEditModalProps) => {
   const toast = useToast();
   const queryClient = useQueryClient();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+
   const selectedFileUrl = useImageObjectUrl(selectedFile);
   const isImageSelected = Boolean(selectedFile);
 
@@ -293,15 +305,10 @@ const ProfileImageEditModal = ({ name, profileImageUrl, onClose }: ProfileImageE
     setSelectedFile(null);
   };
 
-  const closeModal = () => {
-    resetSelectedImage();
-    onClose();
-  };
-
   const handleImageMutationSuccess = (message: string) => {
     queryClient.invalidateQueries({ queryKey: PROFILE_IMAGE_QUERY_KEY });
     toast(message, 'success');
-    closeModal();
+    onClose();
   };
 
   const { mutate: uploadProfileImage, isPending: isUploading } = useMutation({
@@ -350,23 +357,43 @@ const ProfileImageEditModal = ({ name, profileImageUrl, onClose }: ProfileImageE
     uploadProfileImage(selectedFile);
   };
 
-  return (
-    <AccountModal title="프로필 이미지 수정" onClose={closeModal} className="h-70 w-90 rounded-lg p-8">
-      <div className="mb-10 flex justify-center">
-        <div className="h-20 w-20 overflow-hidden rounded-full">
-          <ProfileAvatar name={name} imageUrl={selectedFileUrl || profileImageUrl} size={80} />
-        </div>
+  const preview = (
+    <div className="flex justify-center">
+      <div className="h-20 w-20 overflow-hidden rounded-full">
+        <ProfileAvatar name={name} imageUrl={selectedFileUrl || profileImageUrl} size={80} />
       </div>
-
-      {!isImageSelected ? (
-        <ProfileImagePickerActions
-          isPending={isDeleting || isUploading}
-          onDelete={() => removeProfileImage()}
-          onFileChange={handleFileChange}
-        />
-      ) : (
-        <ProfileImageSaveActions isPending={isDeleting || isUploading} onCancel={closeModal} onSave={handleSaveImage} />
-      )}
+    </div>
+  );
+  const actions = !isImageSelected ? (
+    <ProfileImagePickerActions
+      isPending={isDeleting || isUploading}
+      onDelete={() => removeProfileImage()}
+      onFileChange={handleFileChange}
+    />
+  ) : (
+    <ProfileImageSaveActions isPending={isDeleting || isUploading} onCancel={onClose} onSave={handleSaveImage} />
+  );
+  const pending = isDeleting || isUploading;
+  return mobile ? (
+    <BottomSheetContent
+      title="프로필 이미지 수정"
+      onCloseAutoFocus={resetSelectedImage}
+      footer={actions}
+      aria-describedby={undefined}
+      closeDisabled={pending}
+      onEscapeKeyDown={(event) => {
+        if (pending) event.preventDefault();
+      }}
+      onPointerDownOutside={(event) => {
+        if (pending) event.preventDefault();
+      }}
+    >
+      {preview}
+    </BottomSheetContent>
+  ) : (
+    <AccountModal title="프로필 이미지 수정" onClose={onClose} className="h-70 w-90 rounded-lg p-8">
+      <div className="mb-10">{preview}</div>
+      {actions}
     </AccountModal>
   );
 };

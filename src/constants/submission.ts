@@ -58,7 +58,8 @@ export const SUBMISSION_STATUS_FILTER_OPTIONS: SelectOptions<SubmissionStatusFil
 ];
 
 /** 피드백 작성자 역할 라벨 ('ROLE_팀장' → '팀장') */
-export const getFeedbackRoleLabel = (roleType: string): string => roleType.replace(/^ROLE_/, '');
+export const getFeedbackRoleLabel = (roleType: string | null): string =>
+  roleType?.replace(/^ROLE_/, '') || '역할 정보 없음';
 
 /** 공개 범위 라벨 */
 export const VISIBILITY_LABEL: Record<SubmissionVisibility, string> = {

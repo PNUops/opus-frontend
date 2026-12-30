@@ -20,6 +20,7 @@ export interface TeamBioDto {
 }
 
 export interface TeamDetailDto {
+  hasThumbnail?: boolean;
   contestId: number;
   contestName: string;
   trackId: number | null;

@@ -1,6 +1,6 @@
 import { Home, MessageSquareShare } from 'lucide-react';
 import { Link, NavLink, parsePath, useLocation } from 'react-router-dom';
-import { adminContestSidebarSections, getAdminGlobalMenu } from '@constants/adminSidebarData';
+import { adminContestSidebarSections, projectSection, getAdminGlobalMenu } from '@constants/adminSidebarData';
 import { EXTERNAL_LINKS } from '@constants/external-links';
 import { cn } from '@utils/classname';
 
@@ -71,24 +71,38 @@ const AdminMobileMenuLinks = ({ contestId, onNavigate }: { contestId: number | n
         <section className="border-lightGray mt-6 border-t pt-5" aria-label="대회별 관리">
           <h3 className="mb-4 text-base font-semibold text-gray-900">선택한 대회 관리</h3>
           <div className={gridClass}>
-            {adminContestSidebarSections.map((section) => (
-              <section key={section.title} className="min-w-0">
-                <h4 className={headingClass}>{section.title}</h4>
-                <ul>
-                  {section.links.map((link) => (
-                    <li key={link.to}>
-                      <NavLink
-                        to={`/admin/contest/${contestId}/${link.to}`}
-                        onClick={onNavigate}
-                        className={({ isActive }) => cn(linkClass, isActive && selectedLinkClass)}
-                      >
-                        {link.label}
-                      </NavLink>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            {adminContestSidebarSections.map((section) =>
+              section === projectSection ? (
+                <Link
+                  key={section.title}
+                  to={`/admin/contest/${contestId}/${section.links[0].to}`}
+                  onClick={onNavigate}
+                  aria-current={
+                    section.links.some((link) => location.pathname.split('/')[4] === link.to) ? 'location' : undefined
+                  }
+                  className={cn(linkClass, 'aria-[current]:bg-mainBlue/10')}
+                >
+                  {section.title}
+                </Link>
+              ) : (
+                <section key={section.title} className="min-w-0">
+                  <h4 className={headingClass}>{section.title}</h4>
+                  <ul>
+                    {section.links.map((link) => (
+                      <li key={link.to}>
+                        <NavLink
+                          to={`/admin/contest/${contestId}/${link.to}`}
+                          onClick={onNavigate}
+                          className={({ isActive }) => cn(linkClass, isActive && selectedLinkClass)}
+                        >
+                          {link.label}
+                        </NavLink>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ),
+            )}
           </div>
         </section>
       )}

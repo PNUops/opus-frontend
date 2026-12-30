@@ -1,4 +1,6 @@
 import apiClient from './apiClient';
+import axios from 'axios';
+import { createImageFormData } from '@utils/image';
 import { PostContestTrackRequestDto, GetContestTracksResponseDto } from '@dto/contestsDto';
 
 export const getContestTracks = async (contestId: number): Promise<GetContestTracksResponseDto> => {
@@ -20,3 +22,21 @@ export const deleteContestTrack = async (contestId: number, trackId: number) => 
   const res = await apiClient.delete(`/contests/${contestId}/tracks/${trackId}`);
   return res.data;
 };
+
+const thumbnailPath = (contestId: number, trackId: number) => `/contests/${contestId}/tracks/${trackId}/thumbnail`;
+export const getTrackThumbnail = async (contestId: number, trackId: number) => {
+  try {
+    const response = await apiClient.get<Blob>(thumbnailPath(contestId, trackId), { responseType: 'blob' });
+    return response.status === 202 ? ('processing' as const) : response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response?.status === 404) return null;
+    throw error;
+  }
+};
+
+export const changeTrackThumbnail = (contestId: number, trackId: number, file: File | null) =>
+  file
+    ? apiClient.post(thumbnailPath(contestId, trackId), createImageFormData(file), {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+    : apiClient.delete(thumbnailPath(contestId, trackId));

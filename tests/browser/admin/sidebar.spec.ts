@@ -121,30 +121,31 @@ for (const width of [350, 1023]) {
     const trigger = page.getByRole('button', { name: '관리자 메뉴 열기' });
     await trigger.click();
     const navigation = page.getByRole('dialog', { name: '관리자 메뉴' });
-    await expect(page.getByRole('combobox', { name: '관리할 대회' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^관리 대상:/ })).toBeVisible();
     await expect(navigation.getByRole('link', { name: '계정 관리' })).toHaveCount(0);
-    await expect(navigation.getByRole('link', { name: '외부멘토 초대', exact: true })).toBeVisible();
-    await expect(navigation.getByRole('link', { name: '프로젝트 관리', exact: true })).toHaveAttribute(
+    await expect(navigation.getByRole('link', { name: '외부멘토 초대', exact: true })).toHaveCount(0);
+    await expect(navigation.getByRole('link', { name: '프로젝트 및 제출', exact: true })).toHaveAttribute(
       'aria-current',
-      'page',
+      'location',
     );
     await navigation.getByRole('link', { name: '대회 기본 정보' }).click();
     await expect(page).toHaveURL('/admin/contest/1/manage');
     await expect(navigation).toBeHidden();
 
     await trigger.click();
-    await page.getByRole('combobox', { name: '관리할 대회' }).click();
-    await page.getByRole('option', { name: '제5회PNU창의융합SW해커톤' }).click();
-    await expect(page).toHaveURL('/admin/contest/2/projects');
+    await page.getByRole('button', { name: /^관리 대상:/ }).click();
+    await page.getByRole('button', { name: '제5회PNU창의융합SW해커톤', exact: true }).click();
+    await expect(page).toHaveURL('/admin/contest/2/manage');
     await expect(navigation).toBeHidden();
 
     await trigger.click();
-    await expect(page.getByRole('combobox', { name: '관리할 대회' })).toContainText('제5회PNU창의융합SW해커톤');
-    await navigation.getByRole('link', { name: '대시보드', exact: true }).click();
+    await expect(page.getByRole('button', { name: /^관리 대상:/ })).toContainText('제5회PNU창의융합SW해커톤');
+    await page.getByRole('button', { name: /^관리 대상:/ }).click();
+    await page.getByRole('button', { name: '전체 관리로 이동' }).click();
     await expect(page).toHaveURL('/admin');
     await trigger.click();
     await expect(navigation.getByRole('link', { name: '계정 관리' })).toBeVisible();
-    await expect(page.getByRole('combobox', { name: '관리할 대회' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^관리 대상:/ })).toHaveText('전체 관리');
   });
 }
 
@@ -157,19 +158,44 @@ test('모바일 관리자 화면에는 로고와 관리 메뉴 진입점이 한 
   await expect(page.getByRole('button', { name: '관리자 메뉴 열기' })).toHaveCount(1);
 });
 
-test('대회 내부에서는 대시보드와 외부멘토 초대만 전역 메뉴에 남긴다', async ({ page }) => {
-  await page.goto('/admin/contest/1/projects');
+test('대회 업무와 전체 관리 링크를 분리하고 제출 관리 업무와 방문 기록을 유지한다', async ({ page }) => {
+  const writes: string[] = [];
+  page.on('request', (req) => {
+    if (req.url().includes('/api/') && ['PATCH', 'POST', 'DELETE', 'PUT'].includes(req.method()))
+      writes.push(req.url());
+  });
+  await page.goto('/admin');
   await expectMswReady(page);
+  const target = page.getByRole('button', { name: /^관리 대상:/ });
+  const choose = async (name: string) => {
+    await target.click();
+    await page.getByRole('dialog', { name: '관리 대상 선택' }).getByRole('button', { name, exact: true }).click();
+  };
+  await choose('제6회PNU창의융합SW해커톤');
   const sidebar = page.getByRole('complementary', { name: '관리자 사이드 내비게이션' });
-  await expect(sidebar.getByRole('link', { name: '외부멘토 초대', exact: true })).toBeVisible();
-  await expect(sidebar.getByRole('link', { name: '대시보드', exact: true })).toBeVisible();
-  await expect(sidebar.getByRole('combobox', { name: '관리할 대회' })).toBeVisible();
-  for (const name of ['대회 카테고리', '대회 목록', '계정 관리', '대표 공지사항', '서비스 정보']) {
-    await expect(sidebar.getByRole('link', { name, exact: true })).toHaveCount(0);
-  }
-  await sidebar.getByRole('link', { name: '외부멘토 초대', exact: true }).click();
-  await expect(page).toHaveURL('/admin/invitations');
+  const settings = sidebar.getByRole('button', { name: '대회 설정' });
+  await settings.hover();
+  await expect(settings).toHaveAttribute('aria-expanded', 'false');
+  await settings.click();
+  await expect(settings).toHaveAttribute('aria-expanded', 'true');
+  await settings.press('Enter');
+  await expect(settings).toHaveAttribute('aria-expanded', 'false');
+  await expect(sidebar.getByRole('link', { name: '외부멘토 초대' })).toHaveCount(0);
+  await page
+    .getByRole('navigation', { name: '프로젝트 및 제출' })
+    .getByRole('link', { name: '제출 자료 관리' })
+    .click();
+  await choose('제5회PNU창의융합SW해커톤');
+  await expect(page).toHaveURL('/admin/contest/2/submission-manage');
+  await page.reload();
+  await expect(target).toContainText('제5회');
+  await page.goBack();
+  await expect(page).toHaveURL('/admin/contest/1/submission-manage');
+  await page.goForward();
+  await expect(target).toContainText('제5회');
+  await choose('전체 관리로 이동');
   await expect(sidebar.getByRole('link', { name: '계정 관리' })).toBeVisible();
+  expect(writes).toEqual([]);
 });
 
 test('대회 선택은 열린 관리 메뉴와 분리되어 Escape 취소와 키보드 전환을 처리한다', async ({ page }) => {
@@ -180,17 +206,18 @@ test('대회 선택은 열린 관리 메뉴와 분리되어 Escape 취소와 키
   await trigger.hover();
   const navigation = page.getByRole('dialog', { name: '관리자 메뉴' });
   await expect(navigation).toBeVisible();
-  const contestSelect = page.getByRole('combobox', { name: '관리할 대회' });
+  const contestSelect = page.getByRole('button', { name: /^관리 대상:/ });
   await contestSelect.click();
-  await expect(page.getByRole('listbox')).toBeVisible();
+  await expect(page.getByRole('dialog', { name: '관리 대상 선택' })).toBeVisible();
   await expect(navigation).toBeHidden();
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('listbox')).toBeHidden();
+  await expect(page.getByRole('dialog', { name: '관리 대상 선택' })).toBeHidden();
   await expect(contestSelect).toBeFocused();
   await expect(page).toHaveURL('/admin/contest/1/projects');
 
-  await contestSelect.press('ArrowDown');
-  await page.getByRole('option', { name: '제5회PNU창의융합SW해커톤' }).hover();
+  await contestSelect.press('Enter');
+  await page.getByRole('searchbox', { name: '대회 검색' }).fill('제5회');
+  await page.getByRole('button', { name: '제5회PNU창의융합SW해커톤', exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL('/admin/contest/2/projects');
   await expect(navigation).toBeHidden();
@@ -269,18 +296,19 @@ test('대회 목록에서 대회별 관리로 이동하고 루트로 돌아온�
   await page.getByRole('link', { name: '대회 목록', exact: true }).click();
   await page.getByRole('link', { name: /제6회PNU창의융합SW해커톤/ }).click();
   await expect(page).toHaveURL(/\/admin\/contest\/1\/projects$/);
-  await expect(page.getByRole('combobox', { name: '관리할 대회' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^관리 대상:/ })).toBeVisible();
   await expect(page.getByRole('link', { name: '프로젝트 관리' })).toHaveAttribute('aria-current', 'page');
-  await page.getByRole('link', { name: '대시보드', exact: true }).click();
-  await expect(page.getByRole('combobox', { name: '관리할 대회' })).toHaveCount(0);
+  await page.getByRole('button', { name: /^관리 대상:/ }).click();
+  await page.getByRole('button', { name: '전체 관리로 이동' }).click();
+  await expect(page.getByRole('button', { name: /^관리 대상:/ })).toHaveText('전체 관리');
 });
 
 test('대회 선택을 변경하면 선택한 대회 관리 화면으로 이동한다', async ({ page }) => {
   await page.goto('/admin/contest/1/projects');
   await expectMswReady(page);
-  const contestSelect = page.getByRole('combobox', { name: '관리할 대회' });
+  const contestSelect = page.getByRole('button', { name: /^관리 대상:/ });
   await contestSelect.click();
-  await page.getByRole('option', { name: '제5회PNU창의융합SW해커톤' }).click();
+  await page.getByRole('button', { name: '제5회PNU창의융합SW해커톤', exact: true }).click();
   await expect(page).toHaveURL('/admin/contest/2/projects');
   await expect(contestSelect).toContainText('제5회PNU창의융합SW해커톤');
 });
@@ -322,7 +350,7 @@ test.describe('대회 조회 중', () => {
     await expect(page).toHaveURL('/admin/contest/1/projects');
     await expect(page.getByRole('heading', { name: '프로젝트 관리', exact: true })).toHaveCount(0);
     await page.evaluate(() => window.dispatchEvent(new Event('resolve-sidebar-contests')));
-    await expect(sidebar.getByRole('combobox', { name: '관리할 대회' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^관리 대상:/ })).toBeVisible();
     await expect(page.getByRole('heading', { name: '프로젝트 관리', exact: true })).toBeVisible();
   });
 });
@@ -334,7 +362,7 @@ test.describe('대회가 없는 경우', () => {
     await page.goto('/admin/contest/1/projects');
     await expectMswReady(page);
     await expect(page).toHaveURL('/admin');
-    await expect(page.getByRole('combobox', { name: '관리할 대회' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^관리 대상:/ })).toHaveText('전체 관리');
     const sidebar = page.getByRole('complementary', { name: '관리자 사이드 내비게이션' });
     await expect(sidebar.getByRole('link', { name: '대회 목록', exact: true })).toBeVisible();
   });
@@ -353,4 +381,21 @@ test.describe('대회 조회에 실패한 경우', () => {
     await expect(page.getByRole('heading', { name: '프로젝트 관리', exact: true })).toHaveCount(0);
     await expect(page.getByRole('main').getByRole('button', { name: '다시 시도' })).toBeVisible();
   });
+});
+
+test('저장 전 대회 전환을 취소하면 입력이 유지되고 프로젝트 편집에서 전환하면 새 목록을 연다', async ({ page }) => {
+  await page.goto('/admin/contest/1/manage');
+  const target = page.getByRole('button', { name: /^관리 대상:/ });
+  const name = page.getByRole('textbox', { name: '대회 이름' });
+  await expect(name).toHaveValue('제6회PNU창의융합SW해커톤');
+  await name.fill('저장 전 이름');
+  await target.click();
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await page.getByRole('button', { name: '제5회PNU창의융합SW해커톤', exact: true }).click();
+  await expect(page).toHaveURL('/admin/contest/1/manage');
+  await expect(name).toHaveValue('저장 전 이름');
+  await page.goto('/admin/contest/1/projects/1/edit');
+  await target.click();
+  await page.getByRole('button', { name: '제5회PNU창의융합SW해커톤', exact: true }).click();
+  await expect(page).toHaveURL('/admin/contest/2/projects');
 });

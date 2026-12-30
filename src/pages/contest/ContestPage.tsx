@@ -1,4 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { teamDetailOption } from '@queries/team';
+import { getContestTracks } from '@apis/track';
+import { OptionSelect } from '@components/ui/select';
+import { Button } from '@components/ui/button';
 import useContestName from '@hooks/useContestName';
 import { useContestIdOrRedirect } from '@hooks/useId';
 import QueryWrapper from '@providers/QueryWrapper';
@@ -33,6 +37,33 @@ const ContestPage = () => {
   const contestName = useContestName();
 
   const { data: teams, isLoading, isError } = useQuery(contestTeamOption(contestId));
+  const [selection, setSelection] = useState<{ contestId: number; trackId: number }>();
+  const trackId = selection?.contestId === contestId ? selection.trackId : 0;
+  const client = useQueryClient();
+  const tracks = useQuery({
+    queryKey: ['tracks', contestId],
+    queryFn: () => getContestTracks(contestId),
+    enabled: !!teams?.length,
+  });
+  const membership = useQuery({
+    queryKey: ['contestTeamTracks', contestId, teams?.map((team) => team.teamId)],
+    enabled: !!trackId && !!teams?.length,
+    queryFn: async ({ signal }) => {
+      const result: Record<number, number | null> = {};
+      const list = teams ?? [];
+      for (let start = 0; start < list.length; start += 5) {
+        signal.throwIfAborted();
+        await Promise.all(
+          list.slice(start, start + 5).map(async (team) => {
+            const detail = await client.fetchQuery({ ...teamDetailOption(team.teamId), staleTime: 60000 });
+            result[team.teamId] = detail.trackId;
+          }),
+        );
+      }
+      return result;
+    },
+  });
+  const filtered = trackId ? teams?.filter((team) => membership.data?.[team.teamId] === trackId) : teams;
 
   return (
     <div className="flex flex-col gap-6 sm:gap-8">
@@ -54,7 +85,29 @@ const ContestPage = () => {
       >
         <ContestNoticeList />
       </QueryWrapper>
-      <TeamCardGrid teams={teams} isLoading={isLoading} isError={isError} />
+      {!!tracks.data?.length && (
+        <OptionSelect
+          aria-label="프로젝트 분과"
+          className="w-full sm:w-60"
+          options={[
+            { value: 0, label: '전체 분과' },
+            ...tracks.data.map((t) => ({ value: t.trackId, label: t.trackName })),
+          ]}
+          value={trackId}
+          onChange={(next) => setSelection({ contestId, trackId: next })}
+        />
+      )}
+      {tracks.isError && (
+        <Button variant="outline" onClick={() => tracks.refetch()}>
+          분과 목록 다시 불러오기
+        </Button>
+      )}
+      <TeamCardGrid
+        teams={filtered}
+        isLoading={isLoading || (!!teams?.length && !!trackId && membership.isLoading)}
+        isError={isError || (!!trackId && membership.isError)}
+        filtered={!!trackId}
+      />
     </div>
   );
 };

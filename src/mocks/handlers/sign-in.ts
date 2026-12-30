@@ -13,6 +13,8 @@ export const signInHandlers = [
       return HttpResponse.json(await invitationSignIn(response));
     }
 
-    return HttpResponse.json({ error: 'Invalid credentials' }, { status: 400 });
+    return response
+      ? HttpResponse.json({ message: '비밀번호가 틀렸습니다.' }, { status: 400 })
+      : HttpResponse.json({ message: '회원을 찾을 수 없습니다.' }, { status: 404 });
   }),
 ];
