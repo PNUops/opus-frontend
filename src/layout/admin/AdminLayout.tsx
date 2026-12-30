@@ -1,5 +1,5 @@
 import { useMediaQuery } from '@react-hookz/web';
-import { Outlet, useMatches } from 'react-router-dom';
+import { Navigate, Outlet, useMatches } from 'react-router-dom';
 
 import useAuth from '@hooks/useAuth';
 import { parsePositiveId } from '@utils/id';
@@ -17,11 +17,7 @@ const AdminLayout = () => {
   const contestId = contestMatch ? parsePositiveId(contestMatch.params.contestId) : null;
 
   if (!isAdmin) {
-    return (
-      <div className="w-full rounded bg-white p-6 text-center shadow-md">
-        <p className="text-mainRed text-xl">관리자 권한이 없습니다.</p>
-      </div>
-    );
+    return <Navigate to="/" replace />;
   }
 
   return (
