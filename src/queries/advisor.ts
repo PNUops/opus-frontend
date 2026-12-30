@@ -25,10 +25,10 @@ export const advisorTeamSubmissionsOption = (contestId: number, teamId: number) 
     staleTime: 60 * 1000,
   });
 
-export const advisorFeedbackOption = (contestId: number, submissionId: number) =>
+export const advisorFeedbackOption = (contestId: number, teamId: number, submissionItemId: number) =>
   queryOptions({
-    queryKey: [...ADVISOR_ACTIVITY_QUERY_KEY, 'feedback', contestId, submissionId],
-    queryFn: () => getMyAdvisorFeedback(contestId, submissionId),
+    queryKey: [...ADVISOR_ACTIVITY_QUERY_KEY, 'feedback', contestId, teamId, submissionItemId],
+    queryFn: () => getMyAdvisorFeedback(contestId, teamId, submissionItemId),
     staleTime: 60 * 1000,
   });
 
@@ -36,7 +36,7 @@ export const invalidateAdvisorActivityQueries = (
   queryClient: QueryClient,
   contestId: number,
   teamId?: number,
-  submissionId?: number,
+  submissionItemId?: number,
 ) =>
   Promise.all([
     queryClient.invalidateQueries({ queryKey: [...ADVISOR_ACTIVITY_QUERY_KEY, 'contests'] }),
@@ -46,9 +46,9 @@ export const invalidateAdvisorActivityQueries = (
           queryKey: [...ADVISOR_ACTIVITY_QUERY_KEY, 'teamSubmissions', contestId, teamId],
         })
       : Promise.resolve(),
-    submissionId
+    submissionItemId
       ? queryClient.invalidateQueries({
-          queryKey: [...ADVISOR_ACTIVITY_QUERY_KEY, 'feedback', contestId, submissionId],
+          queryKey: [...ADVISOR_ACTIVITY_QUERY_KEY, 'feedback', contestId, teamId, submissionItemId],
         })
       : Promise.resolve(),
   ]);

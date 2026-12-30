@@ -17,7 +17,7 @@ test('잘못된 비밀번호 오류를 확인한 뒤 다시 입력해 로그인�
   await page.getByRole('button', { name: '로그인', exact: true }).click();
   expect((await rejected).status()).toBe(400);
   // Status prefixes for assistive technology may surround the visible message.
-  await expect(page.getByRole('status').getByText('로그인에 실패했어요.')).toBeVisible();
+  await expect(page.getByRole('status').getByText('가입하지 않은 아이디이거나, 잘못된 비밀번호입니다.')).toBeVisible();
   await expect(page).toHaveURL('/signin');
   await expect(page.getByRole('button', { name: '로그인', exact: true })).toBeEnabled();
   expect((await context.cookies()).filter((cookie) => cookie.name === 'access_token')).toEqual([]);
@@ -38,11 +38,19 @@ test('잘못된 비밀번호 오류를 확인한 뒤 다시 입력해 로그인�
   await expect(page).toHaveURL('/');
 });
 
+test('미등록 이메일과 비밀번호 불일치에 같은 안내를 표시한다', async ({ page }) => {
+  await page.getByLabel('이메일', { exact: true }).fill('unknown@pusan.ac.kr');
+  await page.getByLabel('비밀번호', { exact: true }).fill('mock-password');
+  await page.getByRole('button', { name: '로그인', exact: true }).click();
+  await expect(page.getByRole('status').getByText('가입하지 않은 아이디이거나, 잘못된 비밀번호입니다.')).toBeVisible();
+});
+
 test('새 테스트는 이전 로그인과 온보딩 확인 상태를 공유하지 않는다', async ({ page, context }) => {
   await expect(page.getByRole('button', { name: '로그인', exact: true })).toBeVisible();
   expect((await context.cookies()).filter((cookie) => cookie.name === 'access_token')).toEqual([]);
   await page.goto('/admin');
   await expect(page).toHaveURL('/');
+  await expect(page.getByRole('link', { name: /프로젝트 보기$/ }).first()).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL('/signin');
 });

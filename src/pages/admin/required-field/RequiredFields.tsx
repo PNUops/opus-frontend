@@ -1,6 +1,6 @@
 import React, { Dispatch, SetStateAction, useEffect } from 'react';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import Checkbox from '@components/ui/Checkbox';
+import Checkbox from '@components/ui/checkbox';
 import { RequiredFieldsDto } from '@dto/requiredFieldsDto';
 import { labelByField } from '@constants/requiredFields';
 import { getRequiredFields } from '@apis/requiredFields';
@@ -36,7 +36,7 @@ const RequiredFields: React.FC<RequiredFieldsProps> = ({ contestId, fields, onTo
               <Checkbox
                 checked={value}
                 onChange={(checked) => onToggle(key, checked)}
-                ariaLabel={`${labelByField[key]} 필수 여부`}
+                aria-label={`${labelByField[key]} 필수 여부`}
               />
             </div>
           </div>

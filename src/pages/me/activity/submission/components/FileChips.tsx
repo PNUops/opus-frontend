@@ -8,7 +8,7 @@ import { Button } from '@components/ui/button';
 interface FileChipsProps {
   files: SubmissionFileResponseDto[];
   /** 첨부파일 클릭 시 다운로드 */
-  onDownload: (file: SubmissionFileResponseDto) => void;
+  onDownload?: (file: SubmissionFileResponseDto) => void;
 }
 
 export const FileChips = ({ files, onDownload }: FileChipsProps) => {
@@ -22,7 +22,9 @@ export const FileChips = ({ files, onDownload }: FileChipsProps) => {
         <Button
           variant="unstyled"
           key={file.fileId}
-          onClick={() => onDownload(file)}
+          disabled={!onDownload}
+          title={onDownload ? file.fileName : '현재 역할에서는 파일 정보만 확인할 수 있어요.'}
+          onClick={() => onDownload?.(file)}
           className="bg-whiteGray hover:bg-lightGray flex max-w-xs items-center gap-2 rounded-md px-3 py-2"
         >
           <FileText size={16} className="text-midGray shrink-0" />

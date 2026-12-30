@@ -44,9 +44,9 @@ const VoteLogList = () => {
           <dt className="text-neutral-600 lg:sr-only">대상 팀</dt>
           <dd className="min-w-0 break-words lg:flex-1/6">{v.teamName}</dd>
           <dt className="text-neutral-600 lg:sr-only">투표자</dt>
-          <dd className="min-w-0 break-words lg:flex-1/6">{v.voterName}</dd>
+          <dd className="min-w-0 break-words lg:flex-1/6">{v.voterName?.trim() || '이름 정보 없음'}</dd>
           <dt className="text-neutral-600 lg:sr-only">이메일</dt>
-          <dd className="min-w-0 break-words lg:flex-1/3">{v.voterEmail ?? '-'}</dd>
+          <dd className="min-w-0 break-words lg:flex-1/3">{v.voterEmail?.trim() || '이메일 정보 없음'}</dd>
         </dl>
       ))}
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { changeMemberRoles, getRoleChangeBlockers } from '@apis/admin/member';
 import type { BaseMemberRole, RoleChangeBlockersDto } from '@dto/admin/memberDto';
 import { AdminActionButton } from '@components/admin/AdminActionButton';
-import Checkbox from '@components/ui/Checkbox';
+import Checkbox from '@components/ui/checkbox';
 import { useUserStore } from '@stores/useUserStore';
 import { AccountDialog, type AccountDialogProps } from './AccountDialog';
 import { AccountRoles } from './AccountRoles';
@@ -44,7 +44,9 @@ export const RoleChangeDialog = ({ member: initialMember, onClose, refreshMember
     }
   });
   const restriction = getAccountRestriction(member, userId);
-  const changed = roles.length > 0 && !sameRoles(getBaseRoles(member), roles);
+  const currentRoles = getBaseRoles(member);
+  const hasChanges = !sameRoles(currentRoles, roles);
+  const changed = roles.length > 0 && hasChanges;
   const requiresConsent = step === 'release' && blockers !== null && hasBlockers(blockers);
   const unavailable = action.unavailable || missing || !!restriction;
   const toggleRole = (role: BaseMemberRole, checked: boolean) => {
@@ -74,7 +76,7 @@ export const RoleChangeDialog = ({ member: initialMember, onClose, refreshMember
         return false;
       }
       await changeMemberRoles(member.memberId, {
-        currentRoles: getBaseRoles(member),
+        currentRoles,
         roles,
         releaseAssignments: hasBlockers(latest) && consent,
       });
@@ -87,6 +89,7 @@ export const RoleChangeDialog = ({ member: initialMember, onClose, refreshMember
         roles={roles}
         blockers={blockers}
         consent={consent}
+        hasChanges={hasChanges}
         pending={action.pending}
         unavailable={unavailable || !changed}
         error={
@@ -104,12 +107,16 @@ export const RoleChangeDialog = ({ member: initialMember, onClose, refreshMember
     <AccountDialog
       member={member}
       title="OPUS 역할 변경"
+      hasUnsavedChanges={hasChanges}
       description="서비스 전역 역할을 변경합니다."
       summary={
         <AccountMemberSummary member={member}>
-          <div className="space-y-2">
-            <p className="text-xs text-neutral-500">현재 역할</p>
-            <AccountRoles roles={member.roles} appearance="badge" />
+          <div role="status" aria-atomic="true" className="min-w-0 space-y-2">
+            <p className="grid text-xs text-neutral-500 [&>span]:col-start-1 [&>span]:row-start-1 [&>span]:aria-hidden:opacity-0 motion-safe:[&>span]:transition-opacity motion-safe:[&>span]:duration-200 motion-safe:[&>span]:ease-out">
+              <span aria-hidden={hasChanges}>현재 역할</span>
+              <span aria-hidden={!hasChanges}>변경 예정</span>
+            </p>
+            <AccountRoles roles={member.roles} selectedRoles={roles} appearance="badge" />
           </div>
         </AccountMemberSummary>
       }
@@ -122,35 +129,20 @@ export const RoleChangeDialog = ({ member: initialMember, onClose, refreshMember
         </AdminActionButton>
       }
     >
-      <>
-        <fieldset disabled={action.pending || unavailable} className="space-y-3">
-          <legend className="mb-3 text-sm font-medium">변경할 OPUS 역할 (복수 선택 · 필수)</legend>
-          <div className="grid grid-cols-2 gap-2.5 [&>div]:w-full">
-            {BASE_ROLE_OPTIONS.filter((option) => option.value !== 'ROLE_직원').map(({ value, label }) => (
-              <Checkbox
-                key={value}
-                checked={roles.includes(value)}
-                onChange={(checked) => toggleRole(value, checked)}
-                labelClassName="border-lightGray min-h-12 items-center rounded-md border px-3"
-              >
-                {label}
-              </Checkbox>
-            ))}
-          </div>
-        </fieldset>
-        <AccountNotice muted>
-          관리자 권한은 별도로 관리하며 이 변경으로 달라지지 않습니다. 기본 역할은 하나 이상 선택해야 합니다.
-        </AccountNotice>
-        <AccountNotice>
-          제거할 역할에 진행 중 대회의 팀 소속 또는 담당 배정이 있으면 배정 해제 확인 후 변경합니다.
-        </AccountNotice>
-        <fieldset disabled={action.pending || unavailable} className="border-lightGray border-t pt-4">
-          <legend className="text-sm font-medium">직원 역할</legend>
-          <Checkbox checked={roles.includes('ROLE_직원')} onChange={(checked) => toggleRole('ROLE_직원', checked)}>
-            직원
-          </Checkbox>
-        </fieldset>
-      </>
+      <fieldset disabled={action.pending || unavailable} className="min-w-0">
+        <legend className="mb-3 text-sm font-medium">변경할 OPUS 역할 (복수 선택 · 필수)</legend>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(6.25rem,1fr))] gap-2">
+          {BASE_ROLE_OPTIONS.map(({ value, label }) => (
+            <Checkbox key={value} checked={roles.includes(value)} onChange={(checked) => toggleRole(value, checked)}>
+              {label}
+            </Checkbox>
+          ))}
+        </div>
+      </fieldset>
+      <AccountNotice muted>역할은 1개 이상 선택해야 하며, 관리자 권한은 별도로 부여됩니다.</AccountNotice>
+      <AccountNotice>
+        제거할 역할에 진행 중 대회의 팀 소속 또는 담당 배정이 있으면 배정 해제 확인 후 변경합니다.
+      </AccountNotice>
       {restriction && (
         <p role="alert" className="text-mainRed text-sm">
           {restriction}

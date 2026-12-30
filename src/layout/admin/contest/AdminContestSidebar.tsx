@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { matchPath, NavLink, useLocation } from 'react-router-dom';
+import { Link, matchPath, NavLink, useLocation } from 'react-router-dom';
 
-import { adminContestSidebarSections, type AdminContestSidebarSection } from '@constants/adminSidebarData';
+import {
+  adminContestSidebarSections,
+  projectSection,
+  type AdminContestSidebarSection,
+} from '@constants/adminSidebarData';
 import { cn } from '@utils/classname';
 import { contestsOption } from '@queries/contest';
-import AdminContestSelect from './AdminContestSelect';
 import { Button } from '@components/ui/button';
 
 interface AdminContestSidebarProps {
@@ -42,29 +45,32 @@ const AdminContestSidebar = ({ contestId }: AdminContestSidebarProps) => {
     setOpenSectionTitle(activeSectionTitle);
   }, [activeSectionTitle]);
 
-  const handleSectionClose = () => setOpenSectionTitle(activeSectionTitle);
-
   if (!hasSelectedContest) return null;
 
   return (
     <>
-      <div className="mx-5 mt-6">
-        <AdminContestSelect contestId={contestId} />
-      </div>
-
-      <div className="mt-6 flex flex-col">
-        {adminContestSidebarSections.map((section) => (
-          <AdminContestSidebarSection
-            key={section.title}
-            contestId={contestId}
-            isActive={activeSectionTitle === section.title}
-            isOpen={openSectionTitle === section.title}
-            onClose={handleSectionClose}
-            onOpen={() => setOpenSectionTitle(section.title)}
-            onToggle={() => setOpenSectionTitle((current) => (current === section.title ? null : section.title))}
-            section={section}
-          />
-        ))}
+      <div className="flex flex-col">
+        {adminContestSidebarSections.map((section) =>
+          section === projectSection ? (
+            <Link
+              key={section.title}
+              to={getContestLinkPath(contestId, section.links[0].to)}
+              aria-current={activeSectionTitle === section.title ? 'location' : undefined}
+              className={contestLinkClass({ isActive: activeSectionTitle === section.title })}
+            >
+              {section.title}
+            </Link>
+          ) : (
+            <AdminContestSidebarSection
+              key={section.title}
+              contestId={contestId}
+              isActive={activeSectionTitle === section.title}
+              isOpen={openSectionTitle === section.title}
+              onToggle={() => setOpenSectionTitle((current) => (current === section.title ? null : section.title))}
+              section={section}
+            />
+          ),
+        )}
       </div>
     </>
   );
@@ -74,8 +80,6 @@ interface AdminContestSidebarSectionProps {
   contestId: number;
   isActive: boolean;
   isOpen: boolean;
-  onClose: () => void;
-  onOpen: () => void;
   onToggle: () => void;
   section: AdminContestSidebarSection;
 }
@@ -84,12 +88,10 @@ const AdminContestSidebarSection = ({
   contestId,
   isActive,
   isOpen,
-  onClose,
-  onOpen,
   onToggle,
   section,
 }: AdminContestSidebarSectionProps) => (
-  <section onMouseEnter={onOpen} onMouseLeave={onClose}>
+  <section>
     <Button
       variant="unstyled"
       className={cn(

@@ -51,7 +51,7 @@ test('학생으로 선택한 뒤 완료한 정보를 수정하고 변경된 이�
   await expect(code).toBeHidden();
   await email.fill('first@pusan.ac.kr');
   await sendCode.click();
-  await expect(page.getByRole('status')).toContainText('first@pusan.ac.kr로 인증 메일을 전송했어요');
+  await expect(page.getByRole('status')).toContainText('first@pusan.ac.kr로 인증 메일 발송을 요청했어요');
   await code.fill('123456');
   await page.getByRole('button', { name: '이름 수정한 이름 수정' }).click();
   await next.click();
@@ -73,10 +73,11 @@ test('학생으로 선택한 뒤 완료한 정보를 수정하고 변경된 이�
   await expect(email).toBeVisible();
   await expect(password).toBeHidden();
   await sendCode.click();
-  await expect(page.getByRole('status')).toContainText('updated@pusan.ac.kr로 인증 메일을 전송했어요');
+  await expect(page.getByRole('status')).toContainText('updated@pusan.ac.kr로 인증 메일 발송을 요청했어요');
   await expect(code).toHaveValue('');
   await code.fill('123456');
   await next.click();
+  await expect(password).toBeFocused();
   await expect(password).toHaveValue('Test123!');
   expect(verifiedEmails).toEqual(['first@pusan.ac.kr', 'updated@pusan.ac.kr']);
   expect(await submitSignUp(page)).toMatchObject({

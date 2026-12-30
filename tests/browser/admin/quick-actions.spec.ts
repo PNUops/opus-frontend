@@ -153,6 +153,7 @@ test('제출 항목 폼에 선택한 대회를 표시하고 취소할 수 있다
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/admin');
   await page.getByRole('button', { name: /항목 추가/ }).click();
+  await expect(page.getByRole('heading', { name: '제출 항목 추가', exact: true })).toBeFocused();
   await page.getByRole('button', { name: /제6회PNU창의융합SW해커톤/ }).click();
   const dialog = page.getByRole('dialog', { name: '제출 항목 추가' });
   await expect(dialog).toContainText('제6회PNU창의융합SW해커톤');
@@ -160,6 +161,46 @@ test('제출 항목 폼에 선택한 대회를 표시하고 취소할 수 있다
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(page.getByRole('button', { name: /항목 추가/ })).toBeFocused();
+});
+
+test('모바일 대회 선택 패널은 내려가는 모션을 마친 뒤 포커스를 돌려준다', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/admin');
+  const trigger = page.getByRole('button', { name: /공지 작성/ });
+  await trigger.click({ timeout: 60000 });
+  const panel = page.getByRole('dialog');
+  await expect(panel).toHaveCSS('animation-name', 'sheet-rise');
+  const finished = panel.evaluate(
+    (element) =>
+      new Promise<string>((resolve) => {
+        element.addEventListener('animationend', (event) => {
+          if (event instanceof AnimationEvent && event.target === element && event.animationName === 'sheet-fall')
+            resolve(event.animationName);
+        });
+      }),
+  );
+  await panel.getByRole('button', { name: '취소' }).click();
+  expect(await finished).toBe('sheet-fall');
+  await expect(panel).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
+test('모바일 진행 대회 패널은 검색 결과가 비어도 위치와 높이를 유지한다', async ({ page }) => {
+  await page.setViewportSize({ width: 350, height: 700 });
+  await page.goto('/admin', { waitUntil: 'domcontentloaded' });
+  const trigger = page.getByRole('button', { name: '표시할 대회 추가' }).first();
+  await trigger.click({ timeout: 60000 });
+  const picker = page.getByRole('dialog', { name: '진행 중인 대회 추가' });
+  await expect(picker.getByRole('heading')).toBeFocused();
+  await expect(picker).toHaveCSS('bottom', '0px');
+  const height = await picker.evaluate((el) => el.clientHeight);
+  const search = picker.getByRole('searchbox');
+  await search.fill('일치하지 않는 검색어');
+  await expect(picker.getByRole('status')).toContainText('검색 결과가 없습니다');
+  expect(await picker.evaluate((el) => el.clientHeight)).toBe(height);
+  await picker.getByRole('button', { name: '취소' }).click();
+  await expect(trigger).toBeFocused();
 });
 
 test('모바일 제출 항목에서 파일 형식을 삭제하고 스크롤 중 하단 버튼을 유지한다', async ({ page }) => {

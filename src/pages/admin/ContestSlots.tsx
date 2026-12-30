@@ -5,8 +5,8 @@ import { Plus, Search, X } from 'lucide-react';
 import { ButtonLoadingContent, ButtonLoadingIndicator } from '@components/ui/ButtonLoading';
 import { ContestResponseDto } from '@dto/contestsDto';
 import Input from '@components/Input';
-import { AdminActionButton } from '@components/admin';
-import { Dialog, DialogClose, DialogContent, DialogTitle } from '@components/ui/dialog';
+import { Dialog } from '@components/ui/dialog';
+import { ContestPickerContent } from './ContestPickerContent';
 import { patchChangeOngoingContest } from '@apis/contest';
 import { useToast } from '@hooks/useToast';
 import { contestsOption, currentContestOption } from '@queries/contest';
@@ -107,7 +107,7 @@ export const ContestSlots = () => {
           <Button
             variant="unstyled"
             key={`add-${index}`}
-            aria-label={`${ongoingContests.length + index + 1}번째 진행 중인 대회 추가`}
+            aria-label="표시할 대회 추가"
             aria-haspopup="dialog"
             disabled={changeOngoingContest.isPending}
             onClick={(event) => openPicker(event.currentTarget)}
@@ -116,6 +116,7 @@ export const ContestSlots = () => {
             <span className="group-hover:bg-mainBlue/10 flex size-8 shrink-0 items-center justify-center rounded-full bg-neutral-100 transition-colors">
               <Plus className="size-4" aria-hidden />
             </span>
+            표시할 대회 추가
           </Button>
         ))}
       </div>
@@ -139,46 +140,42 @@ export const ContestSlots = () => {
         </p>
       )}
       <Dialog open={isPickerOpen} onOpenChange={(open) => !changeOngoingContest.isPending && setIsPickerOpen(open)}>
-        <DialogContent
-          appearance="admin"
-          className="w-[480px]"
-          closeDisabled={changeOngoingContest.isPending}
-          aria-describedby="ongoing-contest-picker-description"
+        <ContestPickerContent
+          title="진행 중인 대회 추가"
+          description="추가할 대회를 선택하세요. 선택하면 메인 페이지에 바로 반영됩니다."
+          pending={changeOngoingContest.isPending}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             const trigger = addTriggerRef.current;
             if (trigger?.isConnected && !trigger.disabled) trigger.focus();
             else slotsRef.current?.focus();
           }}
+          search={
+            availableContests.length > 0 &&
+            !isFull && (
+              <div className="relative">
+                <Search
+                  className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-400"
+                  aria-hidden
+                />
+                <Input
+                  compact
+                  type="search"
+                  aria-label="대회 검색"
+                  placeholder="대회명 또는 카테고리 검색"
+                  value={search}
+                  disabled={changeOngoingContest.isPending}
+                  onChange={(event) => setSearch(event.target.value)}
+                  className="pl-10 text-sm"
+                />
+              </div>
+            )
+          }
         >
-          <div>
-            <DialogTitle>진행 중인 대회 추가</DialogTitle>
-            <p id="ongoing-contest-picker-description" className="mt-2 text-sm leading-6 text-neutral-500">
-              추가할 대회를 선택하세요. 선택하면 메인 페이지에 바로 반영됩니다.
-            </p>
-          </div>
-          {availableContests.length > 0 && !isFull && (
-            <div className="relative">
-              <Search
-                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-400"
-                aria-hidden
-              />
-              <Input
-                compact
-                type="search"
-                aria-label="대회 검색"
-                placeholder="대회명 또는 카테고리 검색"
-                value={search}
-                disabled={changeOngoingContest.isPending}
-                onChange={(event) => setSearch(event.target.value)}
-                className="pl-10 text-sm"
-              />
-            </div>
-          )}
-          <div className="max-h-72 overflow-y-auto" aria-busy={changeOngoingContest.isPending}>
+          <div aria-busy={changeOngoingContest.isPending}>
             {isFull ? (
               <p className="py-6 text-center text-sm leading-6 text-neutral-500">
-                이미 2개의 대회가 설정되어 있습니다.
+                이미 {MAX_ONGOING_CONTESTS}개의 대회가 설정되어 있습니다.
               </p>
             ) : availableContests.length === 0 ? (
               <div className="flex flex-col items-center gap-3 py-6 text-center">
@@ -235,14 +232,7 @@ export const ContestSlots = () => {
               대회를 추가하지 못했습니다. 잠시 후 다시 시도해 주세요.
             </p>
           )}
-          <div className="flex justify-end">
-            <DialogClose asChild>
-              <AdminActionButton variant="outline" disabled={changeOngoingContest.isPending}>
-                취소
-              </AdminActionButton>
-            </DialogClose>
-          </div>
-        </DialogContent>
+        </ContestPickerContent>
       </Dialog>
     </>
   );

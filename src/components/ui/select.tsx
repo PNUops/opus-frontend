@@ -202,6 +202,7 @@ export interface SelectOption<T extends Value> {
   value: T;
   label: string;
   menuLabel?: string;
+  disabled?: boolean;
 }
 
 export type SelectOptions<T extends Value> = readonly (
@@ -216,6 +217,7 @@ export interface OptionSelectProps<T extends Value> {
   placeholder?: string;
   disabled?: boolean;
   'aria-label'?: string;
+  'aria-describedby'?: string;
   id?: string;
   className?: string;
   open?: boolean;
@@ -226,10 +228,11 @@ export interface OptionSelectProps<T extends Value> {
 // Radix는 빈 문자열을 선택 해제로 사용하므로, '전체' 값과 숫자 ID도 고유한 문자열로 변환한다.
 const optionId = (value: Value) => `${typeof value}:${value}`;
 
-const renderOption = <T extends Value>({ value, label, menuLabel }: SelectOption<T>) => (
+const renderOption = <T extends Value>({ value, label, menuLabel, disabled }: SelectOption<T>) => (
   <SelectItem
     key={optionId(value)}
     value={optionId(value)}
+    disabled={disabled}
     className="focus:bg-whiteGray min-h-11 max-w-[calc(100vw-48px)] break-words whitespace-normal"
   >
     {menuLabel ?? label}
@@ -243,6 +246,7 @@ const OptionSelect = <T extends Value>({
   placeholder,
   disabled,
   'aria-label': ariaLabel,
+  'aria-describedby': ariaDescribedBy,
   id,
   className,
   open,
@@ -266,6 +270,7 @@ const OptionSelect = <T extends Value>({
       <SelectTrigger
         id={id}
         aria-label={ariaLabel ?? (id ? undefined : (selected?.label ?? placeholder))}
+        aria-describedby={ariaDescribedBy}
         className={className}
       >
         <SelectValue placeholder={placeholder}>{selected?.label}</SelectValue>

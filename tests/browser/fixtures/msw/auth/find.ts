@@ -6,7 +6,7 @@ export const handlers = [
       ? HttpResponse.json({ email: 'staff@pusan.ac.kr' })
       : new HttpResponse(null, { status: 404 }),
   ),
-  http.post('/api/sign-in/password-reset/email-auth', () => new HttpResponse(null, { status: 204 })),
+  http.post('/api/sign-in/password-reset/email-auth', () => new HttpResponse(null, { status: 201 })),
   http.patch('/api/sign-in/password-reset/email-auth', async ({ request }) => {
     const { authCode } = (await request.json()) as { authCode: string };
     return authCode === '123456'

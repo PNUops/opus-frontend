@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { unstable_usePrompt } from 'react-router-dom';
+import { contestsOption } from '@queries/contest';
 import Input from '@components/Input';
 import { patchContest } from '@apis/contest';
 import { useToast } from '@hooks/useToast';
@@ -26,6 +28,17 @@ const ContestEdit = () => {
   useEffect(() => {
     if (prevName) setContestName(prevName);
   }, [prevName]);
+
+  const previousCategory = queryClient
+    .getQueryData(contestsOption().queryKey)
+    ?.find((contest) => contest.contestId === contestId)?.categoryId;
+  unstable_usePrompt({
+    when: ({ currentLocation, nextLocation }) =>
+      currentLocation.pathname !== nextLocation.pathname &&
+      ((!!prevName && contestName !== prevName) ||
+        (!!categoryId && previousCategory !== undefined && categoryId !== String(previousCategory))),
+    message: '저장하지 않은 변경사항이 있어요. 이동할까요?',
+  });
 
   const handleEdit = () => {
     if (!contestName) {

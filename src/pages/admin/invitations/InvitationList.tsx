@@ -2,18 +2,11 @@ import Pagination from '@components/Pagination';
 import { Button } from '@components/ui/button';
 import { AdminActionButton } from '@components/admin';
 import { AdminResponsiveList, type AdminListColumn } from '@components/admin/AdminResponsiveList';
-import { Chip, type ChipProps } from '@components/ui/chip';
-import type { InvitationPage, InvitationRow, InvitationStatus } from '@dto/invitationDto';
+import type { InvitationPage, InvitationRow } from '@dto/invitationDto';
 import { intervalMs } from '@utils/invitation';
 import type { InvitationAction } from './InvitationDialog';
 import { displayTime, remainingTime, statusLabels } from './invitationDisplay';
-
-const statusChips: Record<InvitationStatus, Pick<ChipProps, 'variant' | 'className'>> = {
-  PENDING: { variant: 'primary' },
-  ACCEPTED: { className: 'bg-green-50 text-green-700' },
-  EXPIRED: { className: 'bg-orange-50 text-orange-700' },
-  CANCELED: { variant: 'muted' },
-};
+import { InvitationStatusChip } from './InvitationStatusChip';
 
 const InvitationTime = ({ row }: { row: InvitationRow }) => {
   if (row.status === 'PENDING' && row.expiresAt)
@@ -34,19 +27,20 @@ const InvitationTime = ({ row }: { row: InvitationRow }) => {
 };
 
 interface InvitationListProps {
-  data: InvitationPage;
+  data?: InvitationPage;
+  loading: boolean;
   page: number;
   onPageChange: (page: number) => void;
   open: (action: InvitationAction) => void;
   emptyText: string;
 }
-const InvitationList = ({ data, page, onPageChange, open, emptyText }: InvitationListProps) => {
+const InvitationList = ({ data, loading, page, onPageChange, open, emptyText }: InvitationListProps) => {
   const columns: AdminListColumn<InvitationRow>[] = [
     {
       key: 'recipient',
       label: '초대 대상',
       render: (row) => (
-        <span className="grid gap-1">
+        <span className="grid grid-cols-1 gap-1 [overflow-wrap:anywhere]">
           {row.status === 'ACCEPTED' ? (
             <Button
               variant="link"
@@ -63,32 +57,35 @@ const InvitationList = ({ data, page, onPageChange, open, emptyText }: Invitatio
         </span>
       ),
     },
-    { key: 'contest', label: '대상 대회', render: (row) => row.contestName },
+    {
+      key: 'contest',
+      label: '대상 대회',
+      className: '[overflow-wrap:anywhere] break-keep',
+      render: (row) => row.contestName,
+    },
     {
       key: 'status',
       label: '초대 상태',
-      render: (row) => (
-        <Chip size="sm" shape="pill" {...statusChips[row.status]}>
-          {statusLabels[row.status]}
-        </Chip>
-      ),
+      className: 'w-32',
+      render: (row) => <InvitationStatusChip status={row.status} />,
     },
-    { key: 'time', label: '수락 기한 / 처리 일시', render: (row) => <InvitationTime row={row} /> },
+    { key: 'time', label: '수락 기한 / 처리 일시', className: 'w-48', render: (row) => <InvitationTime row={row} /> },
   ];
 
   return (
-    <section className="min-w-0" aria-label="초대 검색 결과">
+    <section className="flex min-w-0 flex-col gap-6" aria-label="초대 검색 결과">
       <AdminResponsiveList
         label="외부멘토 초대 목록"
         columns={columns}
         primaryKey="recipient"
         getKey={(row) => row.invitationId}
-        tableClassName="border-y border-lightGray min-w-[680px] [&_th]:text-xs"
-        items={data.content}
+        tableClassName="min-w-[680px] table-fixed [&_th:last-child]:w-44"
+        loading={loading}
+        items={data?.content ?? []}
         emptyText={emptyText}
         actions={(row) =>
           (row.status === 'PENDING' || row.status === 'EXPIRED') && (
-            <div className="flex flex-wrap items-center gap-1">
+            <>
               <AdminActionButton size="sm" variant="outline" onClick={() => open({ kind: 'reissue', row })}>
                 재발급
               </AdminActionButton>
@@ -96,17 +93,17 @@ const InvitationList = ({ data, page, onPageChange, open, emptyText }: Invitatio
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="text-destructive min-h-9 px-2 text-sm hover:underline"
+                  className="text-destructive"
                   onClick={() => open({ kind: 'cancel', row })}
                 >
                   취소
                 </Button>
               )}
-            </div>
+            </>
           )
         }
       />
-      {data.content.length > 0 && (
+      {data && data.content.length > 0 && (
         <Pagination currentPage={page} totalPages={data.totalPages} onPageChange={onPageChange} />
       )}
     </section>
