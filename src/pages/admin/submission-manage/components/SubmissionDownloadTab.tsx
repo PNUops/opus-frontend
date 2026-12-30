@@ -1,11 +1,11 @@
 import { AdminResponsiveList } from '@components/admin/AdminResponsiveList';
 import { AdminMobileFilters } from '@components/admin/AdminMobileFilters';
 import { useMemo, useState } from 'react';
-import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { Download, RefreshCw } from 'lucide-react';
 
 import { AdminActionButton } from '@components/admin';
-import Checkbox from '@components/ui/Checkbox';
+import Checkbox from '@components/ui/checkbox';
 import { AdminFilterSelect } from '@components/admin/AdminFilterSelect';
 import { useToast } from '@hooks/useToast';
 import { useContestIdOrRedirect } from '@hooks/useId';
@@ -16,6 +16,7 @@ import { getApiErrorMessage } from '@utils/error';
 import type { SubmissionArchiveResponseDto, SubmissionDownloadTargetDto } from '@dto/submissionDto';
 import { Button } from '@components/ui/button';
 
+const emptyArchives: SubmissionArchiveResponseDto[] = [];
 const rowKey = (archive: SubmissionArchiveResponseDto) => `${archive.submissionTypeId}-${archive.trackId}`;
 
 /** bytes → 사람이 읽기 쉬운 용량 (MB/GB) */
@@ -43,8 +44,11 @@ export const SubmissionDownloadTab = () => {
   const [trackFilter, setTrackFilter] = useState('');
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
 
-  const { data } = useSuspenseQuery(submissionDownloadsOption(contestId));
-  const archives = data.targets;
+  const { data, isPending } = useQuery({
+    ...submissionDownloadsOption(contestId),
+    throwOnError: (_error, query) => query.state.data === undefined,
+  });
+  const archives = data?.targets ?? emptyArchives;
 
   const downloadMutation = useMutation({
     mutationFn: (targets: SubmissionDownloadTargetDto[]) => postSubmissionDownloads(contestId, targets),
@@ -91,7 +95,10 @@ export const SubmissionDownloadTab = () => {
     [archives, typeFilter, trackFilter],
   );
 
-  const isAllSelected = filteredArchives.length > 0 && filteredArchives.every((a) => selectedKeys.has(rowKey(a)));
+  const selectedCount = filteredArchives.reduce(
+    (count, archive) => count + Number(selectedKeys.has(rowKey(archive))),
+    0,
+  );
 
   const toggleRow = (key: string) => {
     setSelectedKeys((prev) => {
@@ -116,14 +123,20 @@ export const SubmissionDownloadTab = () => {
     setSelectedKeys(new Set());
   };
 
+  const selectedTargets = archives.filter((archive) => selectedKeys.has(rowKey(archive))).map(toTarget);
   const handleDownloadSelected = () => {
-    if (selectedKeys.size === 0) return;
-    const targets = archives.filter((a) => selectedKeys.has(rowKey(a))).map(toTarget);
-    downloadMutation.mutate(targets);
+    if (selectedTargets.length > 0) downloadMutation.mutate(selectedTargets);
   };
 
   const handleDownloadRow = (archive: SubmissionArchiveResponseDto) => {
     downloadMutation.mutate([toTarget(archive)]);
+  };
+
+  const selectAllProps = {
+    checked: selectedCount > 0 && selectedCount === filteredArchives.length,
+    indeterminate: selectedCount > 0 && selectedCount < filteredArchives.length,
+    disabled: filteredArchives.length === 0,
+    onChange: toggleAll,
   };
 
   return (
@@ -154,19 +167,19 @@ export const SubmissionDownloadTab = () => {
           size="sm"
           className="max-lg:min-h-11"
           onClick={handleDownloadSelected}
-          disabled={selectedKeys.size === 0 || downloadMutation.isPending}
+          disabled={selectedTargets.length === 0 || downloadMutation.isPending}
         >
           <Download size={16} />
           선택 다운로드
         </AdminActionButton>
       </div>
 
-      <div className="flex min-h-11 items-center gap-2 text-sm lg:hidden">
-        <Checkbox checked={isAllSelected} onChange={toggleAll} ariaLabel="표시된 항목 전체 선택" touchTarget />
+      <Checkbox {...selectAllProps} aria-label="표시된 항목 전체 선택" className="lg:hidden">
         전체 선택
-      </div>
+      </Checkbox>
       <AdminResponsiveList
         label="제출 파일 다운로드 목록"
+        loading={isPending}
         items={filteredArchives}
         getKey={rowKey}
         primaryKey="name"
@@ -176,13 +189,12 @@ export const SubmissionDownloadTab = () => {
           {
             key: 'selection',
             label: '선택',
-            header: <Checkbox checked={isAllSelected} onChange={toggleAll} ariaLabel="전체 선택" />,
+            header: <Checkbox {...selectAllProps} aria-label="전체 선택" />,
             render: (archive) => (
               <Checkbox
-                touchTarget
                 checked={selectedKeys.has(rowKey(archive))}
                 onChange={() => toggleRow(rowKey(archive))}
-                ariaLabel={`${archive.submissionItemName} ${archive.trackName} 선택`}
+                aria-label={`${archive.submissionItemName} ${archive.trackName} 선택`}
               />
             ),
           },

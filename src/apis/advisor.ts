@@ -1,4 +1,4 @@
-import axios, { type AxiosResponse } from 'axios';
+import axios from 'axios';
 
 import type {
   AdvisorFeedbackDto,
@@ -44,11 +44,12 @@ export const getAdvisorTeamSubmissions = async (
 
 export const getMyAdvisorFeedback = async (
   contestId: number,
-  submissionId: number,
+  teamId: number,
+  submissionItemId: number,
 ): Promise<AdvisorFeedbackDto | null> => {
   try {
     const res = await apiClient.get<AdvisorFeedbackDto>(
-      `/contests/${contestId}/submissions/${submissionId}/feedbacks/me`,
+      `/contests/${contestId}/teams/${teamId}/submission-items/${submissionItemId}/feedbacks/me`,
     );
     return res.data;
   } catch (error) {
@@ -62,39 +63,16 @@ export const getMyAdvisorFeedback = async (
 
 export const putAdvisorFeedback = async (
   contestId: number,
-  submissionId: number,
+  teamId: number,
+  submissionItemId: number,
   payload: PutAdvisorFeedbackRequestDto,
 ) => {
   const res = await apiClient.put(
-    `/contests/${contestId}/submissions/${submissionId}/feedbacks`,
+    `/contests/${contestId}/teams/${teamId}/submission-items/${submissionItemId}/feedbacks`,
     createAdvisorFeedbackFormData(payload),
     {
       headers: { 'Content-Type': 'multipart/form-data' },
     },
   );
   return res.data;
-};
-
-export const getAdvisorSubmissionFile = async (
-  contestId: number,
-  submissionId: number,
-  fileId: number,
-): Promise<AxiosResponse<Blob>> => {
-  return apiClient.get<Blob>(`/contests/${contestId}/submissions/${submissionId}/files/${fileId}`, {
-    responseType: 'blob',
-  });
-};
-
-export const getAdvisorFeedbackFile = async (
-  contestId: number,
-  submissionId: number,
-  feedbackId: number,
-  fileId: number,
-): Promise<AxiosResponse<Blob>> => {
-  return apiClient.get<Blob>(
-    `/contests/${contestId}/submissions/${submissionId}/feedbacks/${feedbackId}/files/${fileId}`,
-    {
-      responseType: 'blob',
-    },
-  );
 };

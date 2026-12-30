@@ -172,6 +172,7 @@ const AppRoutes = () =>
                 { path: 'projects', element: <ProjectManagePage /> },
                 // 프로젝트 생성
                 { path: 'projects/create', element: <ProjectEditPage /> },
+                { path: 'projects/:teamId/edit', element: <ProjectEditPage /> },
                 // 제출 자료
                 { path: 'submission-manage', element: <SubmissionManagePage /> },
                 { path: 'sort', element: <SortManagePage /> },

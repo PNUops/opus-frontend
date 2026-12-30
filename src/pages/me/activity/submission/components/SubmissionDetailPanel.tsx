@@ -1,3 +1,4 @@
+import { useUserStore } from '@stores/useUserStore';
 import { Skeleton } from '@components/ui/skeleton';
 import { ReactNode, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -39,6 +40,7 @@ interface SubmissionDetailPanelProps {
 }
 
 export const SubmissionDetailPanel = ({ contestId, teamId, item }: SubmissionDetailPanelProps) => {
+  const isAdmin = useUserStore((state) => state.user?.roles.includes('ROLE_관리자'));
   const toast = useToast();
   const queryClient = useQueryClient();
   const [uploadOpen, setUploadOpen] = useState(false);
@@ -53,44 +55,37 @@ export const SubmissionDetailPanel = ({ contestId, teamId, item }: SubmissionDet
   const files = detail?.files ?? [];
 
   // 피드백 목록 조회
-  const { data: feedbacks = [] } = useQuery(submissionFeedbacksOption(contestId, item.submissionId ?? 0));
+  const feedback = useQuery(submissionFeedbacksOption(contestId, teamId, item.submissionItemId));
 
-  // 확인 메모 조회 — 제출된 항목에만 메모 작성 가능
-  const { data: memo = null, isLoading: isMemoLoading } = useQuery(
-    confirmMemoOption(contestId, teamId, item.submissionId ?? 0),
-  );
+  const {
+    data: memo = null,
+    isLoading: isMemoLoading,
+    isError: memoFailed,
+  } = useQuery(confirmMemoOption(contestId, teamId, item.submissionItemId));
 
   const invalidateMemo = () =>
-    queryClient.invalidateQueries(confirmMemoOption(contestId, teamId, item.submissionId ?? 0));
+    queryClient.invalidateQueries(confirmMemoOption(contestId, teamId, item.submissionItemId));
 
   const saveMemoMutation = useMutation({
     mutationFn: (content: string) =>
       memo
-        ? patchConfirmMemo(contestId, teamId, item.submissionId ?? 0, content)
-        : postConfirmMemo(contestId, teamId, item.submissionId ?? 0, content),
-    onSuccess: () => {
-      invalidateMemo();
+        ? patchConfirmMemo(contestId, teamId, item.submissionItemId, content)
+        : postConfirmMemo(contestId, teamId, item.submissionItemId, content),
+    onSuccess: async () => {
+      await invalidateMemo();
       toast(memo ? '메모를 수정했어요.' : '메모를 저장했어요.', 'success');
     },
     onError: (error) => toast(getApiErrorMessage(error, '메모 저장에 실패했어요.'), 'error'),
   });
 
   const deleteMemoMutation = useMutation({
-    mutationFn: () => deleteConfirmMemo(contestId, teamId, item.submissionId ?? 0),
-    onSuccess: () => {
-      invalidateMemo();
+    mutationFn: () => deleteConfirmMemo(contestId, teamId, item.submissionItemId),
+    onSuccess: async () => {
+      await invalidateMemo();
       toast('메모를 삭제했어요.', 'success');
     },
     onError: (error) => toast(getApiErrorMessage(error, '메모 삭제에 실패했어요.'), 'error'),
   });
-
-  const handleSaveMemo = (content: string) => {
-    if (item.submissionId === null) {
-      toast('제출 후 메모를 작성할 수 있어요.', 'error');
-      return;
-    }
-    saveMemoMutation.mutate(content);
-  };
 
   // 제출 파일 단건 다운로드
   const handleDownloadFile = async (file: SubmissionFileResponseDto) => {
@@ -105,9 +100,8 @@ export const SubmissionDetailPanel = ({ contestId, teamId, item }: SubmissionDet
 
   // 피드백 첨부파일 단건 다운로드
   const handleDownloadFeedbackFile = async (feedbackId: number, file: SubmissionFileResponseDto) => {
-    if (item.submissionId === null) return;
     try {
-      const response = await getFeedbackFileDownload(contestId, item.submissionId, feedbackId, file.fileId);
+      const response = await getFeedbackFileDownload(contestId, teamId, item.submissionItemId, feedbackId, file.fileId);
       downloadFromResponse(response, file.fileName);
     } catch (error) {
       toast(getApiErrorMessage(error, '파일 다운로드에 실패했어요.'), 'error');
@@ -173,24 +167,44 @@ export const SubmissionDetailPanel = ({ contestId, teamId, item }: SubmissionDet
 
         <div className="flex flex-col gap-2">
           <span className="text-midGray text-sm">제출 파일</span>
-          <FileChips files={files} onDownload={handleDownloadFile} />
+          <FileChips files={files} onDownload={isAdmin ? handleDownloadFile : undefined} />
         </div>
       </section>
 
       {/* 피드백 */}
       <section className="flex flex-col gap-3">
         <h4 className="text-darkGray text-base font-bold">피드백</h4>
-        <FeedbackList feedbacks={feedbacks} onDownloadFile={handleDownloadFeedbackFile} />
+        {feedback.isError ? (
+          <p role="alert">피드백을 불러오지 못했어요.</p>
+        ) : feedback.isPending ? (
+          <Skeleton className="h-16 w-full rounded-lg" />
+        ) : (
+          <FeedbackList
+            contestId={contestId}
+            teamId={teamId}
+            itemId={item.submissionItemId}
+            feedbacks={feedback.data}
+            onDownloadFile={handleDownloadFeedbackFile}
+          />
+        )}
       </section>
 
       {/* 확인 메모 */}
       <section className="flex flex-col gap-2">
         <h4 className="text-darkGray text-base font-bold">확인 메모 (선택)</h4>
         <p className="text-midGray text-sm">피드백을 확인하고 메모로 정리해 프로젝트 개선에 활용해보세요.</p>
-        {isMemoLoading ? (
+        {memoFailed ? (
+          <p role="alert">확인 메모를 불러오지 못했어요.</p>
+        ) : isMemoLoading ? (
           <Skeleton className="h-16 w-full rounded-lg" />
         ) : (
-          <ConfirmMemo memo={memo} onSave={handleSaveMemo} onDelete={() => deleteMemoMutation.mutate()} />
+          <ConfirmMemo
+            key={`${teamId}-${item.submissionItemId}`}
+            memo={memo}
+            busy={saveMemoMutation.isPending || deleteMemoMutation.isPending}
+            onSave={(content, saved) => saveMemoMutation.mutate(content, { onSuccess: saved })}
+            onDelete={() => deleteMemoMutation.mutate()}
+          />
         )}
       </section>
 

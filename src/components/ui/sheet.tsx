@@ -28,8 +28,7 @@ const sheetVariants = cva(
   {
     variants: {
       side: {
-        bottom:
-          'inset-x-0 bottom-0 w-full rounded-t-2xl border-t data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom',
+        bottom: 'bottom-sheet-motion inset-x-0 bottom-0 w-full rounded-t-2xl border-t',
         right:
           'inset-y-0 right-0 h-full w-3/4 border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-md',
         left: 'inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-md',
@@ -48,7 +47,7 @@ interface SheetContentProps
 const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Content>, SheetContentProps>(
   ({ side = 'right', className, children, ...props }, ref) => (
     <SheetPrimitive.Portal>
-      <SheetOverlay />
+      <SheetOverlay className={side === 'bottom' ? 'sheet-backdrop' : undefined} />
       <SheetPrimitive.Content
         ref={ref}
         aria-describedby={undefined}

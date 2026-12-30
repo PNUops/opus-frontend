@@ -93,38 +93,56 @@ export const notificationScenarioHandlers = [
       })),
     });
   }),
-  http.get(`${api}/contests/:contestId/submissions/:submissionId/feedbacks/me`, ({ request, params }) => {
-    const { contestId, submissionId } = params as { contestId: string; submissionId: string };
-    if (!isAdvisor(request) || !getSubmission(contestId, submissionId)) return forbidden();
-    const feedback = scenarioFeedbacks.get(`${contestId}:${submissionId}`);
-    return feedback ? HttpResponse.json(feedback) : new HttpResponse(null, { status: 404 });
-  }),
-  http.put(`${api}/contests/:contestId/submissions/:submissionId/feedbacks`, async ({ request, params }) => {
-    const { contestId, submissionId } = params as { contestId: string; submissionId: string };
-    if (!isAdvisor(request) || !getSubmission(contestId, submissionId)) return forbidden();
-    const body = await request.formData();
-    const description = String(body.get('description') ?? '');
-    await delay(800);
-    if (description.includes('[실패]'))
-      return HttpResponse.json({ message: 'MSW 저장 실패 시나리오' }, { status: 500 });
-    const key = `${contestId}:${submissionId}`;
-    const previous = scenarioFeedbacks.get(key);
-    const removed = body.getAll('removeFileIds').map(Number);
-    const files = (previous?.files ?? []).filter((file) => !removed.includes(file.fileId));
-    const uploaded = body.getAll('files').filter((file): file is File => typeof file !== 'string');
-    const now = new Date().toISOString();
-    scenarioFeedbacks.set(key, {
-      feedbackId: Number(submissionId),
-      description,
-      createdAt: previous?.createdAt ?? now,
-      updatedAt: now,
-      files: [
-        ...files,
-        ...uploaded.map((file, index) => ({ fileId: Date.now() + index, fileName: file.name, fileSize: file.size })),
-      ],
-    });
-    return HttpResponse.json(scenarioFeedbacks.get(key));
-  }),
+  http.get(
+    `${api}/contests/:contestId/teams/:teamId/submission-items/:submissionItemId/feedbacks/me`,
+    ({ request, params }) => {
+      const { contestId, teamId, submissionItemId } = params as Record<string, string>;
+      if (!hasTeam(contestId, teamId)) return forbidden();
+      const item = scenarioSubmissions(Number(contestId), Number(teamId)).find(
+        (row) => row.submissionItemId === Number(submissionItemId),
+      );
+      if (!item || !item.submissionId) return forbidden();
+      const submissionId = String(item.submissionId);
+      if (!isAdvisor(request) || !getSubmission(contestId, submissionId)) return forbidden();
+      const feedback = scenarioFeedbacks.get(`${contestId}:${submissionId}`);
+      return feedback ? HttpResponse.json(feedback) : new HttpResponse(null, { status: 404 });
+    },
+  ),
+  http.put(
+    `${api}/contests/:contestId/teams/:teamId/submission-items/:submissionItemId/feedbacks`,
+    async ({ request, params }) => {
+      const { contestId, teamId, submissionItemId } = params as Record<string, string>;
+      if (!hasTeam(contestId, teamId)) return forbidden();
+      const item = scenarioSubmissions(Number(contestId), Number(teamId)).find(
+        (row) => row.submissionItemId === Number(submissionItemId),
+      );
+      if (!item || !item.submissionId) return forbidden();
+      const submissionId = String(item.submissionId);
+      if (!isAdvisor(request) || !getSubmission(contestId, submissionId)) return forbidden();
+      const body = await request.formData();
+      const description = String(body.get('description') ?? '');
+      await delay(800);
+      if (description.includes('[실패]'))
+        return HttpResponse.json({ message: 'MSW 저장 실패 시나리오' }, { status: 500 });
+      const key = `${contestId}:${submissionId}`;
+      const previous = scenarioFeedbacks.get(key);
+      const removed = body.getAll('removeFileIds').map(Number);
+      const files = (previous?.files ?? []).filter((file) => !removed.includes(file.fileId));
+      const uploaded = body.getAll('files').filter((file): file is File => typeof file !== 'string');
+      const now = new Date().toISOString();
+      scenarioFeedbacks.set(key, {
+        feedbackId: Number(submissionId),
+        description,
+        createdAt: previous?.createdAt ?? now,
+        updatedAt: now,
+        files: [
+          ...files,
+          ...uploaded.map((file, index) => ({ fileId: Date.now() + index, fileName: file.name, fileSize: file.size })),
+        ],
+      });
+      return HttpResponse.json(scenarioFeedbacks.get(key));
+    },
+  ),
   http.get(`${api}/contests/:contestId/submissions`, ({ request, params }) => {
     const contestId = String(params.contestId);
     const teamId = new URL(request.url).searchParams.get('teamId') ?? '';
@@ -170,24 +188,35 @@ export const notificationScenarioHandlers = [
       feedbackCount: 1,
     });
   }),
-  http.get(`${api}/contests/:contestId/submissions/:submissionId/feedbacks`, ({ request, params }) => {
-    const { contestId, submissionId } = params as { contestId: string; submissionId: string };
-    const found = getSubmission(contestId, submissionId);
-    if (!found || !canReadTeam(request, contestId, String(found.project.teamId))) return forbidden();
-    return HttpResponse.json([
-      {
-        feedbackId: 1,
-        memberId: 31,
-        memberName: '박지윤',
-        memberRoleType: 'ROLE_교수',
-        description: `${found.submission.submissionItemName} 피드백입니다.`,
-        createdAt: '2026-10-27T10:00:00',
-        updatedAt: '2026-10-27T10:00:00',
-        files: [],
-      },
-    ]);
-  }),
-  http.get(`${api}/contests/:contestId/teams/:teamId/submissions/:submissionId/memos`, () => HttpResponse.json(null)),
+  http.get(
+    `${api}/contests/:contestId/teams/:teamId/submission-items/:submissionItemId/feedbacks`,
+    ({ request, params }) => {
+      const { contestId, teamId, submissionItemId } = params as Record<string, string>;
+      if (!hasTeam(contestId, teamId)) return forbidden();
+      const item = scenarioSubmissions(Number(contestId), Number(teamId)).find(
+        (row) => row.submissionItemId === Number(submissionItemId),
+      );
+      if (!item || !item.submissionId) return forbidden();
+      const submissionId = String(item.submissionId);
+      const found = getSubmission(contestId, submissionId);
+      if (!found || !canReadTeam(request, contestId, String(found.project.teamId))) return forbidden();
+      return HttpResponse.json([
+        {
+          feedbackId: 1,
+          memberId: 31,
+          memberName: '박지윤',
+          memberRoleType: 'ROLE_교수',
+          description: `${found.submission.submissionItemName} 피드백입니다.`,
+          createdAt: '2026-10-27T10:00:00',
+          updatedAt: '2026-10-27T10:00:00',
+          files: [],
+        },
+      ]);
+    },
+  ),
+  http.get(`${api}/contests/:contestId/teams/:teamId/submission-items/:submissionItemId/memos`, () =>
+    HttpResponse.json(null),
+  ),
   http.get(`${api}/teams/:teamId`, ({ params }) => {
     const teamId = Number(params.teamId);
     if (![101, 102, 103, 104].includes(teamId)) return new HttpResponse(null, { status: 404 });

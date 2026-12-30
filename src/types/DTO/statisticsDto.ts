@@ -21,7 +21,7 @@ export interface VoteStatsDto {
 
 export interface VoteLogItemDto {
   teamName: string;
-  voterName: string;
-  voterEmail: string;
+  voterName: string | null;
+  voterEmail: string | null;
   votedAt: string;
 }

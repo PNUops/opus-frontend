@@ -12,6 +12,7 @@ export const WithdrawalHistoryDialog = ({ member, onClose }: Pick<AccountDialogP
   const history = query.data;
   return (
     <AccountDialog
+      mobileHistorySheet
       member={member}
       title="탈퇴 처리 내역"
       description="탈퇴 정보와 기존 기록의 보존 정책을 확인합니다."

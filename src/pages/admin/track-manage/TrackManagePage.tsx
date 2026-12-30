@@ -13,6 +13,7 @@ import {
 import { Dialog, DialogTrigger } from '@components/ui/dialog';
 import { getContestTracks, createContestTrack, updateContestTrack, deleteContestTrack } from '@apis/track';
 import { TrackDeleteConfirmModal, TrackModal } from './TrackModal';
+import { TrackThumbnail } from './TrackThumbnail';
 import { useContestIdOrRedirect } from '@hooks/useId';
 import { getApiErrorMessage } from '@utils/error';
 
@@ -107,13 +108,15 @@ const TrackManagePage = () => {
             <AdminCardCreateButton>+ 새 분과</AdminCardCreateButton>
           </DialogTrigger>
         </AdminHeader>
-        <TrackModal
-          isPending={isCreating}
-          isError={createFailed}
-          type="create"
-          onSubmit={handleCreateTrack}
-          onClose={() => setCreateOpen(false)}
-        />
+        {createOpen && (
+          <TrackModal
+            isPending={isCreating}
+            isError={createFailed}
+            type="create"
+            onSubmit={handleCreateTrack}
+            onClose={() => setCreateOpen(false)}
+          />
+        )}
       </Dialog>
       <div className="h-[35px]" />
       <AdminQueryState query={listQuery}>
@@ -164,7 +167,9 @@ const TrackManagePage = () => {
               handleEditTrack(editTarget.id, trackName);
             }}
             onClose={() => setEditTarget(null)}
-          />
+          >
+            <TrackThumbnail contestId={contestId} trackId={editTarget.id} />
+          </TrackModal>
         )}
       </Dialog>
       <Dialog

@@ -96,6 +96,8 @@ export interface FormTeamMember {
   isNew: boolean;
 }
 
+const missingTeamThumbnail: ThumbnailResult = { status: 'error', code: 'THUMBNAIL_NOTFOUND' };
+
 const getteamMemberName = (member: TeamDetailDto['teamMembers'][number]) => member.teamMemberName.trim();
 
 const getMemberId = (member: TeamDetailDto['teamMembers'][number]) => member.memberId;
@@ -322,7 +324,7 @@ export const useProjectForm = () => {
   });
   const requiredFields = requiredFieldsData ?? defaultRequiredFields;
 
-  const { data: thumbnailResult } = useQuery<ThumbnailResult>({
+  const { data: displayedThumbnail } = useQuery<ThumbnailResult>({
     queryKey: teamThumbnailQueryKey(teamId),
     queryFn: async () => {
       if (teamId === null) throw new Error('teamId is null');
@@ -331,6 +333,9 @@ export const useProjectForm = () => {
     enabled: teamId !== null,
     refetchInterval: (query) => (query.state.data?.status === 'processing' ? 1500 : false),
   });
+
+  const thumbnailResult =
+    projectData && (projectData.hasThumbnail === false ? missingTeamThumbnail : displayedThumbnail);
 
   const { data: posterResult } = useQuery<PosterResult>({
     queryKey: ['poster', teamId],

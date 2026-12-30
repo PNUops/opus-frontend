@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { UseSuspenseQueryResult } from '@tanstack/react-query';
 import dayjs from 'dayjs';
-import { AdminResponsiveList, type AdminListColumn } from '@components/admin/AdminResponsiveList';
+import { AdminListSkeleton, AdminResponsiveList, type AdminListColumn } from '@components/admin/AdminResponsiveList';
 import { AdminPopoverMenu } from '@components/admin/AdminPopover';
 import { AdminQueryState } from '@components/admin/AdminQueryState';
 import Tag from '@components/Tag';
@@ -15,31 +15,90 @@ import { WithdrawalDialog } from './WithdrawalDialog';
 import { WithdrawalHistoryDialog } from './WithdrawalHistoryDialog';
 import { getMemberErrorMessage } from '../memberError';
 import { Button } from '@components/ui/button';
+import { ColumnHeader, resizableTableClass as tableClassName } from '@components/ui/table-sizing';
 
 type AccountAction = 'roles' | 'permission' | 'withdraw' | 'history';
 type AccountRow = MemberDto & { rowNumber: number };
 
 const columns: AdminListColumn<AccountRow>[] = [
-  { key: 'rowNumber', label: 'No.', render: (member) => member.rowNumber },
-  { key: 'name', label: '이름', render: (member) => member.name },
-  { key: 'email', label: '이메일', render: (member) => <span className="break-all">{member.email}</span> },
-  { key: 'studentId', label: '학번/식별자', render: (member) => maskStudentId(member.studentId) },
+  { key: 'rowNumber', label: 'No.', className: 'w-[64px] whitespace-nowrap', render: (member) => member.rowNumber },
+  {
+    key: 'name',
+    label: '이름',
+    header: <ColumnHeader column="name" label="이름" />,
+    className: 'lg:w-(--col-name) lg:[overflow-wrap:anywhere] lg:break-keep',
+    render: (member) => member.name,
+  },
+  {
+    key: 'email',
+    label: '이메일',
+    header: <ColumnHeader column="email" label="이메일" />,
+    className: 'lg:w-(--col-email) lg:[overflow-wrap:anywhere]',
+    render: (member) => {
+      const split = member.email.indexOf('@') + 1;
+      return (
+        <>
+          {member.email.slice(0, split)}
+          <wbr className="max-lg:hidden" />
+          {member.email.slice(split)}
+        </>
+      );
+    },
+  },
+  {
+    key: 'studentId',
+    label: '학번/식별자',
+    header: <ColumnHeader column="studentId" label="학번/식별자" />,
+    className: 'w-(--col-studentId) whitespace-nowrap',
+    render: (member) =>
+      maskStudentId(member.studentId) ?? (
+        <span className="text-xs text-neutral-500">{member.status === 'WITHDRAWN' ? '탈퇴로 비공개' : '미등록'}</span>
+      ),
+  },
   {
     key: 'status',
     label: '계정 상태',
+    className: 'w-[96px] whitespace-nowrap',
     render: (member) => (
       <Tag className={member.status === 'ACTIVE' ? 'bg-mainGreen/10 text-mainGreen' : 'bg-mainRed/10 text-mainRed'}>
         {member.status === 'ACTIVE' ? '활성' : '탈퇴'}
       </Tag>
     ),
   },
-  { key: 'roles', label: 'OPUS 역할', render: (member) => <AccountRoles roles={member.roles} /> },
+  {
+    key: 'roles',
+    label: 'OPUS 역할',
+    header: <ColumnHeader column="roles" label="OPUS 역할" />,
+    className: 'lg:w-(--col-roles) max-lg:[&>span]:flex-nowrap [&_span>span]:whitespace-nowrap',
+    render: (member) => <AccountRoles roles={member.roles} />,
+  },
   {
     key: 'createdAt',
     label: '가입일',
-    render: (member) => (dayjs(member.createdAt).isValid() ? dayjs(member.createdAt).format('YYYY.MM.DD') : '—'),
+    className: 'w-[112px] whitespace-nowrap',
+    render: (member) => {
+      const date = dayjs(member.createdAt);
+      return member.createdAt && date.isValid() ? (
+        date.format('YYYY.MM.DD')
+      ) : (
+        <span className="text-xs text-neutral-500">기록 없음</span>
+      );
+    },
   },
 ];
+
+export const AccountTableSkeleton = () => (
+  <AdminListSkeleton
+    label="계정 목록"
+    primaryKey="name"
+    columns={columns}
+    compactLayout="table"
+    pinActions="compact"
+    hasActions
+    tableClassName={tableClassName}
+  />
+);
+
 export const AccountTable = ({
   query,
   currentUserId,
@@ -71,6 +130,8 @@ export const AccountTable = ({
           getKey={(member) => member.memberId}
           primaryKey="name"
           compactLayout="table"
+          pinActions="compact"
+          tableClassName={tableClassName}
           emptyText="검색 조건에 맞는 회원이 없습니다."
           columns={columns}
           actions={(member) => (

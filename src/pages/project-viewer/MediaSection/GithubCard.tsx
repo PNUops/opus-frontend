@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { GithubCardSkeleton } from '@pages/project-viewer/DetailSkeleton';
 import { fetchGithubContent } from '@utils/media';
+import { isValidGithubUrl } from '@pages/project-editor/urlValidators';
 
 import { FaGithub } from 'react-icons/fa';
 
@@ -41,10 +42,17 @@ const GithubCard = ({ githubUrl }: GithubCardProps) => {
 
   if (!githubUrl) return null;
   if (isPending) return <GithubCardSkeleton />;
-  if (isError || !data) return null;
 
   const cardStyle =
     'flex w-full items-center justify-between rounded border border-lightGray bg-white px-6 py-5 transition hover:bg-whiteGray';
+
+  if (isError || !data)
+    return isValidGithubUrl(githubUrl) ? (
+      <a href={githubUrl} target="_blank" rel="noopener noreferrer" className={cardStyle}>
+        <span className="min-w-0 break-all">GitHub에서 보기 · {githubUrl}</span>
+        <FaGithub aria-hidden />
+      </a>
+    ) : null;
 
   if (data.type === 'repo') {
     const repo = data.data as GithubRepoData;

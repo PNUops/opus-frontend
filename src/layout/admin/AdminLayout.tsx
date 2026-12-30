@@ -1,8 +1,10 @@
 import { useMediaQuery } from '@react-hookz/web';
-import { Navigate, Outlet, useMatches } from 'react-router-dom';
+import { Link, Navigate, Outlet, useMatches } from 'react-router-dom';
 
 import useAuth from '@hooks/useAuth';
 import { parsePositiveId } from '@utils/id';
+import AdminContestSelect from './contest/AdminContestSelect';
+import logoOpusAdmin from './logo-opus-admin.svg';
 import AdminSidebar from './sidebar/AdminSidebar';
 import AdminMobileNavigation from './AdminMobileNavigation';
 import { AdminUiProvider } from '@components/admin/AdminUiContext';
@@ -23,10 +25,25 @@ const AdminLayout = () => {
   return (
     <AdminUiProvider>
       <div className="flex flex-1 flex-col bg-white">
+        <nav
+          aria-label="관리자 내비게이션"
+          className="border-lightGray sticky top-0 z-40 flex h-16 shrink-0 items-center gap-2 border-b bg-white px-3 sm:gap-5 sm:px-6"
+        >
+          <Link
+            to="/admin"
+            aria-label="관리자 대시보드로 이동"
+            className="focus-visible:outline-mainBlue shrink-0 rounded-md"
+          >
+            <img src={logoOpusAdmin} alt="OPUS Admin" className="w-24 sm:w-32" />
+          </Link>
+          <div className="min-w-0 flex-1 sm:max-w-sm">
+            <AdminContestSelect key={contestId ?? 'global'} contestId={contestId} />
+          </div>
+          {!isDesktop && <AdminMobileNavigation contestId={contestId} />}
+        </nav>
         {isDesktop && <AdminSidebar contestId={contestId} />}
         <main className="flex min-w-0 flex-1 flex-col bg-white lg:ml-[272px]">
-          {!isDesktop && <AdminMobileNavigation contestId={contestId} />}
-          <Outlet />
+          <Outlet key={contestId ?? 'global'} />
         </main>
       </div>
     </AdminUiProvider>

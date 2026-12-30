@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { matchPath, unstable_usePrompt, useNavigate } from 'react-router-dom';
 import Input from '@components/Input';
 import { useProjectForm } from '@hooks/useProjectForm';
 
@@ -20,6 +20,7 @@ const ProjectEditForm = () => {
   const {
     isAdmin,
     formState,
+    projectData,
     imageState,
     setContestId,
     setField,
@@ -40,6 +41,31 @@ const ProjectEditForm = () => {
     canSortImages,
     isSaved,
   } = useProjectForm();
+
+  unstable_usePrompt({
+    when: ({ currentLocation, nextLocation }) => {
+      const source = matchPath('/admin/contest/:contestId/projects/*', currentLocation.pathname);
+      if (!source || !nextLocation.pathname.startsWith('/admin') || isSaved) return false;
+      const target = matchPath('/admin/contest/:contestId/*', nextLocation.pathname);
+      if (source.params.contestId === target?.params.contestId) return false;
+      if (projectData) return hasEditorChanges() || formState.trackId !== projectData.trackId;
+      return !!(
+        formState.projectName ||
+        formState.teamName ||
+        formState.professorName ||
+        formState.trackId ||
+        formState.productionPath ||
+        formState.githubPath ||
+        formState.youTubePath ||
+        formState.overview ||
+        formState.teamMembers.length ||
+        imageState.poster instanceof File ||
+        imageState.thumbnail instanceof File ||
+        imageState.previews.length
+      );
+    },
+    message: '저장하지 않은 변경사항이 있어요. 이동할까요?',
+  });
 
   return (
     <div className="min-w-xs px-2 sm:px-5">

@@ -19,13 +19,14 @@ export const submissionKeys = {
     ['submissionItemSetting', contestId, submissionItemId] as const,
   statuses: (contestId: number) => ['submissionStatuses', contestId] as const,
   downloads: (contestId: number) => ['submissionDownloads', contestId] as const,
-  feedbacks: (contestId: number, submissionId: number) => ['submissionFeedbacks', contestId, submissionId] as const,
+  feedbacks: (contestId: number, teamId: number, submissionItemId: number) =>
+    ['submissionFeedbacks', contestId, teamId, submissionItemId] as const,
   myList: (contestId: number, teamId: number) => ['mySubmissionList', contestId, teamId] as const,
   mySummary: (contestId: number, teamId: number) => ['mySubmissionSummary', contestId, teamId] as const,
   myTimeline: (contestId: number, teamId: number) => ['mySubmissionTimeline', contestId, teamId] as const,
   detail: (contestId: number, submissionId: number) => ['submissionDetail', contestId, submissionId] as const,
-  confirmMemo: (contestId: number, teamId: number, submissionId: number) =>
-    ['confirmMemo', contestId, teamId, submissionId] as const,
+  confirmMemo: (contestId: number, teamId: number, submissionItemId: number) =>
+    ['confirmMemo', contestId, teamId, submissionItemId] as const,
 };
 
 export const submissionStatusesOption = (contestId: number) =>
@@ -40,11 +41,11 @@ export const submissionDownloadsOption = (contestId: number) =>
     queryFn: () => getSubmissionDownloads(contestId),
   });
 
-export const submissionFeedbacksOption = (contestId: number, submissionId: number) =>
+export const submissionFeedbacksOption = (contestId: number, teamId: number, submissionItemId: number) =>
   queryOptions({
-    queryKey: submissionKeys.feedbacks(contestId, submissionId),
-    queryFn: () => getSubmissionFeedbacks(contestId, submissionId),
-    enabled: !!contestId && !!submissionId,
+    queryKey: submissionKeys.feedbacks(contestId, teamId, submissionItemId),
+    queryFn: () => getSubmissionFeedbacks(contestId, teamId, submissionItemId),
+    enabled: !!contestId && !!teamId && !!submissionItemId,
   });
 
 export const submissionItemsOption = (contestId: number) =>
@@ -85,9 +86,9 @@ export const submissionDetailOption = (contestId: number, submissionId: number) 
     enabled: !!contestId && !!submissionId,
   });
 
-export const confirmMemoOption = (contestId: number, teamId: number, submissionId: number) =>
+export const confirmMemoOption = (contestId: number, teamId: number, submissionItemId: number) =>
   queryOptions({
-    queryKey: submissionKeys.confirmMemo(contestId, teamId, submissionId),
-    queryFn: () => getConfirmMemo(contestId, teamId, submissionId),
-    enabled: !!contestId && !!teamId && !!submissionId,
+    queryKey: submissionKeys.confirmMemo(contestId, teamId, submissionItemId),
+    queryFn: () => getConfirmMemo(contestId, teamId, submissionItemId),
+    enabled: !!contestId && !!teamId && !!submissionItemId,
   });

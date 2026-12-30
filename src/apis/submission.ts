@@ -92,9 +92,9 @@ export const getSubmissionDetail = async (contestId: number, submissionId: numbe
 };
 
 /** 피드백 목록 조회 (어드민 피드백 Drawer / 멤버 제출물 자세히보기 공용) */
-export const getSubmissionFeedbacks = async (contestId: number, submissionId: number) => {
+export const getSubmissionFeedbacks = async (contestId: number, teamId: number, submissionItemId: number) => {
   const res = await apiClient.get<GetSubmissionFeedbacksResponseDto>(
-    `/contests/${contestId}/submissions/${submissionId}/feedbacks`,
+    `/contests/${contestId}/teams/${teamId}/submission-items/${submissionItemId}/feedbacks`,
   );
   return res.data;
 };
@@ -133,12 +133,12 @@ export const deleteSubmissionFile = async (contestId: number, submissionId: numb
 };
 
 /** 확인 메모 조회 (멤버 제출물 자세히보기) — 메모 없으면 404 → null로 변환 */
-export const getConfirmMemo = async (contestId: number, teamId: number, submissionId: number) => {
+export const getConfirmMemo = async (contestId: number, teamId: number, submissionItemId: number) => {
   try {
     const res = await apiClient.get<ConfirmMemoResponseDto | null>(
-      `/contests/${contestId}/teams/${teamId}/submissions/${submissionId}/memos`,
+      `/contests/${contestId}/teams/${teamId}/submission-items/${submissionItemId}/memos`,
     );
-    return res.data;
+    return res.data || null;
   } catch (error) {
     // 메모가 없으면 서버가 404를 반환 — 정상 상태이므로 null로 처리
     if (axios.isAxiosError(error) && error.response?.status === 404) {
@@ -149,24 +149,37 @@ export const getConfirmMemo = async (contestId: number, teamId: number, submissi
 };
 
 /** 확인 메모 생성 */
-export const postConfirmMemo = async (contestId: number, teamId: number, submissionId: number, content: string) => {
-  const res = await apiClient.post(`/contests/${contestId}/teams/${teamId}/submissions/${submissionId}/memos`, {
-    content,
-  });
+export const postConfirmMemo = async (contestId: number, teamId: number, submissionItemId: number, content: string) => {
+  const res = await apiClient.post(
+    `/contests/${contestId}/teams/${teamId}/submission-items/${submissionItemId}/memos`,
+    {
+      content,
+    },
+  );
   return res.data;
 };
 
 /** 확인 메모 수정 */
-export const patchConfirmMemo = async (contestId: number, teamId: number, submissionId: number, content: string) => {
-  const res = await apiClient.patch(`/contests/${contestId}/teams/${teamId}/submissions/${submissionId}/memos`, {
-    content,
-  });
+export const patchConfirmMemo = async (
+  contestId: number,
+  teamId: number,
+  submissionItemId: number,
+  content: string,
+) => {
+  const res = await apiClient.patch(
+    `/contests/${contestId}/teams/${teamId}/submission-items/${submissionItemId}/memos`,
+    {
+      content,
+    },
+  );
   return res.data;
 };
 
 /** 확인 메모 삭제 */
-export const deleteConfirmMemo = async (contestId: number, teamId: number, submissionId: number) => {
-  const res = await apiClient.delete(`/contests/${contestId}/teams/${teamId}/submissions/${submissionId}/memos`);
+export const deleteConfirmMemo = async (contestId: number, teamId: number, submissionItemId: number) => {
+  const res = await apiClient.delete(
+    `/contests/${contestId}/teams/${teamId}/submission-items/${submissionItemId}/memos`,
+  );
   return res.data;
 };
 
@@ -188,8 +201,22 @@ export const getSubmissionFileDownload = (contestId: number, submissionId: numbe
 export const getSubmissionFilesDownload = (contestId: number, submissionId: number) =>
   apiClient.get<Blob>(`/contests/${contestId}/submissions/${submissionId}/files`, { responseType: 'blob' });
 
+export const markFeedbackAsRead = (contestId: number, teamId: number, submissionItemId: number, feedbackId: number) =>
+  apiClient.patch(
+    `/contests/${contestId}/teams/${teamId}/submission-items/${submissionItemId}/feedbacks/${feedbackId}/read`,
+  );
+
 /** 피드백 첨부파일 단건 다운로드 (blob) — Content-Disposition 파일명을 위해 응답 전체 반환 */
-export const getFeedbackFileDownload = (contestId: number, submissionId: number, feedbackId: number, fileId: number) =>
-  apiClient.get<Blob>(`/contests/${contestId}/submissions/${submissionId}/feedbacks/${feedbackId}/files/${fileId}`, {
-    responseType: 'blob',
-  });
+export const getFeedbackFileDownload = (
+  contestId: number,
+  teamId: number,
+  submissionItemId: number,
+  feedbackId: number,
+  fileId: number,
+) =>
+  apiClient.get<Blob>(
+    `/contests/${contestId}/teams/${teamId}/submission-items/${submissionItemId}/feedbacks/${feedbackId}/files/${fileId}`,
+    {
+      responseType: 'blob',
+    },
+  );

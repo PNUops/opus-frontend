@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { ContestProjectPreview } from './ContestProjectPreview';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { type FallbackProps } from 'react-error-boundary';
 import dayjs from 'dayjs';
@@ -94,6 +96,8 @@ const ContestPoster = ({ contest }: { contest: CurrentContestResponseDto }) => {
 };
 
 const CurrentContestSection = () => {
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [focused, setFocused] = useState<number | null>(null);
   const { data: currentContests } = useSuspenseQuery(currentContestOption());
   const { data: allContests } = useSuspenseQuery(contestsOption());
 
@@ -165,9 +169,13 @@ const CurrentContestSection = () => {
   return (
     <section className="opus-contest-region" aria-label={`현재 진행 중인 대회 ${currentContests.length}개`}>
       <ContestSectionHeader title="현재 진행 중인 대회" />
-      <div className="opus-contest-grid" data-layout={getGridLayout(currentContests.length)}>
+      <div className="opus-contest-grid contest-gallery" data-layout={getGridLayout(currentContests.length)}>
         {currentContests.map((contest, index) => {
-          const geometryPattern = geometryPatterns[index % geometryPatterns.length];
+          const geometryPattern = /해커톤/.test(contest.categoryName)
+            ? 'lines'
+            : /졸업/.test(contest.categoryName)
+              ? 'arc'
+              : geometryPatterns[contest.contestId % geometryPatterns.length];
 
           return (
             <article
@@ -179,9 +187,16 @@ const CurrentContestSection = () => {
                 to={`/contest/${contest.contestId}`}
                 viewTransition
                 className="opus-contest-card__link"
+                onPointerEnter={(event) => {
+                  if (event.pointerType === 'mouse') setHovered(contest.contestId);
+                }}
+                onPointerLeave={() => setHovered(null)}
+                onFocus={() => setFocused(contest.contestId)}
+                onBlur={() => setFocused(null)}
                 aria-label={`${contest.contestName} 대회 보기`}
               >
                 <ContestPoster contest={contest} />
+                {(hovered ?? focused) === contest.contestId && <ContestProjectPreview contestId={contest.contestId} />}
                 <div className="opus-contest-card__top">
                   <span className="opus-contest-card__number" aria-hidden="true">
                     {String(index + 1).padStart(2, '0')}

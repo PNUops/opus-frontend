@@ -8,4 +8,6 @@ export const handlers = [
   ),
   http.get('/api/admin/members/summary', () => HttpResponse.json({ activeCount: 0, withdrawnCount: 0 })),
   http.get('/api/contests/:contestId/team-detail-submissions', () => HttpResponse.json([])),
+  http.get('/api/contests/:contestId/submission-items', () => HttpResponse.json([])),
+  http.get('/api/contests/:contestId/tracks', () => HttpResponse.json([])),
 ];

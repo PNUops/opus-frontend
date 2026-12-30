@@ -85,7 +85,7 @@ const ProjectManagePage = () => {
                     <p className="max-w-full min-w-0 text-sm leading-6 break-words text-gray-600 lg:flex-1 lg:truncate">
                       {proj.projectName ?? '미지정'}
                     </p>
-                    <div className="flex max-w-full justify-start lg:w-[100px] lg:flex-shrink-0 lg:justify-center">
+                    <div className="flex max-w-full min-w-0 lg:w-32 lg:shrink-0 lg:justify-center">
                       <TrackTag name={proj.trackName ?? '미지정'} />
                     </div>
                   </div>
@@ -97,7 +97,7 @@ const ProjectManagePage = () => {
                     <AdminPopoverMenu>
                       <AdminPopoverEditButton
                         onEdit={() => {
-                          navigate(`/contest/${contestId}/teams/edit/${proj.teamId}`);
+                          navigate(`/admin/contest/${contestId}/projects/${proj.teamId}/edit`);
                           close();
                         }}
                       />
@@ -140,5 +140,9 @@ const SubmissionTag = ({ isSubmitted }: SubmissionTagProps) => {
 
 const TrackTag = ({ name }: { name: string }) => {
   const colorClass = getColorClassForLabel(name);
-  return <Tag className={`${colorClass} rounded-md whitespace-nowrap text-neutral-700`}>{name}</Tag>;
+  return (
+    <Tag className={`${colorClass} max-w-full rounded-md [overflow-wrap:anywhere] break-keep text-neutral-700`}>
+      {name}
+    </Tag>
+  );
 };

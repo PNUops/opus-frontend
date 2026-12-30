@@ -133,6 +133,13 @@ export const VoteReportSection = ({ contestId }: { contestId: number }) => {
             </dl>
           </div>
           <StatCardsSection report={report} />
+          <VoterBreakdown
+            title="역할별 투표 인원"
+            rows={report.voterRoles.map(({ role, voterCount }) => ({
+              label: role?.replace(/^ROLE_/, '') || '탈퇴한 회원',
+              count: voterCount,
+            }))}
+          />
           <VoteRankingSection rankings={report.rankings} />
         </>
       ) : null}
@@ -144,3 +151,23 @@ export const VoteReportSection = ({ contestId }: { contestId: number }) => {
     </section>
   );
 };
+
+function VoterBreakdown({ title, rows }: { title: string; rows: { label: string; count: number }[] }) {
+  return (
+    <section aria-label={title} className="border-lightGray rounded-lg border p-4">
+      <h3 className="mb-3 text-base font-semibold">{title}</h3>
+      {rows.length ? (
+        <dl className="space-y-2">
+          {rows.map(({ label, count }) => (
+            <div key={label} className="flex items-baseline justify-between gap-3 text-sm">
+              <dt>{label}</dt>
+              <dd className="tabular-nums">{count.toLocaleString('ko-KR')}명</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="text-sm text-neutral-600">집계된 항목이 없어요.</p>
+      )}
+    </section>
+  );
+}

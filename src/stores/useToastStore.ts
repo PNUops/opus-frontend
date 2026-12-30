@@ -1,17 +1,18 @@
 import { create } from 'zustand';
 import { nanoid } from 'nanoid';
+import type { ReactElement } from 'react';
 
 export type ToastType = 'success' | 'error' | 'info';
 
 export interface Toast {
   id: string;
-  message: string;
+  message: string | ReactElement;
   type?: ToastType;
 }
 
 interface ToastStore {
   toasts: Toast[];
-  addToast: (message: string, type?: Toast['type']) => void;
+  addToast: (message: Toast['message'], type?: Toast['type']) => void;
   removeToast: (id: string) => void;
 }
 

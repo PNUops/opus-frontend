@@ -3,7 +3,8 @@ import { useId, useMemo, useRef, useState } from 'react';
 import { useMutation, useMutationState, useQuery, useQueryClient } from '@tanstack/react-query';
 import { RefreshCw } from 'lucide-react';
 
-import { getAdvisorFeedbackFile, getAdvisorSubmissionFile, putAdvisorFeedback } from '@apis/advisor';
+import { putAdvisorFeedback } from '@apis/advisor';
+import { getFeedbackFileDownload, getSubmissionFileDownload } from '@apis/submission';
 import useAuth from '@hooks/useAuth';
 import { useToast } from '@hooks/useToast';
 import { advisorFeedbackOption, invalidateAdvisorActivityQueries } from '@queries/advisor';
@@ -21,7 +22,7 @@ type SaveFeedbackVariables = {
   description: string;
   files: File[];
   removeFileIds: number[];
-  submissionId: number;
+  submissionItemId: number;
   teamId: number;
   contestId: number;
   editKey: string;
@@ -73,9 +74,12 @@ const AdvisorActivityPage = () => {
     select: (mutation) => (mutation.state.variables as SaveFeedbackVariables).editKey,
   });
 
+  const selectedItemId = teamSubmissions?.submissions.find(
+    (item) => item.submissionId === selectedSubmissionId,
+  )?.submissionItemId;
   const advisorFeedbackQuery = useQuery({
-    ...advisorFeedbackOption(contestId ?? 0, selectedSubmissionId ?? 0),
-    enabled: isAdvisor && contestId !== null && selectedSubmissionId !== null,
+    ...advisorFeedbackOption(contestId ?? 0, expandedTeamId ?? 0, selectedItemId ?? 0),
+    enabled: isAdvisor && !!contestId && !!expandedTeamId && !!selectedItemId,
   });
 
   const saveFeedbackMutation = useMutation({
@@ -84,14 +88,15 @@ const AdvisorActivityPage = () => {
       description,
       files,
       removeFileIds,
-      submissionId,
+      submissionItemId,
+      teamId,
       contestId: targetContestId,
     }: SaveFeedbackVariables) => {
-      return putAdvisorFeedback(targetContestId, submissionId, { description, files, removeFileIds });
+      return putAdvisorFeedback(targetContestId, teamId, submissionItemId, { description, files, removeFileIds });
     },
     onSuccess: async (
       _,
-      { contestId: targetContestId, submissionId, teamId, editKey, uploadedFileIds, removeFileIds },
+      { contestId: targetContestId, submissionItemId, teamId, editKey, uploadedFileIds, removeFileIds },
     ) => {
       setFeedbackEdits((prev) => {
         const edit = prev[editKey];
@@ -105,7 +110,7 @@ const AdvisorActivityPage = () => {
           },
         };
       });
-      await invalidateAdvisorActivityQueries(queryClient, targetContestId, teamId, submissionId);
+      await invalidateAdvisorActivityQueries(queryClient, targetContestId, teamId, submissionItemId);
       toast('피드백을 저장했어요.', 'success');
     },
     onError: () => {
@@ -276,7 +281,13 @@ const AdvisorActivityPage = () => {
   };
 
   const handleSaveFeedback = (submissionId: number) => {
-    if (expandedTeamId === null || submissionId !== selectedSubmissionId || !advisorFeedbackQuery.isSuccess) return;
+    if (
+      !selectedItemId ||
+      expandedTeamId === null ||
+      submissionId !== selectedSubmissionId ||
+      !advisorFeedbackQuery.isSuccess
+    )
+      return;
     const editKey = feedbackEditKey(contestId, expandedTeamId, submissionId);
     if (pendingKeysRef.current.has(editKey)) return;
     const description = feedbackDrafts[submissionId]?.trim();
@@ -291,7 +302,7 @@ const AdvisorActivityPage = () => {
       description,
       files: selectedEdit.files.map((file) => file.sourceFile).filter((file): file is File => file !== undefined),
       removeFileIds: selectedEdit.removeFileIds,
-      submissionId,
+      submissionItemId: selectedItemId,
       teamId: expandedTeamId,
       contestId,
       editKey,
@@ -311,11 +322,14 @@ const AdvisorActivityPage = () => {
     }
 
     try {
-      const res =
-        file.source === 'feedback' && file.feedbackId
-          ? await getAdvisorFeedbackFile(contestId, file.submissionId, file.feedbackId, file.fileId)
-          : await getAdvisorSubmissionFile(contestId, file.submissionId, file.fileId);
-
+      let res;
+      if (file.source === 'feedback') {
+        if (!expandedTeamId || !selectedItemId || !file.feedbackId || file.submissionId !== selectedSubmissionId)
+          return;
+        res = await getFeedbackFileDownload(contestId, expandedTeamId, selectedItemId, file.feedbackId, file.fileId);
+      } else {
+        res = await getSubmissionFileDownload(contestId, file.submissionId, file.fileId);
+      }
       downloadBlob(res.data, file.fileName, res.headers['content-disposition']);
     } catch {
       toast('파일 다운로드에 실패했어요.', 'error');
