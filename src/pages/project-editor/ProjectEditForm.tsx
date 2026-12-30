@@ -221,6 +221,7 @@ const BasicInfoSection = ({ isAdmin, formState, setContestId, setField, required
             contestId={formState.contestId}
             value={formState.trackId}
             onChange={(id) => setField('trackId', isAdmin ? id : formState.trackId)}
+            canClear={isAdmin}
           />
         </div>
       </div>

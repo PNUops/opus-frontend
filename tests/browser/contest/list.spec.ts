@@ -1,6 +1,30 @@
 import { test, expect } from '../fixtures/test';
 import { mockCurrentContestsResponse } from '../../../src/mocks/data/contest';
 
+test('홈 스크롤에 카드와 장식이 다른 속도로 움직이고 동작 줄이기를 존중한다', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const card = page.locator('.contest-gallery article').first();
+  await expect(card).toBeVisible({ timeout: 60000 });
+  await card.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const offsets = () =>
+    card.evaluate((el) => {
+      const y = (node: Element) => parseFloat(getComputedStyle(node).translate.split(' ')[1]);
+      return [y(el), y(el.querySelector('.opus-contest-card__geometry')!)];
+    });
+  const [cardStart, decorationStart] = await offsets();
+  await page.evaluate(() => window.scrollBy({ top: 180, behavior: 'instant' }));
+  await expect
+    .poll(async () => {
+      const [cardEnd, decorationEnd] = await offsets();
+      return cardEnd > cardStart && decorationEnd < decorationStart;
+    })
+    .toBe(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(card).toHaveCSS('translate', 'none');
+  await expect(card.locator('.opus-contest-card__geometry')).toHaveCSS('translate', 'none');
+});
+
 test('기본 핸들러는 다른 테스트의 빈 데이터 override를 공유하지 않는다', async ({ page }) => {
   await page.goto('/');
   const contests = page.getByRole('region', {

@@ -1768,3 +1768,152 @@ html {
     transform: none !important;
   }
 }
+
+/* Editorial exhibition cards: the reading order stays in the document flow. */
+.opus-contest-grid.contest-gallery {
+  gap: clamp(18px, 3vw, 42px);
+  padding: clamp(16px, 3vw, 42px);
+  align-items: start;
+}
+.contest-gallery .opus-contest-card {
+  border: 1px solid color-mix(in srgb, var(--contest-accent) 48%, #203249);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 95% 0%, color-mix(in srgb, var(--contest-accent) 27%, #091b35), transparent 67%), #0b213e;
+  box-shadow:
+    2px 5px 0 #273d56,
+    3px 7px 0 #071322,
+    0 18px 26px -18px #000;
+}
+.contest-gallery .opus-contest-card__link {
+  min-height: inherit;
+}
+.contest-gallery .opus-contest-card__link:focus-visible {
+  outline-offset: -4px;
+}
+.contest-gallery .opus-contest-card__geometry {
+  filter: drop-shadow(3px 5px 0 #051627);
+}
+.contest-gallery [data-pattern='arc'] {
+  background: repeating-radial-gradient(ellipse, transparent 0 10px, currentColor 11px 13px, transparent 14px 20px);
+  transform: rotate(-18deg) scaleY(0.73);
+}
+.contest-gallery [data-pattern='lines'] {
+  transform: skewY(-17deg);
+}
+.contest-gallery [data-pattern='lines'] > span {
+  height: 5px;
+  box-shadow: 3px 3px 0 color-mix(in srgb, currentColor 48%, transparent);
+}
+.contest-gallery [data-pattern='quarter'] {
+  box-shadow:
+    -9px 8px 0 color-mix(in srgb, currentColor 50%, #193452),
+    -18px 16px 0 #183451;
+}
+.contest-project-preview {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  width: min(38%, 180px);
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border: 1px solid #ffffff60;
+  border-radius: 8px;
+  background: #112941;
+  box-shadow: 0 7px 15px #0005;
+}
+.contest-project-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.3;
+  object-fit: cover;
+}
+.contest-project-preview figcaption {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 3px 8px;
+  font-size: 0.7rem;
+  color: white;
+}
+@media (min-width: 900px) {
+  .contest-gallery .opus-contest-card:nth-child(4n + 1) {
+    rotate: -1deg;
+  }
+  .contest-gallery .opus-contest-card:nth-child(even) {
+    margin-top: 24px;
+    rotate: 1.15deg;
+  }
+}
+@media (max-width: 639px) {
+  .opus-contest-grid.contest-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contest-gallery .opus-contest-card {
+    min-height: 240px;
+  }
+}
+
+/* Each scene uses its own viewport progress, including cards below the fold. */
+@supports (animation-timeline: view()) {
+  .opus-home {
+    overflow: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .opus-masthead {
+      position: relative;
+      isolation: isolate;
+      view-timeline-name: --masthead;
+    }
+
+    .opus-masthead::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: radial-gradient(ellipse at 78% 48%, rgb(69 214 236 / 12%), transparent 52%);
+      pointer-events: none;
+      content: '';
+      --layer-travel: clamp(22px, 6vh, 64px);
+      animation: opus-scroll-depth linear both;
+      animation-timeline: --masthead;
+      animation-range: exit;
+    }
+
+    .opus-masthead__aside {
+      --layer-travel: clamp(8px, 2vh, 20px);
+      animation: opus-scroll-depth linear both;
+      animation-timeline: --masthead;
+      animation-range: exit;
+    }
+
+    .contest-gallery .opus-contest-card {
+      view-timeline-name: --contest-card;
+      --layer-travel: clamp(6px, 1.2vw, 15px);
+      opacity: 1;
+      animation: opus-scroll-depth linear both;
+      animation-timeline: view();
+    }
+
+    .contest-gallery .opus-contest-card:nth-child(even) {
+      --layer-travel: clamp(12px, 2vw, 24px);
+    }
+
+    .contest-gallery .opus-contest-card__geometry {
+      --layer-travel: clamp(-46px, -4vw, -16px);
+      animation: opus-scroll-depth linear both;
+      animation-timeline: --contest-card;
+    }
+  }
+}
+
+@keyframes opus-scroll-depth {
+  from {
+    translate: 0 calc(-1 * var(--layer-travel));
+  }
+  to {
+    translate: 0 var(--layer-travel);
+  }
+}

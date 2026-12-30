@@ -24,7 +24,6 @@ export interface VoteReportDto {
   voteUsages: { usedVotes: number; voterCount: number; ratio: number }[];
   hourlyVotes: { hour: string; voteCount: number; cumulativeVoterCount: number }[];
   voterRoles: { role: string | null; voterCount: number; ratio: number }[];
-  admissionYears: { admissionYear: number | null; voterCount: number; ratio: number }[];
   trackVotes: { trackName: string | null; teamCount: number; voteCount: number; averageVotesPerTeam: number }[];
   trackTopRankings: { trackName: string | null; rankings: VoteReportRankingDto[] }[];
   rankings: VoteReportRankingDto[];

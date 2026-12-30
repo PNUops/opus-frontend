@@ -133,22 +133,13 @@ export const VoteReportSection = ({ contestId }: { contestId: number }) => {
             </dl>
           </div>
           <StatCardsSection report={report} />
-          <div className="grid gap-5 sm:grid-cols-2">
-            <VoterBreakdown
-              title="역할별 투표 인원"
-              rows={report.voterRoles.map(({ role, voterCount }) => ({
-                label: role?.replace(/^ROLE_/, '') || '역할 정보 없음',
-                count: voterCount,
-              }))}
-            />
-            <VoterBreakdown
-              title="입학연도별 투표 인원"
-              rows={report.admissionYears.map(({ admissionYear, voterCount }) => ({
-                label: admissionYear == null ? '입학연도 정보 없음' : `${admissionYear}년`,
-                count: voterCount,
-              }))}
-            />
-          </div>
+          <VoterBreakdown
+            title="역할별 투표 인원"
+            rows={report.voterRoles.map(({ role, voterCount }) => ({
+              label: role?.replace(/^ROLE_/, '') || '탈퇴한 회원',
+              count: voterCount,
+            }))}
+          />
           <VoteRankingSection rankings={report.rankings} />
         </>
       ) : null}
