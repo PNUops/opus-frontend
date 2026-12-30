@@ -8,10 +8,11 @@ import { ContestTrackDto } from '@dto/contestsDto';
 interface CategoryMenuProps {
   contestId: number | null;
   value: number | null;
-  onChange: (id: number) => void;
+  onChange: (id: number | null) => void;
+  canClear: boolean;
 }
 
-const CategoryMenu = ({ contestId, value, onChange }: CategoryMenuProps) => {
+const CategoryMenu = ({ contestId, value, onChange, canClear }: CategoryMenuProps) => {
   const {
     data: tracks,
     isLoading,
@@ -25,16 +26,20 @@ const CategoryMenu = ({ contestId, value, onChange }: CategoryMenuProps) => {
     enabled: contestId !== null,
   });
 
-  const options: SelectOption<number>[] = (tracks ?? []).map((track) => ({
+  const options: SelectOption<number | ''>[] = (tracks ?? []).map((track) => ({
     value: track.trackId,
     label: track.trackName,
   }));
 
+  if (canClear && options.length > 0) {
+    options.unshift({ value: '', label: '분과 없음' });
+  }
+
   return (
-    <Menu<number>
+    <Menu<number | ''>
       options={options}
-      value={value}
-      onChange={onChange}
+      value={value ?? ''}
+      onChange={(id) => onChange(id === '' ? null : id)}
       placeholder="분과를 선택해주세요."
       loading={isLoading}
       error={isError ? '데이터를 가져오지 못했습니다.' : undefined}

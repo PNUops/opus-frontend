@@ -1,6 +1,6 @@
 export interface ProjectDetailsEditDto {
   contestId: number;
-  trackId: number;
+  trackId: number | null;
   teamName: string | null;
   projectName: string | null;
   professorName: string | null;

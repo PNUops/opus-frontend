@@ -232,9 +232,9 @@ const buildProjectPayload = (
   };
 
   const contestId = isAdmin ? source.contestId : fallback?.contestId;
-  const trackId = isAdmin ? source.trackId : fallback?.trackId;
+  const trackId = (isAdmin ? source.trackId : fallback?.trackId) ?? null;
 
-  if (contestId === null || contestId === undefined || trackId === null || trackId === undefined) {
+  if (contestId === null || contestId === undefined) {
     return null;
   }
 
@@ -432,6 +432,7 @@ export const useProjectForm = () => {
   ) => {
     const skipRequired = options?.skipRequired ?? false;
 
+    if (!skipRequired && required.trackRequired && payload.trackId === null) return '분과를 선택해야 해요';
     if (!skipRequired && required.projectNameRequired && isEmpty(payload.projectName))
       return '프로젝트 이름이 입력되지 않았어요';
     if (!skipRequired && required.teamNameRequired && isEmpty(payload.teamName)) return '팀 이름이 입력되지 않았어요';
@@ -487,8 +488,7 @@ export const useProjectForm = () => {
 
   const validateInputs = () => {
     const payload = buildProjectPayload(formState, projectData, isCreateMode ? true : isAdmin);
-    if (!payload) return '대회와 분과를 선택해야 해요';
-    if (!isAdmin && requiredFields.trackRequired && formState.trackId === null) return '분과을 선택해야 해요';
+    if (!payload) return '대회를 선택해야 해요';
     if (!isAdmin && isEditMode && isEditorOfThisTeam && requiredFields.imagesRequired) {
       if (!imageState.thumbnail || imageState.previews.length === 0) return '썸네일 포함 2장 이상 이미지가 필요해요';
     }
@@ -755,7 +755,7 @@ export const useProjectForm = () => {
 
     const payload = buildProjectPayload(formState, undefined, true);
     if (!payload) {
-      toast('대회와 분과를 선택해주세요.', 'error');
+      toast('대회를 선택해주세요.', 'error');
       return;
     }
 
@@ -829,6 +829,7 @@ export const useProjectForm = () => {
       (projectData.productionPath ?? null) !== formState.productionPath ||
       (projectData.githubPath ?? '') !== formState.githubPath ||
       (projectData.youTubePath ?? '') !== formState.youTubePath ||
+      (isAdmin && (projectData.contestId !== formState.contestId || projectData.trackId !== formState.trackId)) ||
       originMembers !== nextMembers ||
       imageState.posterToDelete ||
       imageState.poster instanceof File ||
