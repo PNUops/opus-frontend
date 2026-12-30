@@ -6,7 +6,7 @@ export interface TeamMember {
 export interface ProjectDetailsResponseDto {
   contestId: number;
   contestName: string;
-  trackId: number;
+  trackId: number | null;
   trackName: string;
   teamId: number;
   teamName: string;
