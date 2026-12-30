@@ -113,7 +113,7 @@ const ContestNavigation = ({
   const openOnHover = (event: ReactPointerEvent<HTMLButtonElement>, categoryId: number | null) => {
     if (event.pointerType !== 'mouse' || event.buttons !== 0) return;
     cancelHoverTimers();
-    if (isSorting || (open && selectedCategoryId === categoryId)) return;
+    if ((!open && editorial) || isSorting || (open && selectedCategoryId === categoryId)) return;
     const button = event.currentTarget;
     hoverOpenTimerRef.current = setTimeout(
       () => {
