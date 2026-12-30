@@ -20,7 +20,6 @@ export const mockVoteReport: VoteReportDto = {
   ],
   hourlyVotes: [{ hour: '2026-10-20T10:00:00', voteCount: 280, cumulativeVoterCount: 200 }],
   voterRoles: [{ role: null, voterCount: 200, ratio: 100 }],
-  admissionYears: [{ admissionYear: null, voterCount: 200, ratio: 100 }],
   trackVotes: [
     { trackName: 'SW 개발', teamCount: 2, voteCount: 200, averageVotesPerTeam: 100 },
     { trackName: null, teamCount: 2, voteCount: 80, averageVotesPerTeam: 40 },
