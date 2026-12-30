@@ -203,6 +203,33 @@ test('모바일 진행 대회 패널은 검색 결과가 비어도 위치와 높
   await expect(trigger).toBeFocused();
 });
 
+test.describe('진행 대회 10개', () => {
+  test.use({
+    mockModules: ['admin/quick-actions', 'admin/recent-activities', 'contest/ten-current'],
+    viewport: { width: 350, height: 780 },
+  });
+  test('추가를 막고 홈에 1위부터 10위까지 순서대로 표시한다', async ({ page }) => {
+    await page.goto('/admin');
+    const list = page.getByRole('group', { name: '진행 중인 대회 설정' });
+    await expect(list.getByRole('listitem')).toHaveCount(10, { timeout: 60000 });
+    await expect(list.getByRole('button', { name: /대회 추가$/ })).toHaveCount(0);
+    await list.getByRole('button', { name: '우선순위 10 대회 진행 중 설정 해제' }).click();
+    await expect(list.getByRole('listitem')).toHaveCount(9);
+    await list.getByRole('button', { name: /대회 추가$/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: '우선순위 10 대회 추가' }).click();
+    await expect(list.getByRole('listitem')).toHaveCount(10);
+    await expect(list.getByRole('button', { name: /대회 추가$/ })).toHaveCount(0);
+    await page.goto('/');
+    const gallery = page.getByRole('region', { name: '현재 진행 중인 대회 10개' });
+    await expect(gallery.getByRole('button', { name: '대회 순서 편집' })).toHaveCount(0);
+    await expect(gallery.getByRole('heading', { level: 2 }).filter({ hasText: /^우선순위/ })).toHaveText(
+      Array.from({ length: 10 }, (_, i) => `우선순위 ${i + 1} 대회`),
+      { timeout: 60000 },
+    );
+    expect(await gallery.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  });
+});
+
 test('모바일 제출 항목에서 파일 형식을 삭제하고 스크롤 중 하단 버튼을 유지한다', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 700 });
   await page.goto('/admin');
