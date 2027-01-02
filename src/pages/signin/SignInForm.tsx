@@ -44,6 +44,10 @@ const SignInForm = ({ invitation }: { invitation: string | null }) => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (requestInFlight.current) return;
+    if (!email.trim()) {
+      toast('이메일을 입력해 주세요.', 'info');
+      return;
+    }
     if (!isPNUEmail(email)) {
       toast(INVALID_PNU_EMAIL_MESSAGE, 'info');
       return;
