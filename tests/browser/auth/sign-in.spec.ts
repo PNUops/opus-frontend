@@ -10,6 +10,27 @@ test.beforeEach(async ({ page }) => {
   await page.getByRole('button', { name: '확인', exact: true }).click();
 });
 
+for (const [scenario, email, password, message] of [
+  ['이메일을 비운 경우', '', '', '이메일을 입력해 주세요.'],
+  ['이메일에 공백만 입력한 경우', '   ', 'test', '이메일을 입력해 주세요.'],
+  ['비밀번호를 비운 경우', 'test@pusan.ac.kr', '', '비밀번호가 비어 있습니다.'],
+  ['다른 도메인 이메일을 입력한 경우', 'test@example.com', 'test', '부산대학교 이메일(@pusan.ac.kr)이 아닙니다.'],
+]) {
+  test(`${scenario}에는 로그인 요청 없이 입력 안내를 표시한다`, async ({ page }) => {
+    let signInRequests = 0;
+    page.on('request', (request) => {
+      if (request.method() === 'POST' && request.url().endsWith('/api/sign-in')) signInRequests++;
+    });
+
+    await page.getByLabel('이메일', { exact: true }).fill(email);
+    await page.getByLabel('비밀번호', { exact: true }).fill(password);
+    await page.getByRole('button', { name: '로그인', exact: true }).click();
+
+    await expect(page.getByRole('status').getByText(message)).toBeVisible();
+    expect(signInRequests).toBe(0);
+  });
+}
+
 test('잘못된 비밀번호 오류를 확인한 뒤 다시 입력해 로그인한다', async ({ page, context }) => {
   await page.getByLabel('이메일', { exact: true }).fill('test@pusan.ac.kr');
   await page.getByLabel('비밀번호', { exact: true }).fill('incorrect');
